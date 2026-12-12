@@ -6,6 +6,8 @@ Una persona discute un’idea, decide se investirci e approva il progetto. Se se
 
 Questo repository contiene **le specifiche**, non un’installazione della factory. I profili, le board, le credenziali, i controlli CI e i processi descritti non vengono attivati da questi file.
 
+**[Bozze dei profili e selezione minima delle skill](profiles/README.md)** · Identità, procedure, fonti e prove di comportamento per ciascun ruolo. Questi file non modificano i profili Hermes in uso.
+
 ## Percorso di un’idea
 
 ```text
