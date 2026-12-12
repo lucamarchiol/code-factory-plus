@@ -46,6 +46,7 @@ L’**Orchestrator Assistant** sorveglia l’esecuzione Hermes e segnala anomali
 | [04 · Passaggi e documentazione](docs/04-passaggi-e-documentazione.md) | Che cosa riceve ogni agente e quali file può aggiornare? |
 | [05 · Supervisione e recupero](docs/05-supervisione.md) | Come si recupera il lavoro senza duplicarlo o consumare turni inutili? |
 | [06 · Verifiche e decisioni aperte](docs/06-verifiche.md) | Cosa va ancora scelto o dimostrato prima di usare la factory? |
+| [07 · Sviluppi futuri](docs/07-sviluppi-futuri.md) | Quali miglioramenti valutare dopo l’avvio della factory? |
 
 ## Decisioni di fondo
 
