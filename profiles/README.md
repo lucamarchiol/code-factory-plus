@@ -1,4 +1,4 @@
-# Sei profili, una procedura specifica per ruolo
+# Profili e procedure di Code Factory +
 
 [Indice del progetto](../README.md) · [Decisioni aperte](../docs/06-verifiche.md)
 
@@ -11,7 +11,7 @@ Apri il nome del profilo per leggerne il `SOUL.md`, oppure il nome della skill p
 | Profilo | Skill specifica | Altre skill | Uso previsto di GitHub |
 |---|---|---|---|
 | [Strategy Advisor](strategy-advisor/SOUL.md) | [cf-decision](strategy-advisor/skills/cf-decision/SKILL.md) | Nessuna | Nessuno. La discussione non richiede un repository. |
-| [Software Architect](software-architect/SOUL.md) | [cf-spec](software-architect/skills/cf-spec/SKILL.md) | Nessuna | Documenti e preparazione del repository solo su mandato. |
+| [Software Architect](software-architect/SOUL.md) | [grilling + domain-modeling](software-architect/README.md) | [to-spec](software-architect/skills/to-spec/SKILL.md) a fine progettazione | Documenti e preparazione del repository solo su mandato. |
 | [Orchestrator](orchestrator/SOUL.md) | [cf-flow](orchestrator/skills/cf-flow/SKILL.md) | Nessuna | Issue, lettura CI e review, documentazione comune e integrazione protetta. |
 | [Orchestrator Assistant](orchestrator-assistant/SOUL.md) | [cf-triage](orchestrator-assistant/skills/cf-triage/SKILL.md) | Nessuna | Solo lettura degli stati pertinenti, se non bastano le evidenze del controllo. |
 | [Coder](coder/SOUL.md) | [cf-feature](coder/skills/cf-feature/SKILL.md) | Nessuna | Branch della feature, PR e lettura dei controlli. Niente merge. |
@@ -21,7 +21,7 @@ Apri il nome del profilo per leggerne il `SOUL.md`, oppure il nome della skill p
 
 `gh` è un programma. La skill `github` è un insieme di istruzioni, non una credenziale né un prerequisito per eseguire il programma. La prima versione usa le capacità necessarie al ruolo senza esporre a tutti procedure di creazione, amministrazione e merge. Se una particolare operazione si rivela poco affidabile, aggiungere prima una breve guida al ruolo interessato. Valutare la skill generale solo se il vantaggio è dimostrabile.
 
-Lo stesso criterio vale per i metodi: la domanda critica dell’Architect e il test prima del codice sono già inclusi nelle procedure di ruolo. Non caricare due istruzioni che decidono la stessa cosa. Aggiungere una skill solo di fronte a un caso reale non coperto, con un esempio di prova e un confine distinto.
+Per l’Architect si richiamano direttamente le due procedure usate da `grill-with-docs`, senza duplicare i wrapper. Wayfinder è un riferimento a richiesta. Per il Coder il ciclo di test è già descritto nella procedura di ruolo.
 
 ### Tre vincoli di Hermes v1.0.0
 
@@ -31,12 +31,12 @@ Lo stesso criterio vale per i metodi: la domanda critica dell’Architect e il t
 
 ## Da dove vengono le procedure
 
-Testi originali. I riferimenti indicano il principio ripreso e il perimetro scartato, non componenti da installare. Le revisioni sono fissate per rendere possibile la verifica successiva.
+Il Software Architect integra procedure di Matt Pocock con licenza MIT. Per gli altri profili la tabella indica i principi di riferimento, non componenti installati.
 
 | Ruolo | Riferimento | Adattamento |
 |---|---|---|
 | Strategy Advisor | [gstack · Office Hours](https://github.com/garrytan/gstack/blob/a5c8778e47f0f82c31488671211a2e1e487e5e6e/office-hours/SKILL.md) | Prova falsificabile prima di investire. Nessun documento di design obbligatorio per un’idea non software. |
-| Software Architect | [grill-me](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/optional-skills/software-development/grill-me/SKILL.md) e [Spec Kit Assessment](https://github.com/github/spec-kit/blob/648a56d32267a3a37da961c21ce23ce338655272/extensions/assess/README.md) | Ordinare domande dipendenti e decidere se la specifica è pronta. Non imporre Spec Kit al progetto. |
+| Software Architect | [Fonti e differenze rispetto a Matt Pocock](software-architect/README.md) | Modalità Auto e Full, specifica versionata, Wayfinder solo per progetti multisessione. |
 | Orchestrator | [Agent Orchestrator](https://github.com/OrchestratorInc/agent-orchestrator/blob/c0718eb8e8c644b2bb1bb02851b5af07d26a6a4f/README.md) | Separare worktree e seguire il lavoro fino all’integrazione. Non aggiungere un secondo dispatcher. |
 | Orchestrator Assistant | [Recupero Hermes](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/hermes_cli/kanban_db_dispatch.py) e [cron](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/website/docs/user-guide/features/cron.md) | Esaminare anomalie residue, senza replicare il recupero del dispatcher. |
 | Coder | [Superpowers · TDD](https://github.com/obra/superpowers/blob/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills/test-driven-development/SKILL.md) | Verificare perché il test fallisce prima di correggere. Non importare un intero flusso di sviluppo parallelo. |

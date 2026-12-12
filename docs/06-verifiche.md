@@ -17,7 +17,7 @@ Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. 
 
 - **Metodologie e skill.** Valutare singolarmente le candidate, senza installazioni in blocco. Per ciascuna verificare provenienza, revisione, manutenzione, dipendenze, permessi, compatibilità e qualità su un caso rappresentativo. Decidere se adottarla, adattarne il metodo o scartarla.
 - **Strategy Advisor.** Scegliere metodi non vincolati allo sviluppo software. Definire cosa distingue una discussione da un incarico di ricerca e come concordarne il limite.
-- **Software Architect.** Valutare `grill-me` e, separatamente, Spec Kit Assessment. Definire il template minimo del repository e il formato delle consegne.
+- **Software Architect.** Verificare [i casi Auto/Full](../profiles/software-architect/README.md) con un modello reale, inclusi riuso, limiti di spesa, ripresa e approvazione. La leggibilità dei file da parte di Hermes non dimostra l’autonomia operativa.
 - **Review.** Valutare `sdlc-review` rispetto alla pipeline concordata. Scegliere modelli distinti per Coder e Reviewer e verificare che un override sulla card non annulli la distinzione.
 - **GitHub.** Definire identità e permessi, controlli obbligatori, trattamento dei nuovi commit, verifica degli aggiornamenti documentali e meccanismo di merge subordinato all’Orchestrator.
 - **Supervisione.** Scegliere host effettivo, soglie, frequenza, limiti tecnici, memoria condivisibile, notifiche e registro persistente dei tentativi funzionali.

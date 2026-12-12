@@ -9,7 +9,7 @@
 | Da → a | Che cosa trasferire |
 |---|---|
 | Strategy Advisor → Software Architect | Decisione della persona, problema, obiettivo, confini, vincoli e ipotesi da validare |
-| Software Architect → Orchestrator | Repository e revisione delle specifiche approvate, criteri di accettazione, dipendenze, decisioni vincolanti, questioni aperte e bloccanti |
+| Software Architect → Orchestrator | Repository, modalità Auto/Full, revisione approvata, criteri di accettazione, dipendenze, decisioni vincolanti, questioni aperte e bloccanti |
 | Orchestrator → Coder | Issue e card, base Git attesa, risultato verificabile, aree da toccare o evitare, test e documentazione richiesti |
 | Coder → Reviewer | Issue, PR, commit da esaminare, evidenza CI, test, documenti aggiornati e rischi residui |
 | Coder e Reviewer → Orchestrator | Esito sintetico, riferimenti alle prove, impatti su altre feature e proposte puntuali di aggiornamento generale |
@@ -25,7 +25,7 @@ I nomi seguenti sono **un esempio di convenzione**, non file già creati in ques
 |---|---|
 | `AGENTS.md` | Lo Software Architect imposta istruzioni portabili, comandi di verifica e limiti. Le variazioni generali passano dall’Orchestrator. |
 | `docs/PRODUCT.md` | Lo Strategy Advisor formula il mandato. Le modifiche di perimetro richiedono la persona. |
-| `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/decisions/` | Lo Software Architect decide il contenuto tecnico. L’Orchestrator coordina gli aggiornamenti. |
+| `docs/SPEC.md`, `GLOSSARY.md`, `docs/adr/` | Lo Software Architect decide il contenuto tecnico. L’Orchestrator coordina gli aggiornamenti. |
 | `docs/ROADMAP.md` | L’Orchestrator consolida milestone e dipendenze, senza duplicare la cronologia della board. |
 | `docs/features/<issue>-<nome>.md` | Il Coder aggiorna il documento relativo al task nella stessa PR. Il Reviewer verifica coerenza e completezza. |
 | Test, istruzioni locali e note di verifica | Chi svolge il task aggiorna solo gli artefatti di propria competenza. Il Reviewer registra il verdetto sulla PR e sulla card. |

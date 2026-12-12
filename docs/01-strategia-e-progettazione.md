@@ -29,7 +29,7 @@ Solo un esito che richiede sviluppo software ed è stato approvato passa al Soft
 
 ## Software Architect
 
-Riceve la decisione approvata, non la cronologia dello Strategy Advisor. Interroga la persona sui punti che cambiano la soluzione, confronta alternative e rende verificabile il risultato atteso. Non implementa le feature applicative.
+Riceve la decisione approvata, non la cronologia dello Strategy Advisor. In **Auto** (default) si assume le decisioni tecniche entro il mandato. In **Full** le discute con la persona. A parità di requisiti, il rigore della progettazione non cambia. Non implementa le feature applicative.
 
 Definisce, in misura proporzionata al progetto:
 
@@ -39,7 +39,7 @@ Definisce, in misura proporzionata al progetto:
 4. criteri di accettazione, strategia dei test e verifiche richieste in CI;
 5. convenzioni Git, istruzioni per lavorare sul repository e limiti di accesso.
 
-`grill-me` è un candidato per l’intervista tecnica. **Spec Kit Assessment si valuta qui**, se utile a riesaminare la fattibilità del progetto software; non è il metodo di base dello Strategy Advisor né una dipendenza obbligatoria.
+Il [profilo Software Architect](../profiles/software-architect/README.md) usa `grilling` e `domain-modeling`, poi `to-spec`. Per lavori su più sessioni può consultare Wayfinder. Coerenza tecnologica e proporzionalità hanno pari valore: è ammesso uno stack alternativo, anche tramite riuso o fork motivato. [Preferenze e criteri](../profiles/software-architect/skills/grilling/references/technology-stacks.md).
 
 ### Seconda approvazione: autorizzare la produzione
 

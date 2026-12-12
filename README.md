@@ -8,6 +8,8 @@ Questo repository contiene **le specifiche**, non un’installazione della facto
 
 **[Bozze dei profili e selezione minima delle skill](profiles/README.md)** · Identità, procedure, fonti e prove di comportamento per ciascun ruolo. Questi file non modificano i profili Hermes in uso.
 
+**[Software Architect · Auto e Full](profiles/software-architect/README.md)** · Delega delle scelte tecniche, preferenze di stack e procedure basate sulle skill di Matt Pocock.
+
 ## Percorso di un’idea
 
 ```text
