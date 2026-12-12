@@ -1,0 +1,51 @@
+# code factory +
+
+**Specifiche di progetto · 12 dicembre 2026 · Riferimento: Hermes Agent v1.0.0**
+
+Una persona discute un’idea, decide se investirci e approva il progetto. Se serve software, la factory organizza lo sviluppo di più progetti indipendenti fino all’integrazione su `dev`. L’utente torna a intervenire quando occorre una decisione o il ciclo automatico non risolve un problema.
+
+Questo repository contiene **le specifiche**, non un’installazione della factory. I profili, le board, le credenziali, i controlli CI e i processi descritti non vengono attivati da questi file.
+
+## Percorso di un’idea
+
+```text
+Persona ↔ Strategy Advisor
+                 │
+                 ├── Fermarsi, rinviare o validare l’ipotesi
+                 ├── Documento, pitch, presentazione o marketing
+                 └── Software approvato
+                           ↓
+                   Software Architect ↔ Persona
+                           ↓ approvazione del progetto
+                   Repository GitHub + specifiche portabili
+                           ├── Hermes: Orchestrator → Kanban → Coder → CI → Reviewer
+                           │               ↑                                  │
+                           │               └──── ordine di integrazione ──────┘
+                           │                           ↓
+                           │                      merge su dev
+                           └── Alternativa: FreeHand in Docker isolato
+```
+
+L’**Orchestrator Assistant** sorveglia l’esecuzione Hermes e segnala anomalie. Non pianifica le feature e non decide i merge.
+
+## Indice delle specifiche
+
+| Documento | Domanda a cui risponde |
+|---|---|
+| [01 · Strategia e progettazione](docs/01-strategia-e-progettazione.md) | Quando un’idea diventa un progetto software? |
+| [02 · Architettura multiprogetto](docs/02-architettura.md) | Quali ruoli e risorse sono condivisi? Che cosa resta separato? |
+| [03 · Sviluppo e integrazione](docs/03-sviluppo-e-integrazione.md) | Chi dà il via alla review, corregge e decide l’ordine dei merge? |
+| [04 · Passaggi e documentazione](docs/04-passaggi-e-documentazione.md) | Che cosa riceve ogni agente e quali file può aggiornare? |
+| [05 · Supervisione e recupero](docs/05-supervisione.md) | Come si recupera il lavoro senza duplicarlo o consumare turni inutili? |
+| [06 · Verifiche e decisioni aperte](docs/06-verifiche.md) | Cosa va ancora scelto o dimostrato prima di usare la factory? |
+
+## Decisioni di fondo
+
+- **Discussione e produzione sono separate.** Nessun passaggio automatico dal brainstorming all’implementazione.
+- **Un repository e una board Hermes per progetto software.** I profili si riutilizzano; il contesto operativo rimane circoscritto.
+- **Una feature verificabile, una issue, una card di lavoro, una PR.** Le sessioni non fungono da archivio del progetto.
+- **Una pipeline per tutte le feature.** Il Coder scrive anche i test. La CI precede la review indipendente. L’Orchestrator decide l’ordine dei merge.
+- **Una correzione automatica, poi la persona.** I problemi di infrastruttura sono distinti dai difetti della soluzione.
+- **Manutenzione minima.** Preferire le funzioni native e le protezioni di GitHub; introdurre codice specifico solo per requisiti che non si possono far rispettare altrimenti.
+
+Le sezioni «Da definire», i candidati e gli esempi di formato non sono scelte tecniche definitive. Le regole relative a `dev` riguardano i repository gestiti dalla factory; non definiscono una strategia di rilascio in produzione.

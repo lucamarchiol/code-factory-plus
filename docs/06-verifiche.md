@@ -1,0 +1,47 @@
+# 06 · Verifiche e decisioni aperte
+
+[Indice](../README.md) · [Architettura](02-architettura.md) · [Pipeline](03-sviluppo-e-integrazione.md)
+
+Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. **Gli scenari di accettazione sono prove da eseguire sulla factory configurata**, non risultati dichiarati.
+
+## Confini delle responsabilità tecniche
+
+| Livello | Funzioni da utilizzare | Che cosa non si deve presumere |
+|---|---|---|
+| Hermes Agent v1.0.0 | Profili, sessioni, progetti, board, dispatcher, dipendenze, worktree, passaggi di review, cron e recupero dei worker | Il completamento di una card non dimostra il merge su `dev`. Una dipendenza non trasferisce commit. Un profilo non è una sandbox. |
+| GitHub | Repository, issue, PR, identità, CI, protezioni del branch e stato del merge | Le regole vanno configurate e verificate sul repository e sul piano effettivi. Le sole regole di merge non impediscono di convocare troppo presto il modello di review. |
+| Convenzioni della factory | Mandati degli agenti, passaggi strutturati, proprietà dei file, ordine dei merge e regola del secondo esito negativo | Una skill descrive un comportamento: non lo rende tecnicamente obbligatorio. |
+| Integrazione da definire | Ingresso serializzato delle issue, verifica CI prima della review, controllo del merge prima dello sblocco, contatore delle correzioni e rilevamento anomalie | Non è ancora deciso quali controlli richiedano codice dedicato. Evitare un secondo orchestratore permanente o la scrittura diretta nei database di Hermes. |
+
+## Scelte non ancora chiuse
+
+- **Metodologie e skill.** Valutare singolarmente le candidate, senza installazioni in blocco. Per ciascuna verificare provenienza, revisione, manutenzione, dipendenze, permessi, compatibilità e qualità su un caso rappresentativo. Decidere se adottarla, adattarne il metodo o scartarla.
+- **Strategy Advisor.** Scegliere metodi non vincolati allo sviluppo software. Definire cosa distingue una discussione da un incarico di ricerca e come concordarne il limite.
+- **Software Architect.** Valutare `grill-me` e, separatamente, Spec Kit Assessment. Definire il template minimo del repository e il formato delle consegne.
+- **Review.** Valutare `sdlc-review` rispetto alla pipeline concordata. Scegliere modelli distinti per Coder e Reviewer e verificare che un override sulla card non annulli la distinzione.
+- **GitHub.** Definire identità e permessi, controlli obbligatori, trattamento dei nuovi commit, verifica degli aggiornamenti documentali e meccanismo di merge subordinato all’Orchestrator.
+- **Supervisione.** Scegliere host effettivo, soglie, frequenza, limiti tecnici, memoria condivisibile, notifiche e registro persistente dei tentativi funzionali.
+- **FreeHand.** Verificare isolamento, credenziali limitate, modello disponibile, review e autorità di integrazione prima di scegliere questa alternativa.
+
+## Scenari di accettazione
+
+| ID | Prova | Risultato atteso |
+|---|---|---|
+| A01 | Discutere un’idea che richiede soltanto un pitch | Nessun repository software, nessuna card e nessuna esecuzione automatica. |
+| A02 | Consegnare un progetto approvato a una sessione nuova | L’Orchestrator ricostruisce vincoli e criteri dal passaggio e dai file, senza la chat precedente. |
+| A03 | Lavorare sulla issue 42 di due progetti diversi | Board, sessioni, worktree e PR distinguibili; nessun dato o accesso del progetto sbagliato. |
+| A04 | Elaborare due volte la stessa issue | Una sola assegnazione attiva e nessuna PR duplicata. |
+| A05 | Lasciare un controllo obbligatorio pendente, poi farlo fallire | Nessuna review; il difetto torna al Coder con evidenza del controllo fallito. |
+| A06 | Presentare una PR verde e poi cambiare il codice approvato | Reviewer distinto dal Coder; per la nuova revisione occorrono nuove verifiche. |
+| A07 | Integrare A mentre B, già approvata, entra in conflitto | B rientra in Kanban. Al secondo esito negativo si ferma e passa alla persona. |
+| A08 | Concludere la card A prima del merge della relativa PR | Il successore che richiede quel codice non parte finché la sua base non contiene A. |
+| A09 | Interrompere un worker dopo l’apertura della PR e un altro durante la review | Recupero della PR esistente e della fase corretta. Nessuna duplicazione e nessuna chiusura da un tentativo superato. |
+| A10 | Eseguire un controllo periodico senza anomalie | Nessun turno LLM dell’Assistant o dell’Orchestrator. |
+| A11 | Scoprire durante una feature che va modificata l’architettura | Il Coder documenta il proprio lavoro e passa una proposta all’Orchestrator. La decisione tecnica torna allo Software Architect. |
+| A12 | Tentare un push diretto a `dev` con l’identità del Coder | GitHub impedisce l’operazione indipendentemente dalle istruzioni del modello. |
+
+## Riferimenti per la verifica di versione
+
+- Hermes v1.0.0: [Kanban](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/website/docs/user-guide/features/kanban.md), [worker e review](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/website/docs/user-guide/features/kanban-worker-lanes.md), [cron](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/website/docs/user-guide/features/cron.md).
+- Sorgenti Hermes: [sessioni e selezione del modello](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/gateway/session_kanban.py), [verifica PR](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/hermes_cli/kanban_pr_acceptance.py), [worktree](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/hermes_cli/kanban_db_workspace.py).
+- GitHub: [branch protetti](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) e [collegamento tra PR e issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue).

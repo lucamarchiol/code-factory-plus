@@ -1,0 +1,46 @@
+# 03 · Sviluppo e integrazione
+
+[Indice](../README.md) · [Passaggi e documentazione →](04-passaggi-e-documentazione.md)
+
+## Pianificare prima di assegnare
+
+L’Orchestrator legge il mandato e la revisione approvata delle specifiche. Definisce milestone, ordine previsto, dipendenze e aree di conflitto. Crea una GitHub Issue per ogni feature verificabile e converte in card solo il lavoro autorizzato. Se una feature non può essere verificata o integrata da sola, rivede la scomposizione prima di avviarla.
+
+Ogni issue indica risultato osservabile, esclusioni, criteri di accettazione, test richiesti, documenti interessati e dipendenze. La card rimanda all’issue, identifica esplicitamente progetto e board e assegna il Coder. L’Orchestrator è l’unico responsabile dell’ingresso in coda: prima di creare una card verifica se esistono lavoro, branch o PR per la stessa issue.
+
+Le feature indipendenti possono procedere in parallelo. Una dipendenza di codice è soddisfatta soltanto quando il prerequisito è integrato in `dev` e la base di lavoro del successore contiene la modifica. Lo stato `done` del predecessore non basta.
+
+## Un’unica pipeline
+
+| Passaggio | Responsabile | Condizione per avanzare |
+|---|---|---|
+| 1. Avvio | Dispatcher Hermes | Card autorizzata, progetto corretto, dipendenze disponibili, sessione distinta e worktree dedicato |
+| 2. Implementazione | Coder | Test del comportamento atteso, codice, verifiche locali e documentazione della feature aggiornati; PR aperta verso `dev` |
+| 3. CI | GitHub | Tutti i controlli obbligatori sulla revisione candidata hanno esito positivo. Se sono pendenti o mancanti, non si avvia la review. |
+| 4. Review | Reviewer | Profilo separato, modello diverso, valutazione indipendente del diff rispetto ai requisiti e ai test. Esito motivato legato alla revisione esaminata. |
+| 5. Integrazione | Orchestrator | Ordine confermato, ramo di destinazione corretto, nessun conflitto, approvazione e CI valide per la modifica corrente. GitHub deve consentire il merge. |
+| 6. Chiusura | Orchestrator | Merge verificato su `dev`, riferimento al commit integrato registrato, stato dell’issue verificato, dipendenze rivalutate |
+
+Il Coder scrive anche i test. Quando applicabile dimostra che il test fallisce prima della correzione e passa dopo. Non esiste un profilo Test Agent né una seconda pipeline per casi speciali.
+
+Il Reviewer legge prima i criteri di accettazione, il diff e le evidenze. Il riepilogo del Coder non costituisce una prova. Una sessione distinta e un modello diverso riducono la dipendenza dal ragionamento iniziale, senza garantire assenza di errori condivisi.
+
+## Correzioni e collisioni
+
+1. **Primo esito negativo imputabile alla feature:** CI fallita, difetto rilevato dal Reviewer o conflitto di integrazione. Restituire il lavoro al Coder con evidenze e istruzioni precise. Se la CI è rossa, non convocare il Reviewer.
+2. **Secondo giro:** il Coder aggiorna la stessa PR, i test e la documentazione. Eseguire di nuovo la CI e, solo se verde, la review. Una nuova revisione non eredita automaticamente il precedente via libera.
+3. **Secondo esito negativo:** arrestare l’automazione della feature e chiedere una decisione umana. Allegare i due esiti, i tentativi e la decisione necessaria. Non creare una nuova card per azzerare il contatore.
+
+Un’attesa o un guasto infrastrutturale non è un difetto della feature: si applica il [protocollo di recupero](05-supervisione.md). Il contatore funzionale segue la feature, non la sessione del modello.
+
+**Rientro in Kanban.** Durante la review usare la stessa card per le richieste di modifica. Se la card è già conclusa quando emerge una collisione, collegare una card correttiva alla precedente mantenendo issue, PR e storia dei tentativi. Non confondere l’approvazione del lavoro con l’integrazione del codice.
+
+### Esempio: due PR verdi che modificano lo stesso contratto
+
+A introduce un nuovo formato dati; B aggiunge un esportatore. L’Orchestrator integra prima A e verifica B contro `dev` aggiornato. Se B non è più compatibile, torna al Coder: aggiornamento, CI, review, nuova verifica di integrazione. Se fallisce ancora, l’utente decide. Una feature C senza dipendenze può proseguire.
+
+## Protezione di `dev`
+
+Il Coder non può fare push diretto su `dev`. Le regole GitHub devono impedire merge senza controlli e approvazioni valide. Se si richiede un’approvazione formale GitHub, l’identità del Reviewer deve essere distinta da quella dell’autore della PR. L’automazione non deve poter aggirare le protezioni.
+
+L’Orchestrator sceglie **quale PR può essere integrata e quando**. Un eventuale auto-merge è solo un meccanismo esecutivo subordinato a quella decisione. Se `dev` non è il branch predefinito, la chiusura dell’issue va verificata esplicitamente dopo il merge.
