@@ -10,6 +10,8 @@ Questo repository contiene **le specifiche**, non un’installazione della facto
 
 **[Software Architect · Auto e Full](profiles/software-architect/README.md)** · Delega delle scelte tecniche, preferenze di stack e procedure basate sulle skill di Matt Pocock.
 
+**[Orchestrator · dalle specifiche al merge](profiles/orchestrator/README.md)** · Pianificazione delle issue con `to-tickets`, coordinamento Kanban e integrazione su `dev` con `cf-flow`.
+
 ## Percorso di un’idea
 
 ```text

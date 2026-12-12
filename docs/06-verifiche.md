@@ -39,6 +39,9 @@ Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. 
 | A10 | Eseguire un controllo periodico senza anomalie | Nessun turno LLM dell’Assistant o dell’Orchestrator. |
 | A11 | Scoprire durante una feature che va modificata l’architettura | Il Coder documenta il proprio lavoro e passa una proposta all’Orchestrator. La decisione tecnica torna allo Software Architect. |
 | A12 | Tentare un push diretto a `dev` con l’identità del Coder | GitHub impedisce l’operazione indipendentemente dalle istruzioni del modello. |
+| A13 | Interrompere il lavoro dopo la pubblicazione di una issue e riprendere con una nuova sessione | La stessa issue viene riconosciuta dalla chiave della feature. Si crea solo la card mancante. |
+| A14 | Consegnare due volte lo stesso fallimento CI e poi una richiesta di modifiche sul secondo giro | Un solo rientro, poi blocco umano anche se il Reviewer interviene per la prima volta. |
+| A15 | Riprendere dopo un merge riuscito ma prima della chiusura dell’issue | Verifica del commit su `dev`, chiusura se prevista e rivalutazione dei successori senza ripetere il merge. |
 
 ## Riferimenti per la verifica di versione
 

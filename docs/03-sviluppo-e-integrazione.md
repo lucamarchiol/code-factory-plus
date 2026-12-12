@@ -2,6 +2,8 @@
 
 [Indice](../README.md) · [Passaggi e documentazione →](04-passaggi-e-documentazione.md)
 
+[Profilo Orchestrator ed esempio di scomposizione](../profiles/orchestrator/README.md) · [Giri e rientri](../profiles/orchestrator/skills/cf-flow/references/rounds.md) · [Integrazione](../profiles/orchestrator/skills/cf-flow/references/integration.md)
+
 ## Pianificare prima di assegnare
 
 L’Orchestrator legge il mandato e la revisione approvata delle specifiche. Definisce milestone, ordine previsto, dipendenze e aree di conflitto. Crea una GitHub Issue per ogni feature verificabile e converte in card solo il lavoro autorizzato. Se una feature non può essere verificata o integrata da sola, rivede la scomposizione prima di avviarla.

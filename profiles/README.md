@@ -12,7 +12,7 @@ Apri il nome del profilo per leggerne il `SOUL.md`, oppure il nome della skill p
 |---|---|---|---|
 | [Strategy Advisor](strategy-advisor/SOUL.md) | [cf-decision](strategy-advisor/skills/cf-decision/SKILL.md) | Nessuna | Nessuno. La discussione non richiede un repository. |
 | [Software Architect](software-architect/SOUL.md) | [grilling + domain-modeling](software-architect/README.md) | [to-spec](software-architect/skills/to-spec/SKILL.md) a fine progettazione | Documenti e preparazione del repository solo su mandato. |
-| [Orchestrator](orchestrator/SOUL.md) | [cf-flow](orchestrator/skills/cf-flow/SKILL.md) | Nessuna | Issue, lettura CI e review, documentazione comune e integrazione protetta. |
+| [Orchestrator](orchestrator/SOUL.md) | [to-tickets](orchestrator/skills/to-tickets/SKILL.md) | [cf-flow](orchestrator/skills/cf-flow/SKILL.md) | Issue, ammissione Kanban, correzioni e integrazione protetta. |
 | [Orchestrator Assistant](orchestrator-assistant/SOUL.md) | [cf-triage](orchestrator-assistant/skills/cf-triage/SKILL.md) | Nessuna | Solo lettura degli stati pertinenti, se non bastano le evidenze del controllo. |
 | [Coder](coder/SOUL.md) | [cf-feature](coder/skills/cf-feature/SKILL.md) | Nessuna | Branch della feature, PR e lettura dei controlli. Niente merge. |
 | [Reviewer](reviewer/SOUL.md) | [cf-verdict](reviewer/skills/cf-verdict/SKILL.md) | `sdlc-review` di Hermes | Leggere diff, test e CI; registrare il giudizio. Niente modifiche al codice o merge. |
@@ -31,13 +31,13 @@ Per l’Architect si richiamano direttamente le due procedure usate da `grill-wi
 
 ## Da dove vengono le procedure
 
-Il Software Architect integra procedure di Matt Pocock con licenza MIT. Per gli altri profili la tabella indica i principi di riferimento, non componenti installati.
+Software Architect e Orchestrator integrano procedure di Matt Pocock con licenza MIT. Per gli altri profili la tabella indica i principi di riferimento, non componenti installati.
 
 | Ruolo | Riferimento | Adattamento |
 |---|---|---|
 | Strategy Advisor | [gstack · Office Hours](https://github.com/garrytan/gstack/blob/a5c8778e47f0f82c31488671211a2e1e487e5e6e/office-hours/SKILL.md) | Prova falsificabile prima di investire. Nessun documento di design obbligatorio per un’idea non software. |
 | Software Architect | [Fonti e differenze rispetto a Matt Pocock](software-architect/README.md) | Modalità Auto e Full, specifica versionata, Wayfinder solo per progetti multisessione. |
-| Orchestrator | [Agent Orchestrator](https://github.com/OrchestratorInc/agent-orchestrator/blob/c0718eb8e8c644b2bb1bb02851b5af07d26a6a4f/README.md) | Separare worktree e seguire il lavoro fino all’integrazione. Non aggiungere un secondo dispatcher. |
+| Orchestrator | [Fonti e differenze rispetto a Matt Pocock e Agent Orchestrator](orchestrator/README.md) | Issue verticali, ammissione esplicita, rientri e integrazione; nessun secondo dispatcher. |
 | Orchestrator Assistant | [Recupero Hermes](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/hermes_cli/kanban_db_dispatch.py) e [cron](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/website/docs/user-guide/features/cron.md) | Esaminare anomalie residue, senza replicare il recupero del dispatcher. |
 | Coder | [Superpowers · TDD](https://github.com/obra/superpowers/blob/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills/test-driven-development/SKILL.md) | Verificare perché il test fallisce prima di correggere. Non importare un intero flusso di sviluppo parallelo. |
 | Reviewer | [Hermes · sdlc-review](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/skills/devops/sdlc-review/SKILL.md) | Riutilizzare le transizioni native. La procedura locale aggiunge SHA, prove e conteggio dei giri per feature, non per card. |
