@@ -17,7 +17,7 @@ Le feature indipendenti possono procedere in parallelo. Una dipendenza di codice
 | Passaggio | Responsabile | Condizione per avanzare |
 |---|---|---|
 | 1. Avvio | Dispatcher Hermes | Card autorizzata, progetto corretto, dipendenze disponibili, sessione distinta e worktree dedicato |
-| 2. Implementazione | Coder | Test del comportamento atteso, codice, verifiche locali e documentazione della feature aggiornati; PR aperta verso `dev` |
+| 2. Implementazione | Coder | Test del comportamento atteso, codice, verifiche locali e documentazione della feature aggiornati; PR aperta verso `dev` con commento di consegna aggiornato |
 | 3. CI | GitHub | Tutti i controlli obbligatori sulla revisione candidata hanno esito positivo. Se sono pendenti o mancanti, non si avvia la review. |
 | 4. Review | Reviewer | Profilo separato, modello diverso, valutazione indipendente del diff rispetto ai requisiti e ai test. Esito motivato legato alla revisione esaminata. |
 | 5. Integrazione | Orchestrator | Ordine confermato, ramo di destinazione corretto, nessun conflitto, approvazione e CI valide per la modifica corrente. GitHub deve consentire il merge. |

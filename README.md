@@ -12,6 +12,8 @@ Questo repository contiene **le specifiche**, non un’installazione della facto
 
 **[Orchestrator · dalle specifiche al merge](profiles/orchestrator/README.md)** · Pianificazione delle issue con `to-tickets`, coordinamento Kanban e integrazione su `dev` con `cf-flow`.
 
+**[Coder · codice, test e consegna](profiles/coder/README.md)** · Nomi di dominio, documentazione mirata, controlli automatici e un solo commento di consegna per PR.
+
 ## Percorso di un’idea
 
 ```text

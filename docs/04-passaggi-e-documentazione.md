@@ -11,7 +11,7 @@
 | Strategy Advisor → Software Architect | Decisione della persona, problema, obiettivo, confini, vincoli e ipotesi da validare |
 | Software Architect → Orchestrator | Repository, modalità Auto/Full, revisione approvata, criteri di accettazione, dipendenze, decisioni vincolanti, questioni aperte e bloccanti |
 | Orchestrator → Coder | Issue e card, base Git attesa, risultato verificabile, aree da toccare o evitare, test e documentazione richiesti |
-| Coder → Reviewer | Issue, PR, commit da esaminare, evidenza CI, test, documenti aggiornati e rischi residui |
+| Coder → Reviewer | Issue, PR, [commento di consegna](../profiles/coder/skills/cf-feature/references/pr.md) sullo SHA corrente, evidenza CI, test, documenti aggiornati e rischi residui |
 | Coder e Reviewer → Orchestrator | Esito sintetico, riferimenti alle prove, impatti su altre feature e proposte puntuali di aggiornamento generale |
 | Orchestrator → persona | Solo la decisione necessaria, alternative, conseguenze e collegamenti alle evidenze |
 

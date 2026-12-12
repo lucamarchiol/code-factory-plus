@@ -42,6 +42,8 @@ Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. 
 | A13 | Interrompere il lavoro dopo la pubblicazione di una issue e riprendere con una nuova sessione | La stessa issue viene riconosciuta dalla chiave della feature. Si crea solo la card mancante. |
 | A14 | Consegnare due volte lo stesso fallimento CI e poi una richiesta di modifiche sul secondo giro | Un solo rientro, poi blocco umano anche se il Reviewer interviene per la prima volta. |
 | A15 | Riprendere dopo un merge riuscito ma prima della chiusura dell’issue | Verifica del commit su `dev`, chiusura se prevista e rivalutazione dei successori senza ripetere il merge. |
+| A16 | Correggere una PR dopo una risposta in un thread di review | La nota di consegna del Coder viene aggiornata sul nuovo SHA senza duplicare il commento né cancellare la risposta. |
+| A17 | Correggere un caso limite in un repository con un formatter esistente | Il test espone il comportamento, il Markdown descrive il limite e solo i file pertinenti sono modificati. Nessun nuovo strumento o riscrittura generale. |
 
 ## Riferimenti per la verifica di versione
 
