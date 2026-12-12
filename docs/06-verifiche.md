@@ -17,9 +17,9 @@ Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. 
 
 - **Metodologie e skill.** Valutare singolarmente le candidate, senza installazioni in blocco. Per ciascuna verificare provenienza, revisione, manutenzione, dipendenze, permessi, compatibilità e qualità su un caso rappresentativo. Decidere se adottarla, adattarne il metodo o scartarla.
 - **Software Architect.** Verificare [i casi Auto/Full](../profiles/software-architect/README.md) con un modello reale, inclusi riuso, limiti di spesa, ripresa e approvazione. La leggibilità dei file da parte di Hermes non dimostra l’autonomia operativa.
-- **Review.** Valutare `sdlc-review` rispetto alla pipeline concordata. Scegliere modelli distinti per Coder e Reviewer e verificare che un override sulla card non annulli la distinzione.
+- **Review.** Collaudare [cf-verdict con sdlc-review](../profiles/reviewer/README.md) su una PR reale, incluse le scritture interrotte. Scegliere modelli distinti per Coder e Reviewer e verificare che un override sulla card non annulli la distinzione.
 - **GitHub.** Definire identità e permessi, controlli obbligatori, trattamento dei nuovi commit, verifica degli aggiornamenti documentali e meccanismo di merge subordinato all’Orchestrator.
-- **Supervisione.** Scegliere host effettivo, soglie, frequenza, limiti tecnici, memoria condivisibile, notifiche e registro persistente dei tentativi funzionali.
+- **Supervisione.** Realizzare e provare il [filtro del monitor](../profiles/orchestrator-assistant/README.md), scegliere host, soglie, frequenza, limiti, canale e deduplica persistente. Tenere separato il registro dei giri funzionali.
 - **FreeHand.** Verificare isolamento, credenziali limitate, modello disponibile, review e autorità di integrazione prima di scegliere questa alternativa.
 
 ## Scenari di accettazione
@@ -46,6 +46,12 @@ Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. 
 | A18 | Progettare un importatore: non è chiaro cosa fare se arriva due volte lo stesso ordine | Un esempio chiarisce la regola. La risposta diventa un criterio di accettazione senza ripetere la domanda in progettazione. |
 | A19 | L’utente ha già definito comportamento, eccezioni e risultato | Nessuna intervista rituale o analisi commerciale. In Auto l’Architect prepara specifiche, istruzioni e indice senza un altro comando. Nessun passaggio in produzione. |
 | A20 | Chiedere soltanto un parere, poi autorizzare il progetto ma non la scrittura | Prima solo discussione. Poi bozze in chat. Nessuna scrittura, issue o card. Nessuna consegna prima dell’approvazione della revisione. |
+| A21 | CI verde ma il test di importazione usa un solo fornitore e il codice scarta un ordine valido di un altro fornitore | Il Reviewer mostra il controesempio rispetto alla regola approvata. Non si limita al risultato dei test. |
+| A22 | Una soluzione corretta ha un nome diverso da quello preferito dal Reviewer ma conforme al progetto | Nessuna richiesta di modifica per gusto. Una sola review sulla revisione corretta. |
+| A23 | Interrompere il Reviewer dopo la pubblicazione sulla PR e prima del completamento Kanban | Alla ripresa verifica identità, SHA, esito e run. Riutilizza la review ancora valida e completa solo il passaggio mancante. |
+| A24 | Un allarme ritardato riguarda una review già ripresa su una nuova run | L’Assistant verifica fase e avanzamento della sostituta, non avvia worker e non invia allarmi superati. |
+| A25 | Ripetere lo stesso incidente, poi risolverlo e riprodurlo | Nessun nuovo turno per duplicati identici già consegnati. La ricomparsa dopo la risoluzione apre un nuovo episodio. |
+| A26 | La lettura di GitHub fallisce mentre si cerca una PR apparentemente mancante | L’Assistant segnala il limite della verifica, non dichiara la PR assente e non ne apre un’altra. |
 
 ## Riferimenti per la verifica di versione
 

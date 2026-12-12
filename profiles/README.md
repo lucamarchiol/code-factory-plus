@@ -30,15 +30,15 @@ La [bozza dello Strategy Advisor](strategy-advisor/SOUL.md) è rinviata e non fa
 
 ## Da dove vengono le procedure
 
-Software Architect, Orchestrator e Coder integrano procedure di Matt Pocock con licenza MIT. Per gli altri profili la tabella indica i principi di riferimento, non componenti installati.
+Software Architect, Orchestrator, Coder e Reviewer integrano procedure di Matt Pocock con licenza MIT. Il Reviewer conserva la procedura Kanban di Hermes. L’Assistant definisce come leggere le anomalie, non un nuovo sistema di esecuzione.
 
 | Ruolo | Riferimento | Adattamento |
 |---|---|---|
 | Software Architect | [Fonti e adattamenti](software-architect/README.md) | Modalità Auto e Full, specifica versionata, Wayfinder solo per progetti multisessione. |
 | Orchestrator | [Fonti e differenze rispetto a Matt Pocock e Agent Orchestrator](orchestrator/README.md) | Issue verticali, ammissione esplicita, rientri e integrazione; nessun secondo dispatcher. |
-| Orchestrator Assistant | [Recupero Hermes](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/hermes_cli/kanban_db_dispatch.py) e [cron](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/website/docs/user-guide/features/cron.md) | Esaminare anomalie residue, senza replicare il recupero del dispatcher. |
+| Orchestrator Assistant | [Diagnosi e contratto del monitor](orchestrator-assistant/README.md) | Esaminare anomalie residue e avvisi obsoleti senza duplicare il dispatcher. |
 | Coder | [Metodo TDD e fonti del profilo](coder/README.md) | Verificare il comportamento, documentare i vincoli non ovvi e consegnare prove concise sulla PR. |
-| Reviewer | [Hermes · sdlc-review](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/skills/devops/sdlc-review/SKILL.md) | Riutilizzare le transizioni native. La procedura locale aggiunge SHA, prove e conteggio dei giri per feature, non per card. |
+| Reviewer | [Fonti e differenze](reviewer/README.md) | Esame della specifica e delle regole del progetto; transizione nativa legata a PR, SHA e giro della feature. |
 
 ## Prove comportamentali per la revisione delle bozze
 

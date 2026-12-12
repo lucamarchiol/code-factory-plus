@@ -14,6 +14,10 @@ Questo repository contiene **le specifiche**, non un’installazione della facto
 
 **[Coder · codice, test e consegna](profiles/coder/README.md)** · Nomi di dominio, documentazione mirata, controlli automatici e un solo commento di consegna per PR.
 
+**[Reviewer · giudizio indipendente](profiles/reviewer/README.md)** · Verifica requisiti e standard sulla revisione coperta dalla CI.
+
+**[Orchestrator Assistant · supervisione](profiles/orchestrator-assistant/README.md)** · Diagnosi delle sole anomalie residue, senza riavviare il lavoro.
+
 ## Percorso di un’idea
 
 ```text

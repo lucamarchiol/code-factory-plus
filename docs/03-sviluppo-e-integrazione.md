@@ -27,6 +27,8 @@ Il Coder scrive anche i test. Quando applicabile dimostra che il test fallisce p
 
 Il Reviewer legge prima i criteri di accettazione, il diff e le evidenze. Il riepilogo del Coder non costituisce una prova. Una sessione distinta e un modello diverso riducono la dipendenza dal ragionamento iniziale, senza garantire assenza di errori condivisi.
 
+Il [Reviewer](../profiles/reviewer/README.md) produce un solo verdetto con prove sulla specifica e sulle regole del progetto. Riconcilia pubblicazione GitHub e transizione Kanban separatamente: se la prima è riuscita ma è mancata la seconda, non ripubblica alla cieca. Il numero di review della card non determina quanti giri della feature restano.
+
 ## Correzioni e collisioni
 
 1. **Primo esito negativo imputabile alla feature:** CI fallita, difetto rilevato dal Reviewer o conflitto di integrazione. Restituire il lavoro al Coder con evidenze e istruzioni precise. Se la CI è rossa, non convocare il Reviewer.
