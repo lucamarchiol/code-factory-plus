@@ -17,3 +17,7 @@ Valutare controlli deterministici in CI, specifici per lo stack, senza introdurr
 Partire con segnalazioni non bloccanti. Verificare i falsi positivi, in particolare per caricamenti dinamici, registrazioni implicite dei framework, comandi e API pubbliche. Segnalare le nuove anomalie senza ripubblicare a ogni PR l’intero arretrato.
 
 **Criterio di adozione:** il controllo deve individuare un caso noto di codice o dipendenza inutilizzata senza segnalare come eliminabile un componente caricato dinamicamente. Valutare separatamente i criteri di obsolescenza e il costo di manutenzione delle eccezioni. Nessuna rimozione o aggiornamento automatico: ogni modifica segue il normale percorso di test e review.
+
+## F02 · Strategia e valutazioni di business
+
+Conservare la [bozza dello Strategy Advisor](../profiles/strategy-advisor/SOUL.md) per quando servirà valutare se investire in un’idea, confrontare alternative commerciali, validare un mercato o preparare un business model. Nessuna skill commerciale nel percorso iniziale. Il progetto di un tool può partire direttamente dalla persona con il Software Architect e non richiede questo profilo.

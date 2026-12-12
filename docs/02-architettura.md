@@ -14,20 +14,19 @@ Per **board** si intende una board del Kanban nativo di Hermes, non una GitHub P
 | Esecuzione | Sessione e worktree della feature Alfa | Sessione e worktree della feature Beta |
 | Profili | Gli stessi profili, entro un unico perimetro di fiducia | Gli stessi profili, entro un unico perimetro di fiducia |
 
-I nomi sono esempi. Un numero di issue da solo non identifica il lavoro. Il repository, l’issue, la board, la card e la PR devono essere correlabili. Non servono sei profili nuovi per ogni progetto.
+I nomi sono esempi. Un numero di issue da solo non identifica il lavoro. Il repository, l’issue, la board, la card e la PR devono essere correlabili. I profili si riutilizzano tra progetti.
 
 ## Ruoli e autorità
 
 | Profilo | Decide o produce | Non deve |
 |---|---|---|
-| Strategy Advisor | Valuta l’idea, il modello di business e l’esito da proporre alla persona | Avviare la produzione |
 | Software Architect | Definisce specifiche e decisioni tecniche, prepara il repository | Implementare le feature o cambiare il mandato approvato |
 | Orchestrator | Pianifica, crea issue e card, coordina documenti generali, stabilisce e autorizza l’ordine di integrazione | Scrivere il codice delle feature, approvarsi il lavoro o aggirare i controlli |
 | Orchestrator Assistant | Rileva anomalie e segue procedure di recupero circoscritte | Ridefinire priorità, aprire feature o decidere merge |
 | Coder | Scrive test, codice e documentazione locale; apre e aggiorna la PR | Modificare unilateralmente regole generali, approvare o integrare la propria PR |
 | Reviewer | Verifica criteri, diff e prove con un altro modello; approva o chiede modifiche | Correggere il codice, decidere l’ordine dei merge o ignorare la CI |
 
-Sono profili riutilizzabili, non sei conversazioni permanenti. L’Orchestrator lavora in sessioni circoscritte al progetto e ricostruisce la situazione dalle fonti persistenti. Il dispatcher Hermes assegna il lavoro già autorizzato: la chiusura della chat di pianificazione non deve fermare la coda.
+Lo Strategy Advisor è [rinviato](07-sviluppi-futuri.md). I profili non sono conversazioni permanenti. L’Orchestrator lavora in sessioni circoscritte al progetto e ricostruisce la situazione dalle fonti persistenti. Il dispatcher Hermes assegna il lavoro già autorizzato: la chiusura della chat di pianificazione non deve fermare la coda.
 
 ## Quale fonte prevale?
 

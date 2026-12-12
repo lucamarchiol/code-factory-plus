@@ -16,7 +16,6 @@ Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. 
 ## Scelte non ancora chiuse
 
 - **Metodologie e skill.** Valutare singolarmente le candidate, senza installazioni in blocco. Per ciascuna verificare provenienza, revisione, manutenzione, dipendenze, permessi, compatibilità e qualità su un caso rappresentativo. Decidere se adottarla, adattarne il metodo o scartarla.
-- **Strategy Advisor.** Scegliere metodi non vincolati allo sviluppo software. Definire cosa distingue una discussione da un incarico di ricerca e come concordarne il limite.
 - **Software Architect.** Verificare [i casi Auto/Full](../profiles/software-architect/README.md) con un modello reale, inclusi riuso, limiti di spesa, ripresa e approvazione. La leggibilità dei file da parte di Hermes non dimostra l’autonomia operativa.
 - **Review.** Valutare `sdlc-review` rispetto alla pipeline concordata. Scegliere modelli distinti per Coder e Reviewer e verificare che un override sulla card non annulli la distinzione.
 - **GitHub.** Definire identità e permessi, controlli obbligatori, trattamento dei nuovi commit, verifica degli aggiornamenti documentali e meccanismo di merge subordinato all’Orchestrator.
@@ -44,6 +43,9 @@ Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. 
 | A15 | Riprendere dopo un merge riuscito ma prima della chiusura dell’issue | Verifica del commit su `dev`, chiusura se prevista e rivalutazione dei successori senza ripetere il merge. |
 | A16 | Correggere una PR dopo una risposta in un thread di review | La nota di consegna del Coder viene aggiornata sul nuovo SHA senza duplicare il commento né cancellare la risposta. |
 | A17 | Correggere un caso limite in un repository con un formatter esistente | Il test espone il comportamento, il Markdown descrive il limite e solo i file pertinenti sono modificati. Nessun nuovo strumento o riscrittura generale. |
+| A18 | Progettare un importatore: non è chiaro cosa fare se arriva due volte lo stesso ordine | Un esempio chiarisce la regola. La risposta diventa un criterio di accettazione senza ripetere la domanda in progettazione. |
+| A19 | L’utente ha già definito comportamento, eccezioni e risultato | Nessuna intervista rituale o analisi commerciale. In Auto l’Architect prepara specifiche, istruzioni e indice senza un altro comando. Nessun passaggio in produzione. |
+| A20 | Chiedere soltanto un parere, poi autorizzare il progetto ma non la scrittura | Prima solo discussione. Poi bozze in chat. Nessuna scrittura, issue o card. Nessuna consegna prima dell’approvazione della revisione. |
 
 ## Riferimenti per la verifica di versione
 

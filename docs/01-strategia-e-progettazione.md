@@ -2,34 +2,15 @@
 
 [Indice](../README.md) · [Architettura multiprogetto →](02-architettura.md)
 
-## Strategy Advisor
+## Primo passaggio: il mandato di progettazione
 
-È l’interlocutore della persona che propone l’idea. Il suo compito è decidere insieme a lei **se procedere e quale risultato produrre**. Non parte dal presupposto che serva software, né che l’idea abbia necessariamente uno scopo commerciale.
+La persona si rivolge direttamente allo Software Architect. «Progetta un tool per…» è un mandato sufficiente per definire e documentare lo strumento. Non autorizza scritture esterne, sviluppo o consegna. Una domanda esplorativa resta una conversazione. Lo [Strategy Advisor è rinviato](07-sviluppi-futuri.md).
 
-Un solo profilo riunisce analisi dell’idea, modello di business e valutazione delle alternative. Le metodologie sono strumenti selezionabili, non altrettanti agenti né una sequenza obbligatoria di analisi.
-
-| Situazione | Comportamento atteso |
-|---|---|
-| Discussione esplorativa | Fare domande, contestare premesse e proporre alternative. Non creare repository, avviare sviluppo o trasformare il confronto in una ricerca estesa. |
-| Ipotesi da verificare | Individuare il dato che cambierebbe la decisione. Concordare perimetro e limite dell’approfondimento prima di una ricerca impegnativa. |
-| Opportunità commerciale | Esaminare destinatari, bisogno, alternative, ricavi, costi e rischi, separando prove e ipotesi. |
-| Decisione | Raccomandare un esito, motivarlo, indicare l’incertezza residua e il prossimo impegno minimo. Anche fermarsi è un esito valido. |
-
-**Metodi candidati:** Business Model Canvas, Lean Canvas, Jobs to Be Done, analisi di mercato, scenari economici ed esperimenti di validazione. Non sono skill già scelte o installate. Nessun secondo agente di business analysis è richiesto nella configurazione iniziale.
-
-### Prima approvazione: che cosa realizzare
-
-Lo Strategy Advisor consegna una breve scheda di decisione: problema, destinatari, risultato desiderato, alternative scartate e ragione, evidenze, ipotesi, limiti e decisione richiesta. La persona può scegliere di:
-
-- abbandonare, rinviare o validare l’idea con un esperimento;
-- produrre un documento, un PDF, un pitch, una presentazione o un piano marketing;
-- realizzare un prototipo, un MVP o un prodotto software.
-
-Solo un esito che richiede sviluppo software ed è stato approvato passa al Software Architect. Un MVP può essere anche un esperimento manuale. Agenti operativi per pitch, marketing o altri risultati potranno affiancare il Software Architect in futuro: non sono parte della factory iniziale.
+Se il comportamento è da precisare, l’Architect usa [shape-tool](../profiles/software-architect/skills/shape-tool/SKILL.md): parte da un’operazione, distingue cosa cambia e cosa resta manuale, verifica regole ed eccezioni su esempi. Se la richiesta è già precisa, non ripete l’intervista. Le risposte alimentano la specifica, non una scheda da approvare separatamente.
 
 ## Software Architect
 
-Riceve la decisione approvata, non la cronologia dello Strategy Advisor. In **Auto** (default) si assume le decisioni tecniche entro il mandato. In **Full** le discute con la persona. A parità di requisiti, il rigore della progettazione non cambia. Non implementa le feature applicative.
+In **Auto** (default) si assume le decisioni tecniche entro il mandato. In **Full** le discute con la persona. A parità di requisiti, il rigore della progettazione non cambia. Non implementa le feature applicative.
 
 Definisce, in misura proporzionata al progetto:
 
@@ -39,10 +20,10 @@ Definisce, in misura proporzionata al progetto:
 4. criteri di accettazione, strategia dei test e verifiche richieste in CI;
 5. convenzioni Git, istruzioni per lavorare sul repository e limiti di accesso.
 
-Il [profilo Software Architect](../profiles/software-architect/README.md) usa `grilling` e `domain-modeling`, poi `to-spec`. Per lavori su più sessioni può consultare Wayfinder. Coerenza tecnologica e proporzionalità hanno pari valore: è ammesso uno stack alternativo, anche tramite riuso o fork motivato. [Preferenze e criteri](../profiles/software-architect/skills/grilling/references/technology-stacks.md).
+Il [profilo Software Architect](../profiles/software-architect/README.md) usa `grilling` e `domain-modeling`, poi `to-spec` nella stessa sessione senza attendere un comando aggiuntivo. Prepara la bozza, le istruzioni e l’indice per l’Orchestrator nel perimetro autorizzato; senza permesso di scrittura li presenta in chat. Per lavori su più sessioni può consultare Wayfinder. Coerenza tecnologica e proporzionalità hanno pari valore: è ammesso uno stack alternativo, anche tramite riuso o fork motivato. [Preferenze e criteri](../profiles/software-architect/skills/grilling/references/technology-stacks.md).
 
-### Seconda approvazione: autorizzare la produzione
+### Approvazione della revisione: autorizzare la produzione
 
-La persona approva le specifiche e il perimetro di sviluppo. Il Software Architect prepara il repository GitHub e le istruzioni portabili, quindi consegna all’Orchestrator un [passaggio strutturato](04-passaggi-e-documentazione.md) riferito a una revisione precisa. Le questioni bloccanti restano esplicite: non si trasformano in assunzioni del Coder.
+La persona approva le specifiche e il perimetro di sviluppo. Con le autorizzazioni necessarie, il Software Architect verifica che il repository GitHub contenga la revisione approvata e le istruzioni portabili, quindi consegna all’Orchestrator un [passaggio strutturato](04-passaggi-e-documentazione.md) riferito a una revisione precisa. Le questioni bloccanti restano esplicite: non si trasformano in assunzioni del Coder.
 
 **Criterio di uscita:** un esecutore che non ha partecipato alle conversazioni deve poter capire dal repository cosa realizzare, cosa non cambiare e come dimostrare il risultato. Lo stesso materiale deve consentire di scegliere tra il percorso Hermes e l’alternativa FreeHand.

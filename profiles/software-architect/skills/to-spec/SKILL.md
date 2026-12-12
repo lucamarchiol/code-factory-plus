@@ -11,7 +11,7 @@ metadata:
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-Read the approved mandate, the existing draft and relevant decisions, including the Wayfinder map when present. Load the policy through `skill_view(name="grilling", file_path="references/decision-policy.md")` if not already loaded. Produce the document in the project language. Keep product constraints, delegated choices and unverified assumptions distinguishable. Use the project's existing specification path, otherwise `docs/SPEC.md`. Without write authorization, return the draft without touching files.
+Read the design mandate (a direct design request is sufficient), the existing draft and relevant decisions, including the Wayfinder map when present. Load the policy through `skill_view(name="grilling", file_path="references/decision-policy.md")` if not already loaded. Produce the document in the project language. Keep product constraints, delegated choices and unverified assumptions distinguishable. Use the project's existing specification path, otherwise `docs/SPEC.md`. Without write authorization, return the draft without touching files.
 
 ## Process
 
@@ -22,6 +22,8 @@ Read the approved mandate, the existing draft and relevant decisions, including 
 In Auto, choose and explain how these tests will prove the required behavior. In Full, use the decisions reached during grilling. Return unresolved material questions to the interview; do not silently invent answers.
 
 3. Write a versioned Markdown draft using the template below. Link existing glossary, ADRs and relevant decisions instead of duplicating them. Do not publish issues, apply work labels, dispatch agents or start implementation.
+
+For a tool, reuse the rules from `shape-tool` or the direct brief. Put the intended workflow, roles and boundaries in Solution; turn each resolved example into an observable acceptance criterion under its rule. Preserve unanswered cases as explicit blockers, never as defaults. Record a current manual step only if it explains a constraint. A small tool needs no separate discovery report.
 
 <spec-template>
 
@@ -89,6 +91,8 @@ Any further notes about the feature.
 
 ## Approval and transfer
 
+In the same pass prepare or update the project instructions (`AGENTS.md` or existing equivalent) and a short document index for the Orchestrator. Include scope, prerequisites, verification commands or clearly marked unverified checks, dependencies and links to the criteria. For a small project the index can be a section in the spec. Add glossary and ADRs only when useful. Without write permission return these drafts in chat. Do not mark the index approved or send it yet.
+
 Present a short decision summary: what will be delivered, what is excluded, meaningful commitments, risks and blockers. Identify the exact draft revision. Do not ask the user to ratify each delegated technology. The final approval of this revision is mandatory in both modes. Keep the approval receipt separate from the revision it identifies.
 
-Only after approval, deliver a concise handoff to the Orchestrator: repository, approved revision, mode and scope, source documents, binding decisions, dependencies, acceptance criteria, required checks and residual open items. Block unresolved work. A substantive revision needs fresh approval. Never create feature issues or Kanban cards.
+Only after explicit approval and with a verified repository revision, deliver a concise handoff to the Orchestrator: repository, approved revision, mode and scope, source documents, binding decisions, dependencies, acceptance criteria, required checks and residual open items. Block unresolved work. A substantive revision needs fresh approval. Never create feature issues or Kanban cards.

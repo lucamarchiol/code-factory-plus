@@ -11,7 +11,7 @@ metadata:
 
 # Design interview · Auto / Full
 
-Use this for an approved software design, not to trigger execution. Respond in the user's language. With Hermes, load `skill_view(name="grilling", file_path="references/decision-policy.md")` and `skill_view(name="domain-modeling")` before the first design round. For stack selection or reuse read `references/technology-stacks.md` through this skill. If a necessary reference is unavailable, state the gap rather than silently switching modes.
+A direct request to design a tool is a design mandate, not approval of implementation. Reuse any flow, rules, examples and exclusions from `shape-tool` or the user's brief. Resolve only gaps or contradictions; never repeat the intake. Respond in the user's language. With Hermes, load `skill_view(name="grilling", file_path="references/decision-policy.md")` and `skill_view(name="domain-modeling")` before the first design round. For stack selection or reuse read `references/technology-stacks.md` through this skill. If a necessary reference is unavailable, state the gap rather than silently switching modes.
 
 Stress-test the plan until the consequential decisions are resolved. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
@@ -39,4 +39,4 @@ Finding _facts_ is your job. Use the smallest relevant evidence; prefer a manife
 
 Save concrete examples, non-goals, constraints and acceptance criteria in the authorized draft as they emerge. The glossary and ADRs alone are not a specification. For multi-session design only, load `references/wayfinder.md` via `skill_view` on `grilling`. No map is needed for an ordinary session.
 
-Finish when every in-scope branch is settled or explicitly blocked. A missing business decision stays open; a delegated design choice is not a request for user confirmation. Use `to-spec` to formalize the result. For blocked work, mark the draft as such. Always obtain explicit approval of the resulting revision before production handoff.
+Finish when every in-scope branch is settled or explicitly blocked. A missing business decision stays open; a delegated design choice is not a request for user confirmation. Load `skill_view(name="to-spec")` immediately to formalize the result in this session. No separate user command is needed. For blocked work, mark the draft as such. Always obtain explicit approval of the resulting revision before production handoff.

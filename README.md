@@ -2,13 +2,13 @@
 
 **Specifiche di progetto · 12 dicembre 2026 · Riferimento: Hermes Agent v1.0.0**
 
-Una persona discute un’idea, decide se investirci e approva il progetto. Se serve software, la factory organizza lo sviluppo di più progetti indipendenti fino all’integrazione su `dev`. L’utente torna a intervenire quando occorre una decisione o il ciclo automatico non risolve un problema.
+La persona descrive direttamente allo Software Architect il tool desiderato e approva la specifica prima dello sviluppo. La factory organizza lo sviluppo di più progetti indipendenti fino all’integrazione su `dev`. L’utente torna a intervenire quando occorre una decisione o il ciclo automatico non risolve un problema.
 
 Questo repository contiene **le specifiche**, non un’installazione della factory. I profili, le board, le credenziali, i controlli CI e i processi descritti non vengono attivati da questi file.
 
 **[Bozze dei profili e selezione minima delle skill](profiles/README.md)** · Identità, procedure, fonti e prove di comportamento per ciascun ruolo. Questi file non modificano i profili Hermes in uso.
 
-**[Software Architect · Auto e Full](profiles/software-architect/README.md)** · Delega delle scelte tecniche, preferenze di stack e procedure basate sulle skill di Matt Pocock.
+**[Software Architect · Auto e Full](profiles/software-architect/README.md)** · Guida al processo con `shape-tool`, scelte tecniche e specifiche per l’Orchestrator.
 
 **[Orchestrator · dalle specifiche al merge](profiles/orchestrator/README.md)** · Pianificazione delle issue con `to-tickets`, coordinamento Kanban e integrazione su `dev` con `cf-flow`.
 
@@ -17,13 +17,10 @@ Questo repository contiene **le specifiche**, non un’installazione della facto
 ## Percorso di un’idea
 
 ```text
-Persona ↔ Strategy Advisor
-                 │
-                 ├── Fermarsi, rinviare o validare l’ipotesi
-                 ├── Documento, pitch, presentazione o marketing
-                 └── Software approvato
+                   Persona: mandato di progettazione
                            ↓
                    Software Architect ↔ Persona
+                   Flusso ed esempi se servono → progetto → bozza
                            ↓ approvazione del progetto
                    Repository GitHub + specifiche portabili
                            ├── Hermes: Orchestrator → Kanban → Coder → CI → Reviewer
@@ -33,6 +30,8 @@ Persona ↔ Strategy Advisor
                            │                      merge su dev
                            └── Alternativa: FreeHand in Docker isolato
 ```
+
+Lo Strategy Advisor e l’analisi commerciale sono [rinviati](docs/07-sviluppi-futuri.md).
 
 L’**Orchestrator Assistant** sorveglia l’esecuzione Hermes e segnala anomalie. Non pianifica le feature e non decide i merge.
 

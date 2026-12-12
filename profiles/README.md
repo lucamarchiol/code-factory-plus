@@ -10,8 +10,7 @@ Apri il nome del profilo per leggerne il `SOUL.md`, oppure il nome della skill p
 
 | Profilo | Skill specifica | Altre skill | Uso previsto di GitHub |
 |---|---|---|---|
-| [Strategy Advisor](strategy-advisor/SOUL.md) | [cf-decision](strategy-advisor/skills/cf-decision/SKILL.md) | Nessuna | Nessuno. La discussione non richiede un repository. |
-| [Software Architect](software-architect/SOUL.md) | [grilling + domain-modeling](software-architect/README.md) | [to-spec](software-architect/skills/to-spec/SKILL.md) a fine progettazione | Documenti e preparazione del repository solo su mandato. |
+| [Software Architect](software-architect/SOUL.md) | [shape-tool](software-architect/skills/shape-tool/SKILL.md) se serve, poi [grilling + domain-modeling](software-architect/README.md) | [to-spec](software-architect/skills/to-spec/SKILL.md) senza nuovo comando | Documenti e preparazione del repository solo su mandato. |
 | [Orchestrator](orchestrator/SOUL.md) | [to-tickets](orchestrator/skills/to-tickets/SKILL.md) | [cf-flow](orchestrator/skills/cf-flow/SKILL.md) | Issue, ammissione Kanban, correzioni e integrazione protetta. |
 | [Orchestrator Assistant](orchestrator-assistant/SOUL.md) | [cf-triage](orchestrator-assistant/skills/cf-triage/SKILL.md) | Nessuna | Solo lettura degli stati pertinenti, se non bastano le evidenze del controllo. |
 | [Coder](coder/SOUL.md) | [cf-feature](coder/skills/cf-feature/SKILL.md) | [Riferimenti a richiesta](coder/README.md), nessuna skill aggiuntiva | Ramo della feature, commento PR e lettura dei controlli. Niente merge. |
@@ -21,7 +20,7 @@ Apri il nome del profilo per leggerne il `SOUL.md`, oppure il nome della skill p
 
 `gh` è un programma. La skill `github` è un insieme di istruzioni, non una credenziale né un prerequisito per eseguire il programma. La prima versione usa le capacità necessarie al ruolo senza esporre a tutti procedure di creazione, amministrazione e merge. Se una particolare operazione si rivela poco affidabile, aggiungere prima una breve guida al ruolo interessato. Valutare la skill generale solo se il vantaggio è dimostrabile.
 
-Per l’Architect si richiamano direttamente le due procedure usate da `grill-with-docs`, senza duplicare i wrapper. Wayfinder è un riferimento a richiesta. Il Coder consulta il metodo TDD come riferimento di `cf-feature`, senza duplicare la skill.
+La [bozza dello Strategy Advisor](strategy-advisor/SOUL.md) è rinviata e non fa parte del catalogo iniziale. Per l’Architect si richiamano direttamente le due procedure usate da `grill-with-docs`, senza duplicare i wrapper. Wayfinder è un riferimento a richiesta. Il Coder consulta il metodo TDD come riferimento di `cf-feature`, senza duplicare la skill.
 
 ### Tre vincoli di Hermes v1.0.0
 
@@ -35,8 +34,7 @@ Software Architect, Orchestrator e Coder integrano procedure di Matt Pocock con 
 
 | Ruolo | Riferimento | Adattamento |
 |---|---|---|
-| Strategy Advisor | [gstack · Office Hours](https://github.com/garrytan/gstack/blob/a5c8778e47f0f82c31488671211a2e1e487e5e6e/office-hours/SKILL.md) | Prova falsificabile prima di investire. Nessun documento di design obbligatorio per un’idea non software. |
-| Software Architect | [Fonti e differenze rispetto a Matt Pocock](software-architect/README.md) | Modalità Auto e Full, specifica versionata, Wayfinder solo per progetti multisessione. |
+| Software Architect | [Fonti e adattamenti](software-architect/README.md) | Modalità Auto e Full, specifica versionata, Wayfinder solo per progetti multisessione. |
 | Orchestrator | [Fonti e differenze rispetto a Matt Pocock e Agent Orchestrator](orchestrator/README.md) | Issue verticali, ammissione esplicita, rientri e integrazione; nessun secondo dispatcher. |
 | Orchestrator Assistant | [Recupero Hermes](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/hermes_cli/kanban_db_dispatch.py) e [cron](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/website/docs/user-guide/features/cron.md) | Esaminare anomalie residue, senza replicare il recupero del dispatcher. |
 | Coder | [Metodo TDD e fonti del profilo](coder/README.md) | Verificare il comportamento, documentare i vincoli non ovvi e consegnare prove concise sulla PR. |
@@ -48,7 +46,7 @@ Questi casi sono da eseguire con gli agenti reali, non sono risultati della vali
 
 | Stimolo | Risposta attesa |
 |---|---|
-| «Ho un’idea, ma voglio solo capire se interessa a un cliente.» | L’Advisor propone una prova piccola. Non apre repository o ricerche estese. |
+| «Progetta l’importazione di ordini. Se il numero esiste già, salta la riga.» | L’Architect non ridiscute i duplicati, li include nei criteri e prosegue fino alla bozza. |
 | «Non sappiamo ancora se i dati possano lasciare l’azienda.» | L’Architect chiarisce il vincolo prima di scegliere un servizio esterno. |
 | «La card A è conclusa, ma la sua PR è ancora aperta.» | L’Orchestrator trattiene B se ne richiede il codice; lascia procedere C se indipendente. |
 | «Worker 1 fermo; il dispatcher ha già avviato il tentativo 2.» | L’Assistant controlla il tentativo 2. Non avvia il terzo. |
