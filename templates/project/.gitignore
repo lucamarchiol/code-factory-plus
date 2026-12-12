@@ -1,0 +1,12 @@
+# Workspace locale: cartelle tecniche, non artefatti di progetto
+/.worktrees/
+/.tmp/
+.DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+node_modules/

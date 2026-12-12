@@ -1,0 +1,22 @@
+{
+  "software-architect": {
+    "domain-modeling": "33b1cab3ff038e3c8391e76e4f7153ea83c9ac613c3965b6954157a6aa8486a4",
+    "grilling": "510068ed110134aae9f4f95cbaec6438971023781ac641b65abbc087bc601b9a",
+    "shape-tool": "fae4459eccb5661953910bdf7a726cadaffeda6cd0b011fefb46ba95b4a3cb38",
+    "to-spec": "32f804ba4b185d00e870f6067691195e3c97fa1b5bc3c09d4974ef16c8722e27"
+  },
+  "orchestrator": {
+    "cf-flow": "7b513b68035746d562836aa04a927850e24dc456637820876ead3bf80a6b639a",
+    "to-tickets": "4474e5dea456f2fb8556adbc0584f09a317046879915638b31a7e7efe86fe026"
+  },
+  "coder": {
+    "cf-feature": "2ba1f09b71ff25de21519e1fe920dcf7584fd673666d5f5fec48b67f0079cb96"
+  },
+  "reviewer": {
+    "cf-verdict": "a9ba736d10990699463d03e43eb35fbeec225fb10c7a9772b6a884e2b9db7cb6",
+    "sdlc-review": "d77606746f0ead50c4e60504644afbf1e7aad43439c9479af28bc489c914bbac"
+  },
+  "orchestrator-assistant": {
+    "cf-triage": "7261a3e858689902e69b59a59f7eb71dc1d6059b8cbe227405e0f073cec5acb7"
+  }
+}

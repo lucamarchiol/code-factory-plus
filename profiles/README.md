@@ -4,7 +4,9 @@
 
 **Prima bozza, non installata.** Ogni cartella rappresenta il contenuto da valutare per un profilo indipendente. `SOUL.md` definisce identità e confini. `SKILL.md` descrive un compito ricorrente. Le istruzioni del singolo prodotto restano nel suo repository. Nessun profilo ha bisogno dell’intero catalogo della factory.
 
-## Selezione proposta
+## Cataloghi chiusi per ruolo
+
+Il [lock delle skill](skills.lock.json) fissa nomi e contenuti ammessi. Nessun agente della factory può installare, creare, aggiornare, disabilitare o cancellare skill. Può soltanto proporre una variazione nel [registro della factory](../docs/PROPOSTE-SKILL.md). Il [controllo del catalogo](../docs/08-workspace.md#controlli-disponibili) precede l’avvio; serve anche l’isolamento in sola lettura.
 
 Apri il nome del profilo per leggerne il `SOUL.md`, oppure il nome della skill per esaminare la procedura.
 
@@ -18,7 +20,7 @@ Apri il nome del profilo per leggerne il `SOUL.md`, oppure il nome della skill p
 
 ### Perché non aggiungere subito `github`, `grill-me` o una seconda skill TDD?
 
-`gh` è un programma. La skill `github` è un insieme di istruzioni, non una credenziale né un prerequisito per eseguire il programma. La prima versione usa le capacità necessarie al ruolo senza esporre a tutti procedure di creazione, amministrazione e merge. Se una particolare operazione si rivela poco affidabile, aggiungere prima una breve guida al ruolo interessato. Valutare la skill generale solo se il vantaggio è dimostrabile.
+`gh` è un programma. La skill `github` è un insieme di istruzioni, non una credenziale né un prerequisito per eseguire il programma. La prima versione usa le capacità necessarie al ruolo senza esporre a tutti procedure di creazione, amministrazione e merge. Se un’operazione si rivela poco affidabile, proporre il cambiamento nel registro con un esempio verificabile. Nessun aggiornamento autonomo.
 
 La [bozza dello Strategy Advisor](strategy-advisor/SOUL.md) è rinviata e non fa parte del catalogo iniziale. Per l’Architect si richiamano direttamente le due procedure usate da `grill-with-docs`, senza duplicare i wrapper. Wayfinder è un riferimento a richiesta. Il Coder consulta il metodo TDD come riferimento di `cf-feature`, senza duplicare la skill.
 

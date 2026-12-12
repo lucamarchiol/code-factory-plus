@@ -20,7 +20,7 @@ Il contesto nativo di una card può contenere commenti e tentativi precedenti. T
 
 ## Responsabilità sui file del progetto gestito
 
-I nomi seguenti sono **un esempio di convenzione**, non file già creati in questo repository.
+Il [template](../templates/project/README.md) offre README, specifica e regole Git. Gli altri file nascono quando servono, nel [perimetro di scrittura del ruolo](08-workspace.md). Sessioni e file temporanei non sono documentazione di progetto.
 
 | Documento | Responsabile e regola di modifica |
 |---|---|
@@ -32,6 +32,8 @@ I nomi seguenti sono **un esempio di convenzione**, non file già creati in ques
 | Test, istruzioni locali e note di verifica | Chi svolge il task aggiorna solo gli artefatti di propria competenza. Il Reviewer registra il verdetto sulla PR e sulla card. |
 
 Prima del passaggio di consegne ogni agente aggiorna gli artefatti del proprio task. Per il Coder è obbligatorio documentare comportamento, limiti, verifiche eseguite e impatti locali. Se manca questo aggiornamento il lavoro non è pronto per la review. Non si introduce un file globale di avanzamento scritto in parallelo dai Coder.
+
+Le variazioni alle skill si propongono soltanto nel [registro centrale](PROPOSTE-SKILL.md) tramite il passaggio al coordinatore. Niente copie nelle cartelle dei prodotti, modifiche del catalogo o installazioni autonome.
 
 ## Richiesta di modifica generale
 

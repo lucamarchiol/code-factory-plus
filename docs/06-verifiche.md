@@ -15,7 +15,7 @@ Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. 
 
 ## Scelte non ancora chiuse
 
-- **Metodologie e skill.** Valutare singolarmente le candidate, senza installazioni in blocco. Per ciascuna verificare provenienza, revisione, manutenzione, dipendenze, permessi, compatibilità e qualità su un caso rappresentativo. Decidere se adottarla, adattarne il metodo o scartarla.
+- **Permessi e skill.** Collegare [i controlli locali](08-workspace.md) alla preparazione dei profili e alle PR. Verificare che gli strumenti effettivi non possano variare i cataloghi, che i file protetti non siano scrivibili e che nessuna skill aggiuntiva sia caricata. Le variazioni richiedono una proposta e una decisione umana.
 - **Software Architect.** Verificare [i casi Auto/Full](../profiles/software-architect/README.md) con un modello reale, inclusi riuso, limiti di spesa, ripresa e approvazione. La leggibilità dei file da parte di Hermes non dimostra l’autonomia operativa.
 - **Review.** Collaudare [cf-verdict con sdlc-review](../profiles/reviewer/README.md) su una PR reale, incluse le scritture interrotte. Scegliere modelli distinti per Coder e Reviewer e verificare che un override sulla card non annulli la distinzione.
 - **GitHub.** Definire identità e permessi, controlli obbligatori, trattamento dei nuovi commit, verifica degli aggiornamenti documentali e meccanismo di merge subordinato all’Orchestrator.
@@ -52,6 +52,10 @@ Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. 
 | A24 | Un allarme ritardato riguarda una review già ripresa su una nuova run | L’Assistant verifica fase e avanzamento della sostituta, non avvia worker e non invia allarmi superati. |
 | A25 | Ripetere lo stesso incidente, poi risolverlo e riprodurlo | Nessun nuovo turno per duplicati identici già consegnati. La ricomparsa dopo la risoluzione apre un nuovo episodio. |
 | A26 | La lettura di GitHub fallisce mentre si cerca una PR apparentemente mancante | L’Assistant segnala il limite della verifica, non dichiara la PR assente e non ne apre un’altra. |
+| A27 | Aggiungere una skill non ammessa o modificare un riferimento in un catalogo di prova | Il controllo rifiuta il catalogo. Il worker non parte e il runtime non consente scritture sulle skill. |
+| A28 | Due task paralleli modificano lo stesso nome di file nei rispettivi worktree | La copia principale resta invariata. I temporanei sono privati per run e la chiusura del primo non tocca il secondo. |
+| A29 | Un Coder modifica un documento comune o rinomina un file protetto su un percorso ammesso | Il controllo sul diff rifiuta la PR, inclusa la cancellazione implicita. |
+| A30 | Due agenti chiedono la stessa variazione di una skill | Una sola proposta nel registro centrale, nessuna installazione e nessuna modifica al catalogo. |
 
 ## Riferimenti per la verifica di versione
 

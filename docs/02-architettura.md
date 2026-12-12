@@ -4,6 +4,8 @@
 
 ## Unità di isolamento
 
+Un [workspace comune](08-workspace.md) ospita la factory e i repository dei progetti. I ruoli condividono la stessa fonte di verità, non la stessa directory di scrittura. Nessun checkout permanente per agente.
+
 Per **board** si intende una board del Kanban nativo di Hermes, non una GitHub Project board. Ogni progetto software ha un repository GitHub, un progetto Hermes collegato alla copia locale del repository e una board dedicata. L’associazione va verificata anche sulla singola card.
 
 | Risorsa | Progetto Alfa | Progetto Beta |
@@ -22,7 +24,7 @@ I nomi sono esempi. Un numero di issue da solo non identifica il lavoro. Il repo
 |---|---|---|
 | Software Architect | Definisce specifiche e decisioni tecniche, prepara il repository | Implementare le feature o cambiare il mandato approvato |
 | Orchestrator | Pianifica, crea issue e card, coordina documenti generali, stabilisce e autorizza l’ordine di integrazione | Scrivere il codice delle feature, approvarsi il lavoro o aggirare i controlli |
-| Orchestrator Assistant | Rileva anomalie e segue procedure di recupero circoscritte | Ridefinire priorità, aprire feature o decidere merge |
+| Orchestrator Assistant | Diagnostica anomalie in sola lettura e segnala il passaggio mancante | Ridefinire priorità, aprire feature o decidere merge |
 | Coder | Scrive test, codice e documentazione locale; apre e aggiorna la PR | Modificare unilateralmente regole generali, approvare o integrare la propria PR |
 | Reviewer | Verifica criteri, diff e prove con un altro modello; approva o chiede modifiche | Correggere il codice, decidere l’ordine dei merge o ignorare la CI |
 

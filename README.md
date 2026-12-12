@@ -4,9 +4,11 @@
 
 La persona descrive direttamente allo Software Architect il tool desiderato e approva la specifica prima dello sviluppo. La factory organizza lo sviluppo di più progetti indipendenti fino all’integrazione su `dev`. L’utente torna a intervenire quando occorre una decisione o il ciclo automatico non risolve un problema.
 
-Questo repository contiene **le specifiche**, non un’installazione della factory. I profili, le board, le credenziali, i controlli CI e i processi descritti non vengono attivati da questi file.
+Qui trovi **le specifiche, i profili, il template e i controlli locali**. Non è un’installazione della factory: i file non attivano profili, cron, permessi o CI.
 
-**[Bozze dei profili e selezione minima delle skill](profiles/README.md)** · Identità, procedure, fonti e prove di comportamento per ciascun ruolo. Questi file non modificano i profili Hermes in uso.
+[Template di progetto](templates/project/README.md) · [Workspace e permessi](docs/08-workspace.md) · [Proposte di skill](docs/PROPOSTE-SKILL.md)
+
+**[Profili e cataloghi autorizzati](profiles/README.md)** · Identità, procedure, fonti e prove di comportamento per ciascun ruolo. Questi file non modificano i profili Hermes in uso.
 
 **[Software Architect · Auto e Full](profiles/software-architect/README.md)** · Guida al processo con `shape-tool`, scelte tecniche e specifiche per l’Orchestrator.
 
@@ -50,6 +52,7 @@ L’**Orchestrator Assistant** sorveglia l’esecuzione Hermes e segnala anomali
 | [05 · Supervisione e recupero](docs/05-supervisione.md) | Come si recupera il lavoro senza duplicarlo o consumare turni inutili? |
 | [06 · Verifiche e decisioni aperte](docs/06-verifiche.md) | Cosa va ancora scelto o dimostrato prima di usare la factory? |
 | [07 · Sviluppi futuri](docs/07-sviluppi-futuri.md) | Quali miglioramenti valutare dopo l’avvio della factory? |
+| [08 · Workspace e permessi](docs/08-workspace.md) | Dove lavorano gli agenti, cosa possono scrivere e come si controllano le skill? |
 
 ## Decisioni di fondo
 
