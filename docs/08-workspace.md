@@ -38,7 +38,22 @@ Il permesso di decidere un merge non autorizza modifiche arbitrarie al contenuto
 
 Copiare solo il contenuto di `templates/project/`, compresi i file nascosti, in una cartella nuova e vuota. Non applicare il template sopra un repository esistente. Per un progetto già avviato rispettare le convenzioni esistenti, integrando solo le parti mancanti autorizzate. Non copiare la factory, i profili, gli strumenti di verifica o i registri nei singoli prodotti.
 
-Il template include `README.md`, `docs/SPEC.md` e `.gitignore`. Sostituire tutti i campi `{{…}}` e togliere quelli non pertinenti. Prima di abilitare i worker servono anche istruzioni di progetto approvate (`AGENTS.md` o equivalente esistente) e comandi di verifica controllati: il template da solo non autorizza lo sviluppo. Aggiungere codice, test, `docs/features/`, ADR e roadmap solo quando c’è contenuto effettivo. Niente cartelle vuote, copie numerate o altri diari di avanzamento.
+Il template include `README.md`, [AGENTS.md](../templates/project/AGENTS.md), `docs/SPEC.md` e `.gitignore`. Sostituire tutti i campi `{{…}}` e togliere quelli non pertinenti. Prima di abilitare i worker servono istruzioni di progetto approvate e comandi di verifica controllati: il template da solo non autorizza lo sviluppo. Aggiungere codice, test, `docs/features/`, ADR e roadmap solo quando c’è contenuto effettivo. Niente cartelle vuote, copie numerate o altri diari di avanzamento.
+
+## Ambiente di esecuzione
+
+Il limite sui **file da consegnare** non impedisce di preparare un ambiente di prova. L’Architect indica in `AGENTS.md` cosa richiede il progetto. Il responsabile dell’ambiente rende disponibili le risorse autorizzate prima della run. La feature usa quel sottoinsieme senza chiedere conferma per ogni esecuzione. Il Coder non modifica la politica o il catalogo.
+
+| Esigenza | Autonomia del Coder entro il mandato | Confine |
+|---|---|---|
+| Python o altri runtime | Creare un ambiente privato, ripristinare pacchetti dichiarati da fonti autorizzate, eseguire lint, build e test | Niente installazioni globali. Cambiare dipendenze versionate richiede il relativo perimetro di scrittura. Un `venv` non è una sandbox. |
+| CLI, API, database o server locale | Avviare il programma della feature, fornire input di prova, interrogare il risultato e arrestare i propri processi | Dati sintetici, porte e servizi dedicati alla run. Nessun effetto su ambienti condivisi o produzione. |
+| Web | Usare la suite del progetto o un browser con profilo pulito; verificare percorso utente, errori e stato finale | Solo applicazione e destinazioni approvate. Niente account personali, cookie della persona o artefatti nella root. |
+| GUI nativa | Testare l’applicazione in una sessione grafica o VM predisposta per i test | Nessun controllo automatico del desktop personale. Se l’ambiente non è disponibile, riportare il limite. |
+
+Il Reviewer può ripetere queste prove sulla revisione esatta in una copia effimera senza credenziali di pubblicazione. Un’esecuzione di test può scrivere nel proprio ambiente senza autorizzare il Reviewer a cambiare la PR. Se manca uno strumento, distinguere un impedimento di ambiente da un difetto. Completare le prove indipendenti possibili e segnalare quella mancante. Non chiedere una nuova skill per un eseguibile mancante.
+
+I controlli su `skills.lock.json` e sui percorsi Git non configurano interpreti, browser, reti o VM. Il template descrive il contratto: l’abilitazione effettiva resta una verifica del runtime.
 
 ## Temporanei
 

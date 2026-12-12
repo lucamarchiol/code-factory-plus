@@ -18,6 +18,10 @@ Apri il nome del profilo per leggerne il `SOUL.md`, oppure il nome della skill p
 | [Coder](coder/SOUL.md) | [cf-feature](coder/skills/cf-feature/SKILL.md) | [Riferimenti a richiesta](coder/README.md), nessuna skill aggiuntiva | Ramo della feature, commento PR e lettura dei controlli. Niente merge. |
 | [Reviewer](reviewer/SOUL.md) | [cf-verdict](reviewer/skills/cf-verdict/SKILL.md) | `sdlc-review` di Hermes | Leggere diff, test e CI; registrare il giudizio. Niente modifiche al codice o merge. |
 
+### Skill e strumenti sono distinti
+
+Una skill descrive **come** lavorare. Il progetto indica quali [risorse di test](../docs/08-workspace.md#ambiente-di-esecuzione) servono; il runtime decide cosa è accessibile. Il Coder non deve ottenere una nuova skill per creare un ambiente virtuale o avviare un programma già previsto. Per una procedura specialistica ricorrente può proporre una skill opzionale, da valutare separatamente dall’accesso allo strumento. Non precaricare tutte le procedure su ogni progetto.
+
 ### Perché non aggiungere subito `github`, `grill-me` o una seconda skill TDD?
 
 `gh` è un programma. La skill `github` è un insieme di istruzioni, non una credenziale né un prerequisito per eseguire il programma. La prima versione usa le capacità necessarie al ruolo senza esporre a tutti procedure di creazione, amministrazione e merge. Se un’operazione si rivela poco affidabile, proporre il cambiamento nel registro con un esempio verificabile. Nessun aggiornamento autonomo.

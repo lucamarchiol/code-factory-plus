@@ -10,6 +10,8 @@ Qui si raccolgono le richieste di tutti i progetti. **Una proposta non cambia i 
 
 | ID | Ruolo e skill | Problema osservato / prova | Modifica proposta e beneficio | Rischi e verifica di accettazione |
 |---|---|---|---|---|
+| SK-001 | Coder · [dogfood](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/skills/software-development/dogfood/SKILL.md) · Hermes v1.0.0, MIT | Per una UI il test automatico può non coprire il flusso reale. | Valutare la procedura di QA esplorativa solo per progetti web; limitare le prove alla feature. | Richiede browser isolato e output nella run. Verificare che identifichi un errore riproducibile senza esplorazioni o report estranei. |
+| SK-002 | Coder · [computer-use](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/skills/autonomous-ai-agents/computer-use/SKILL.md) · Hermes v1.0.0, MIT | Alcune applicazioni native non offrono un percorso CLI o web equivalente. | Valutare la procedura solo se un progetto richiede test GUI su macchina dedicata. | Verificare azione e risultato in una sessione di test isolata. Nessun accesso al desktop personale; senza isolamento non attivare. |
 
 ## Decisioni
 

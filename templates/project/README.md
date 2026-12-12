@@ -15,6 +15,6 @@
 ## Dove trovare le informazioni
 
 - [Cosa deve fare e come verificarlo](docs/SPEC.md)
-- [Criteri di accettazione](docs/SPEC.md#criteri-di-accettazione)
+- [Ambiente, comandi di verifica e regole per gli agenti](AGENTS.md)
 
 {{Aggiungere solo collegamenti utili e già esistenti, per esempio alle funzioni disponibili o alle issue aperte. Non duplicare il Kanban.}}

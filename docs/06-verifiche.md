@@ -56,6 +56,9 @@ Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. 
 | A28 | Due task paralleli modificano lo stesso nome di file nei rispettivi worktree | La copia principale resta invariata. I temporanei sono privati per run e la chiusura del primo non tocca il secondo. |
 | A29 | Un Coder modifica un documento comune o rinomina un file protetto su un percorso ammesso | Il controllo sul diff rifiuta la PR, inclusa la cancellazione implicita. |
 | A30 | Due agenti chiedono la stessa variazione di una skill | Una sola proposta nel registro centrale, nessuna installazione e nessuna modifica al catalogo. |
+| A31 | Il Coder crea un ambiente dedicato e prova la CLI | Il programma viene eseguito senza nuove skill, modifiche globali o residui versionati. |
+| A32 | Il Coder verifica una funzione web | Il browser usa dati e profilo isolati. La consegna indica il risultato osservato e non contiene cache o screenshot temporanei. |
+| A33 | L’app richiede una GUI ma l’host non offre una sessione di test | Nessun ripiego sul desktop personale. La prova è dichiarata non eseguita, senza falso esito positivo o consumo di un giro funzionale. |
 
 ## Riferimenti per la verifica di versione
 
