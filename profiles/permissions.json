@@ -1,0 +1,175 @@
+{
+  "hermes_commit": "0d1146454c1f98757ec420f14ab480c29dc8367e",
+  "hermes_skills": {
+    "computer-use": "autonomous-ai-agents/computer-use",
+    "dogfood": "software-development/dogfood",
+    "github": "software-development/github",
+    "grounded-citations": "research/grounded-citations",
+    "hermes-agent": "autonomous-ai-agents/hermes-agent",
+    "sdlc-review": "devops/sdlc-review",
+    "systematic-debugging": "software-development/systematic-debugging"
+  },
+  "research": {
+    "native_search": "web_search",
+    "api_search": "mcp__research__search",
+    "api_read": "mcp__research__extract"
+  },
+  "mcp_filter": {
+    "tools": {
+      "include": [
+        "search",
+        "extract"
+      ]
+    },
+    "sampling": {
+      "enabled": false
+    }
+  },
+  "common": {
+    "skills": [
+      "skills_list",
+      "skill_view"
+    ],
+    "file": [
+      "read_file",
+      "search_files"
+    ]
+  },
+  "roles": {
+    "software-architect": {
+      "tools": {
+        "file": [
+          "write_file",
+          "patch"
+        ],
+        "clarify": [
+          "clarify"
+        ],
+        "terminal": [
+          "terminal",
+          "process_manage"
+        ],
+        "vision": [
+          "vision_analyze"
+        ]
+      },
+      "github": [
+        "read",
+        "design_pr"
+      ],
+      "workspace": "design_docs"
+    },
+    "orchestrator": {
+      "tools": {
+        "file": [
+          "write_file",
+          "patch"
+        ],
+        "terminal": [
+          "terminal",
+          "process_manage"
+        ],
+        "kanban": [
+          "kanban_show",
+          "kanban_list",
+          "kanban_create",
+          "kanban_link",
+          "kanban_unblock",
+          "kanban_comment",
+          "kanban_block"
+        ],
+        "clarify": [
+          "clarify"
+        ]
+      },
+      "github": [
+        "read",
+        "manage_issues",
+        "planning_pr",
+        "merge_dev"
+      ],
+      "workspace": "shared_docs"
+    },
+    "coder": {
+      "tools": {
+        "file": [
+          "write_file",
+          "patch"
+        ],
+        "terminal": [
+          "terminal",
+          "process_manage"
+        ],
+        "browser": [
+          "browser_exec",
+          "browser_dialog"
+        ],
+        "computer_use": [
+          "computer_use"
+        ],
+        "vision": [
+          "vision_analyze"
+        ],
+        "kanban": [
+          "kanban_show",
+          "kanban_comment",
+          "kanban_heartbeat",
+          "kanban_block",
+          "kanban_request_review"
+        ]
+      },
+      "github": [
+        "read",
+        "feature_pr"
+      ],
+      "workspace": "feature_worktree"
+    },
+    "reviewer": {
+      "tools": {
+        "terminal": [
+          "terminal",
+          "process_manage"
+        ],
+        "browser": [
+          "browser_exec",
+          "browser_dialog"
+        ],
+        "computer_use": [
+          "computer_use"
+        ],
+        "vision": [
+          "vision_analyze"
+        ],
+        "kanban": [
+          "kanban_show",
+          "kanban_comment",
+          "kanban_heartbeat",
+          "kanban_block",
+          "kanban_request_changes",
+          "kanban_complete"
+        ]
+      },
+      "github": [
+        "read",
+        "review_pr"
+      ],
+      "workspace": "disposable_copy"
+    },
+    "orchestrator-assistant": {
+      "tools": {
+        "kanban": [
+          "kanban_show",
+          "kanban_list"
+        ]
+      },
+      "github": [
+        "read"
+      ],
+      "workspace": "diagnostic_snapshot"
+    }
+  },
+  "seed_metadata": {
+    ".bundled_manifest": "436d7901d999cb8f6bca4e5886d7f4e0aeb6359789060faa6815a1239ae3862d",
+    "autonomous-ai-agents/DESCRIPTION.md": "7f2427c7112d71235d92f68ba68392a4fed3d28a7636f522deb2748cb44fe7fc"
+  }
+}

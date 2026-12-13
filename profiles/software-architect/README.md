@@ -1,5 +1,9 @@
 # Software Architect · Auto e Full
 
+[Permessi e ricerca nativa/API](../../docs/09-strumenti-e-permessi.md) · [Catalogo fisso](../../docs/10-cataloghi.md)
+
+Quando una decisione richiede fonti esterne, `grounded-citations` consente di collegare affermazioni e prove. Conserva il registro temporaneo nella run e le fonti pertinenti nella specifica o nell’ADR. Non aprire un’indagine per una scelta già risolta.
+
 [Profili](../README.md) · [SOUL](SOUL.md) · [Chi decide](skills/grilling/references/decision-policy.md) · [Preferenze tecnologiche](skills/grilling/references/technology-stacks.md)
 
 **Un profilo, due modi di lavorare.** Il committente non deve fare da manutentore. Con «progetta questo prodotto» si parte in **Auto**: le decisioni tecniche sono delegate all’Architect. Con «Full» si discutono anche le scelte tecniche. «Full solo per il database» cambia il livello di coinvolgimento su quel punto. Il ritorno in Auto non annulla le decisioni già prese.

@@ -48,3 +48,9 @@ A introduce un nuovo formato dati; B aggiunge un esportatore. L’Orchestrator i
 Il Coder non può fare push diretto su `dev`. Le regole GitHub devono impedire merge senza controlli e approvazioni valide. Se si richiede un’approvazione formale GitHub, l’identità del Reviewer deve essere distinta da quella dell’autore della PR. L’automazione non deve poter aggirare le protezioni.
 
 L’Orchestrator sceglie **quale PR può essere integrata e quando**. Un eventuale auto-merge è solo un meccanismo esecutivo subordinato a quella decisione. Se `dev` non è il branch predefinito, la chiusura dell’issue va verificata esplicitamente dopo il merge.
+
+## Consegna agli agenti esterni
+
+L’Orchestrator rilegge la PR e verifica `MERGED`, base `dev`, commit integrato e corrispondenza con la revisione approvata. Nella stessa PR consolida riferimenti a issue, SHA verificato, SHA integrato, CI, verdetto e prerequisiti per chi distribuisce (dipendenze, migrazioni, parametri **senza valori segreti**, compatibilità e rischi). Non serve un’altra card di deploy. Conferma l’integrazione, tratta le dipendenze e chiude l’issue quando previsto. Non dichiara il prodotto distribuito.
+
+Nessun agente della factory crea release o tag di rilascio, promuove su produzione, esegue migrazioni reali, invoca deploy o rollback. Un workflow già collegato a `dev` deve essere di competenza esterna, esplicitamente autorizzato e separato dai privilegi della factory. Se il merge comporta un rilascio imprevisto, sospendere l’integrazione e segnalarlo.

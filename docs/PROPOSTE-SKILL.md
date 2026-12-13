@@ -4,7 +4,7 @@
 
 Qui si raccolgono le richieste di tutti i progetti. **Una proposta non cambia i permessi e non installa nulla.** Solo il responsabile umano decide se accettarla. L’adozione è un intervento di manutenzione separato.
 
-## Da valutare
+## Proposte registrate
 
 <!-- Una voce per problema distinto. Nessun log, credenziale o dato del cliente. -->
 
@@ -17,6 +17,8 @@ Qui si raccolgono le richieste di tutti i progetti. **Una proposta non cambia i 
 
 | ID | Decisione e motivo | Data | Revisione adottata, se presente |
 |---|---|---|---|
+| SK-001 | Accolta: `dogfood` per Coder e Reviewer, sul solo flusso assegnato. | 2026-12-13 | [Catalogo](10-cataloghi.md), non installata |
+| SK-002 | Accolta: `computer-use` per Coder e Reviewer; accesso limitato alla GUI di test dedicata. | 2026-12-13 | [Catalogo](10-cataloghi.md), non installata |
 
 ## Come proporre
 

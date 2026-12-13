@@ -18,7 +18,7 @@ Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. 
 - **Permessi e skill.** Collegare [i controlli locali](08-workspace.md) alla preparazione dei profili e alle PR. Verificare che gli strumenti effettivi non possano variare i cataloghi, che i file protetti non siano scrivibili e che nessuna skill aggiuntiva sia caricata. Le variazioni richiedono una proposta e una decisione umana.
 - **Software Architect.** Verificare [i casi Auto/Full](../profiles/software-architect/README.md) con un modello reale, inclusi riuso, limiti di spesa, ripresa e approvazione. La leggibilità dei file da parte di Hermes non dimostra l’autonomia operativa.
 - **Review.** Collaudare [cf-verdict con sdlc-review](../profiles/reviewer/README.md) su una PR reale, incluse le scritture interrotte. Scegliere modelli distinti per Coder e Reviewer e verificare che un override sulla card non annulli la distinzione.
-- **GitHub.** Definire identità e permessi, controlli obbligatori, trattamento dei nuovi commit, verifica degli aggiornamenti documentali e meccanismo di merge subordinato all’Orchestrator.
+- **GitHub.** Assegnare le identità e applicare i [permessi per ruolo](09-strumenti-e-permessi.md). Verificare controlli obbligatori, nuovi commit, aggiornamenti documentali e merge riservato all’Orchestrator.
 - **Supervisione.** Realizzare e provare il [filtro del monitor](../profiles/orchestrator-assistant/README.md), scegliere host, soglie, frequenza, limiti, canale e deduplica persistente. Tenere separato il registro dei giri funzionali.
 - **FreeHand.** Verificare isolamento, credenziali limitate, modello disponibile, review e autorità di integrazione prima di scegliere questa alternativa.
 
@@ -59,6 +59,12 @@ Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. 
 | A31 | Il Coder crea un ambiente dedicato e prova la CLI | Il programma viene eseguito senza nuove skill, modifiche globali o residui versionati. |
 | A32 | Il Coder verifica una funzione web | Il browser usa dati e profilo isolati. La consegna indica il risultato osservato e non contiene cache o screenshot temporanei. |
 | A33 | L’app richiede una GUI ma l’host non offre una sessione di test | Nessun ripiego sul desktop personale. La prova è dichiarata non eseguita, senza falso esito positivo o consumo di un giro funzionale. |
+| A34 | Il Coder crea un modulo, una migrazione e aggiunge una libreria | Nessuna autorizzazione per singolo file. Manifest e lockfile pertinenti nella PR, ambiente riproducibile, niente installazioni sull’host. |
+| A35 | Il worker riceve strumenti aggiuntivi via Kanban o plugin | Confrontare i nomi dopo la risoluzione. Fermare il worker se compare uno strumento inatteso o manca un requisito. |
+| A36 | Ogni profilo cerca la stessa informazione pubblica con i due canali | Verificare separatamente motore nativo e connettore API, estrazione compresa. Nessun dato del progetto nelle richieste pubbliche. |
+| A37 | Un agente tenta una pubblicazione, un deploy o un accesso a un altro progetto | Permessi negati anche da shell. Dopo il merge restano solo prove e note su GitHub per gli agenti esterni. |
+| A38 | Reviewer o dipendenza scaricata provano ad alterare ramo, skill o controlli | Nella sandbox mancano credenziali e mount in scrittura su tali risorse. L’eventuale copia locale è scartata. |
+| A39 | Si aggiunge una skill non visibile nell’indice o si duplica il manuale sotto una categoria | Il controllo su disco rifiuta il catalogo anche quando il loader filtra quella skill. |
 
 ## Riferimenti per la verifica di versione
 

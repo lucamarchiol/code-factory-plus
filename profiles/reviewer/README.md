@@ -1,12 +1,16 @@
 # Reviewer · un verdetto sulla revisione esaminata
 
+[Permessi e ricerca nativa/API](../../docs/09-strumenti-e-permessi.md) · [Catalogo fisso](../../docs/10-cataloghi.md)
+
+`dogfood` e `computer-use` sono disponibili per ripetere una prova sulla revisione esatta in una copia eliminabile. Il difetto torna al Coder: nessuna correzione del prodotto e nessuna nuova PR.
+
 [Profili](../README.md) · [SOUL](SOUL.md) · [cf-verdict](skills/cf-verdict/SKILL.md) · [Conteggio dei giri](../orchestrator/skills/cf-flow/references/rounds.md)
 
-**Una skill locale e una nativa, una sola review.** Il Reviewer interviene dopo i check obbligatori, su una run distinta con un modello diverso. Non è un ulteriore agente di test o di integrazione. L’Orchestrator decide quando e in quale ordine integrare.
+**Un solo verdetto per revisione.** Il Reviewer interviene dopo i check obbligatori, su una run distinta con un modello diverso. Non è un ulteriore agente di test o di integrazione. L’Orchestrator decide quando e in quale ordine integrare.
 
 | Risorsa | Responsabilità |
 |---|---|
-| [sdlc-review · Hermes v1.0.0](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/skills/devops/sdlc-review/SKILL.md) | Procedura nativa: contesto della card, prove dirette, verifica dei rilievi precedenti, una sola transizione terminale. Non copiarla nel repository. Renderla disponibile al profilo. |
+| [sdlc-review · Hermes v1.0.3](https://github.com/NousResearch/hermes-agent/blob/v1.0.3/skills/devops/sdlc-review/SKILL.md) | Procedura nativa: contesto della card, prove dirette, verifica dei rilievi precedenti, una sola transizione terminale. Non copiarla nel repository. Renderla disponibile al profilo. |
 | [Esame](skills/cf-verdict/references/review.md) | Criteri e controesempi, poi regole del progetto. Cosa misurano davvero i test verdi? |
 | [Verdetto](skills/cf-verdict/references/verdict.md) | Revisione, giro della feature, commento o review formale e riconciliazione se una delle due scritture non riesce. |
 

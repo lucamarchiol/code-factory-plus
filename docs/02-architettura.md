@@ -49,6 +49,10 @@ La soluzione non richiede macOS. Una VPS sempre disponibile è la collocazione p
 
 Un worktree separa i file di lavoro, non i privilegi. Una sessione nuova non impedisce la condivisione di memoria persistente o credenziali. Limitare i permessi al ruolo e al progetto. Per clienti o perimetri di fiducia distinti, separare anche ambienti, credenziali e stato. Non salvare segreti nei Markdown o nelle card.
 
+## Confine di responsabilità
+
+La factory consegna su GitHub. Solo l’Orchestrator integra su `dev`; nessun ruolo distribuisce il prodotto. Agenti esterni sono responsabili di ambiente di produzione, credenziali, deploy e rollback. I profili sono fissi, con [ricerca nativa e via API per tutti](09-strumenti-e-permessi.md). Cambiano la copia del progetto e le risorse della run, non il catalogo o i permessi del ruolo.
+
 ## Percorso alternativo: FreeHand
 
 Dopo la progettazione si può affidare il repository a FreeHand con un LLM, dentro un container Docker isolato, con GitHub CLI e accessi limitati al solo progetto. Le specifiche, i criteri di accettazione e i controlli del repository restano gli stessi. Non si presume che FreeHand replichi Kanban o la separazione dei ruoli Hermes.

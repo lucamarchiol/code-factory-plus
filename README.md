@@ -1,8 +1,12 @@
 # code factory +
 
-**Specifiche di progetto · 12 dicembre 2026 · Riferimento: Hermes Agent v1.0.0**
+**13 dicembre 2026 · Profili verificati con Hermes Agent v1.0.3.** Le verifiche iniziali del Kanban si riferiscono alla v1.0.0.
+
+Prima di attivare i worker resta da allineare il template alle nuove regole di installazione e scrittura. [Vincoli per l’avvio](docs/08-workspace.md#nuovi-progetti).
 
 La persona descrive direttamente allo Software Architect il tool desiderato e approva la specifica prima dello sviluppo. La factory organizza lo sviluppo di più progetti indipendenti fino all’integrazione su `dev`. L’utente torna a intervenire quando occorre una decisione o il ciclo automatico non risolve un problema.
+
+**La consegna finisce su GitHub, con il merge verificato su `dev`.** Gli agenti esterni gestiscono il deploy. [Permessi per ruolo](profiles/permissions.json) · [Verifiche locali](docs/09-strumenti-e-permessi.md#verifiche).
 
 Qui trovi **le specifiche, i profili, il template e i controlli locali**. Non è un’installazione della factory: i file non attivano profili, cron, permessi o CI.
 
@@ -53,6 +57,8 @@ L’**Orchestrator Assistant** sorveglia l’esecuzione Hermes e segnala anomali
 | [06 · Verifiche e decisioni aperte](docs/06-verifiche.md) | Cosa va ancora scelto o dimostrato prima di usare la factory? |
 | [07 · Sviluppi futuri](docs/07-sviluppi-futuri.md) | Quali miglioramenti valutare dopo l’avvio della factory? |
 | [08 · Workspace e permessi](docs/08-workspace.md) | Dove lavorano gli agenti, cosa possono scrivere e come si controllano le skill? |
+| [09 · Strumenti e permessi](docs/09-strumenti-e-permessi.md) | Cosa può fare ogni ruolo, chi tutela i confini e come verificarli? |
+| [10 · Cataloghi](docs/10-cataloghi.md) | Quali skill Hermes mantenere o escludere, e perché? |
 
 ## Decisioni di fondo
 

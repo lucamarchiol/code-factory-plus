@@ -28,11 +28,11 @@ Il progetto Hermes punta a `projects/<progetto>` come cartella primaria, non a `
 |---|---|---|
 | Software Architect | Documenti iniziali autorizzati, specifiche, decisioni, istruzioni e impostazione del template | Nessuna produzione o gestione delle skill |
 | Orchestrator | README e roadmap condivisa su ramo dedicato. Per decisioni tecniche torna all’Architect | Issue, Kanban e integrazione protetta. Raccoglie le proposte di skill |
-| Coder | Solo file assegnati, test compresi, e il documento della propria feature, nel worktree della card | Il proprio branch e la PR; non le protezioni, i profili o la CI |
+| Coder | Codice, test, configurazione applicativa, migrazioni, manifest, lockfile e documento della propria feature nel worktree della card | Il proprio ramo e la PR; non le protezioni, i profili, la CI o il deploy |
 | Reviewer | Sola lettura. Esecuzione di prove solo in copia isolata temporanea, senza credenziali di pubblicazione | Verdetto sulla PR e transizione della propria card |
 | Orchestrator Assistant | Nessuna modifica | Diagnosi in lettura; restituisce un messaggio, non cambia lo stato |
 
-Il permesso di decidere un merge non autorizza modifiche arbitrarie al contenuto. Nessuna scrittura concorrente sullo stesso documento comune. Le proposte generali passano all’Orchestrator. Il Coder non crea nuove aree di scrittura espandendo da solo il proprio incarico. Il reviewer non sistema la PR che deve giudicare.
+Il permesso di decidere un merge non autorizza modifiche arbitrarie al contenuto. Nessuna scrittura concorrente sullo stesso documento comune. Le proposte generali passano all’Orchestrator. Il Coder sceglie i file necessari ma non amplia il mandato funzionale. Il reviewer non sistema la PR che deve giudicare.
 
 ## Nuovi progetti
 
@@ -40,13 +40,15 @@ Copiare solo il contenuto di `templates/project/`, compresi i file nascosti, in 
 
 Il template include `README.md`, [AGENTS.md](../templates/project/AGENTS.md), `docs/SPEC.md` e `.gitignore`. Sostituire tutti i campi `{{…}}` e togliere quelli non pertinenti. Prima di abilitare i worker servono istruzioni di progetto approvate e comandi di verifica controllati: il template da solo non autorizza lo sviluppo. Aggiungere codice, test, `docs/features/`, ADR e roadmap solo quando c’è contenuto effettivo. Niente cartelle vuote, copie numerate o altri diari di avanzamento.
 
+**Prima dell’attivazione:** il template `AGENTS.md` conserva la precedente restrizione sulle dipendenze dichiarate e sull’ampliamento dei file. Non usarlo per avviare un worker finché non sarà allineato e approvato. In caso di conflitto fermarsi; non ignorare le istruzioni più restrittive.
+
 ## Ambiente di esecuzione
 
 Il limite sui **file da consegnare** non impedisce di preparare un ambiente di prova. L’Architect indica in `AGENTS.md` cosa richiede il progetto. Il responsabile dell’ambiente rende disponibili le risorse autorizzate prima della run. La feature usa quel sottoinsieme senza chiedere conferma per ogni esecuzione. Il Coder non modifica la politica o il catalogo.
 
 | Esigenza | Autonomia del Coder entro il mandato | Confine |
 |---|---|---|
-| Python o altri runtime | Creare un ambiente privato, ripristinare pacchetti dichiarati da fonti autorizzate, eseguire lint, build e test | Niente installazioni globali. Cambiare dipendenze versionate richiede il relativo perimetro di scrittura. Un `venv` non è una sandbox. |
+| Runtime e pacchetti | Creare ambienti e installare anche nuove librerie, programmi, browser e pacchetti di sistema da fonti autorizzate nella sandbox ricreabile | Mai sull’host. Versionare manifest e lockfile delle dipendenze del progetto; gli strumenti di prova occasionali restano nella run. Un `venv` non è una sandbox. |
 | CLI, API, database o server locale | Avviare il programma della feature, fornire input di prova, interrogare il risultato e arrestare i propri processi | Dati sintetici, porte e servizi dedicati alla run. Nessun effetto su ambienti condivisi o produzione. |
 | Web | Usare la suite del progetto o un browser con profilo pulito; verificare percorso utente, errori e stato finale | Solo applicazione e destinazioni approvate. Niente account personali, cookie della persona o artefatti nella root. |
 | GUI nativa | Testare l’applicazione in una sessione grafica o VM predisposta per i test | Nessun controllo automatico del desktop personale. Se l’ambiente non è disponibile, riportare il limite. |
@@ -69,7 +71,7 @@ La fonte autorizzata è [skills.lock.json](../profiles/skills.lock.json) su una 
 
 ### Da imporre nell’ambiente, non nel prompt
 
-1. Creare profili distinti senza skill preinstallate. Assemblare una directory pulita per ruolo con le sole cartelle autorizzate, direttamente sotto la radice del catalogo. Per il Reviewer includere anche `sdlc-review` dal tag Hermes `v1.0.0` verificato. Non importare tutto il catalogo personale. Controllare l’impronta prima di avviare il profilo e il catalogo effettivamente visibile all’avvio, incluse eventuali skill precaricate o passate dalla card.
+1. Usare `--no-skills`, senza clonare il profilo personale. La sincronizzazione preserva `hermes-agent` anche con questo flag. Assemblare le procedure indicate nel [catalogo fisso](10-cataloghi.md) usando il checkout Hermes fissato in [permissions.json](../profiles/permissions.json). Verificare su disco, poi con il loader e nel contesto effettivo della run.
 2. Configurare `skills.project_discovery: false`, `skills.trusted_project_dirs: []`, `skills.external_dirs: []`, `skills.auto_load: []`, `skills.inline_shell: false`. Disabilitare `curator.enabled` e `auxiliary.background_review.enabled`. Non ammettere percorsi aggiuntivi o plugin che inseriscano skill. Il [gateway](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/gateway/session_kanban.py#L43-L47) conserva le skill della card in review: lasciare vuota la lista della card e usare il catalogo del profilo.
 3. Consentire lettura e ricerca delle skill, non `skill_manage`, `manage_catalog` o strumenti equivalenti. In [Hermes v1.0.0](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/tools/toolsets.py#L120-L125) il toolset `skills` include anche la gestione: abilitare il gruppo non equivale a renderlo di sola lettura. [L’approvazione](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/hermes_cli/config_defaults.py#L1396-L1430) `skills.write_approval: true` è solo una difesa aggiuntiva. Non è il registro della factory e non intercetta ogni scrittura da shell.
 4. Rendere catalogo, configurazione, profili, strumenti di controllo e intera factory non scrivibili dall’identità operativa. Separare le directory di stato necessarie a Hermes. Applicare permessi reali o mount in sola lettura e credenziali distinte anche per i processi figli. Limitare le scritture GitHub al progetto e al ruolo. Se non è possibile verificare l’isolamento o se il catalogo diverge, non avviare il worker.
@@ -81,9 +83,9 @@ La fonte autorizzata è [skills.lock.json](../profiles/skills.lock.json) su una 
 ```sh
 python3 -B tools/check.py catalog reviewer "$CATALOGO_PREPARATO"
 python3 -B tools/check.py changes coder "$PROGETTO" "$BASE_SHA" "$HEAD_SHA" \
-  --allow src/import.py --allow tests/test_import.py --doc docs/features/042-import.md
+  --doc docs/features/042-import.md
 ```
 
-`catalog` confronta nomi, percorsi e contenuti con il lock. Usare il catalogo pulito di distribuzione, non la home Hermes. `changes` confronta due SHA completi del prodotto a partire dalla base comune. Rifiuta percorsi fuori ruolo, link, submodule e rinomine che rimuovono file protetti. Per i Coder i percorsi autorizzati sono esatti, forniti dal piano fidato, non dalla PR o dal Coder. Il controllo riguarda i permessi, non l’obbligo di documentare la feature né il contenuto dei file. Se il formato del progetto non è coperto, fermarsi e far valutare la variazione. Qualsiasi esito diverso da zero è uno stop.
+`catalog` controlla la directory delle skill, non la radice della home. `changes` confronta due SHA completi dalla base comune. Rifiuta percorsi protetti, link, submodule e rinomine che rimuovono file protetti. Per il Coder non serve una lista preventiva dei file: solo `--doc` deve corrispondere al documento della feature comunicato dal piano fidato. Senza questo parametro non può toccare `docs/`. Il controllo non verifica contenuto, pertinenza funzionale o presenza obbligatoria della documentazione. Completare con CI e review. Ogni esito non zero è uno stop.
 
 Questi controlli sono eseguibili, ma non ancora collegati al dispatcher o alla CI. Non intercettano scritture locali in tempo reale, non controllano i permessi del filesystem e non sostituiscono le protezioni remote.

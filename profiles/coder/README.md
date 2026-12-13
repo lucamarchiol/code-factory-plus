@@ -1,8 +1,12 @@
 # Coder · una feature leggibile anche nella prossima sessione
 
+[Permessi e ricerca nativa/API](../../docs/09-strumenti-e-permessi.md) · [Catalogo fisso](../../docs/10-cataloghi.md)
+
+Usa `systematic-debugging` per indagare un difetto. Per il test di regressione segui il TDD di `cf-feature`: non installare la skill TDD citata dal manuale, non delegare e non riavviare il conteggio dei giri. `dogfood` e `computer-use` servono per prove mirate e isolate. Registra gli artefatti nella directory della run.
+
 [Profili](../README.md) · [SOUL](SOUL.md) · [Procedura cf-feature](skills/cf-feature/SKILL.md) · [Pipeline](../../docs/03-sviluppo-e-integrazione.md)
 
-**Una sola skill visibile.** Il Coder legge i riferimenti in base al compito, non tutto il catalogo a ogni sessione. Le decisioni di prodotto e di architettura arrivano con la specifica. Il Coder sceglie i dettagli locali, prova il comportamento e consegna una PR verificabile. Non aggiunge infrastruttura o modifica i controlli del progetto per risolvere una feature.
+**Una procedura per la feature, strumenti aggiuntivi per diagnosi e prove.** Il Coder legge i riferimenti in base al compito, non tutto il catalogo a ogni sessione. Le decisioni di prodotto e di architettura arrivano con la specifica. Il Coder sceglie i dettagli locali, prova il comportamento e consegna una PR verificabile. Non aggiunge infrastruttura o modifica i controlli del progetto per risolvere una feature.
 
 | Quando | Risorsa | A che cosa serve |
 |---|---|---|

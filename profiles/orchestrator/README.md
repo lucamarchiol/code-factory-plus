@@ -1,8 +1,12 @@
 # Orchestrator · dalla specifica all’integrazione
 
+[Permessi e ricerca nativa/API](../../docs/09-strumenti-e-permessi.md) · [Catalogo fisso](../../docs/10-cataloghi.md)
+
+Usa `github` solo per issue, verifiche e integrazione previste da `cf-flow`. Ignora flussi generici di correzione, auto-merge o release incompatibili con il ruolo. La consegna finisce su `dev`.
+
 [Profili](../README.md) · [SOUL](SOUL.md) · [Pipeline](../../docs/03-sviluppo-e-integrazione.md) · [Consegne](../../docs/04-passaggi-e-documentazione.md)
 
-**Un profilo. Due skill.** Una specifica approvata autorizza il lavoro nel suo perimetro. Il committente non deve scegliere la dimensione delle issue, autorizzare ogni card o ordinare i merge. Auto e Full regolano il dialogo con il Software Architect: non sono due pipeline di produzione.
+**Due procedure di coordinamento e il riferimento GitHub.** Una specifica approvata autorizza il lavoro nel suo perimetro. Il committente non deve scegliere la dimensione delle issue, autorizzare ogni card o ordinare i merge. Auto e Full regolano il dialogo con il Software Architect: non sono due pipeline di produzione.
 
 | Momento | Caricare | Risultato |
 |---|---|---|
@@ -27,7 +31,7 @@ A e C possono avanzare insieme. B resta bloccata anche se il Reviewer ha conclus
 
 - [Matt Pocock · to-tickets](https://github.com/mattpocock/skills/blob/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/to-tickets/SKILL.md) e [triage · AGENT-BRIEF](https://github.com/mattpocock/skills/blob/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/triage/AGENT-BRIEF.md), revisione `8497ce434abe59d36dc159ef47d46b4f84912c4f`, [MIT](skills/to-tickets/LICENSE). Manteniamo taglio verticale, dipendenze, espansione e successiva rimozione dei vecchi contratti, brief comportamentale ed esempi. Sostituiamo il voto obbligatorio per ogni piano con verifica autonoma entro il mandato. Niente etichetta che avvia implicitamente la produzione, branch collettivo o seconda copia del brief.
 - `cf-flow` è la parte specifica della factory. Il modello di [Agent Orchestrator](https://github.com/OrchestratorInc/agent-orchestrator/blob/c0718eb8e8c644b2bb1bb02851b5af07d26a6a4f/README.md) ispira il ritorno delle correzioni a chi possiede il lavoro. Non ne installiamo lo scheduler. Usiamo [Kanban Hermes v1.0.0](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/website/docs/user-guide/features/kanban.md), [creazione e transizioni](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/hermes_cli/kanban_db.py), [verifica PR](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/hermes_cli/kanban_pr_acceptance.py) e gli strumenti GitHub autorizzati.
-- Non caricare `implement-spec` (prevede implementazione e branch di integrazione comune), `triage` completo o `github` generalista. Le due skill devono essere disponibili insieme: `to-tickets` richiama la procedura di ingresso di `cf-flow`. L’operatività richiede separatamente accesso autorizzato al Kanban di progetto e a GitHub.
+- Non caricare `implement-spec` (prevede implementazione e branch di integrazione comune), `triage` completo o procedure di rilascio. Le due procedure locali devono essere disponibili insieme: `to-tickets` richiama la procedura di ingresso di `cf-flow`. L’operatività richiede separatamente accesso autorizzato al Kanban di progetto e a GitHub.
 
 ## Prima di attivare il profilo
 

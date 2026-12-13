@@ -1,8 +1,12 @@
 # Orchestrator Assistant · diagnosi su eccezione
 
+[Permessi e ricerca nativa/API](../../docs/09-strumenti-e-permessi.md) · [Catalogo fisso](../../docs/10-cataloghi.md)
+
+Ricevi il riepilogo di PR e CI dal controllo preliminare. Puoi consultare documentazione pubblica per chiarire un errore, senza trasmettere il log. Nessun accesso a shell, strumenti di amministrazione o credenziali di pubblicazione.
+
 [Profili](../README.md) · [SOUL](SOUL.md) · [cf-triage](skills/cf-triage/SKILL.md) · [Supervisione](../../docs/05-supervisione.md)
 
-**Una skill, sola lettura.** Il dispatcher recupera i worker. Il controllo periodico osserva i casi residui e, quando serve, chiede all’Assistant di interpretarli. Il destinatario è l’Orchestrator, che verifica lo stato prima di intervenire. Il profilo non crea card, non ritenta merge e non gestisce il servizio che lo ospita.
+**Diagnosi in sola lettura.** Il dispatcher recupera i worker. Il controllo periodico osserva i casi residui e, quando serve, chiede all’Assistant di interpretarli. Il destinatario è l’Orchestrator, che verifica lo stato prima di intervenire. Il profilo non crea card, non ritenta merge e non gestisce il servizio che lo ospita.
 
 - [Diagnosi](skills/cf-triage/references/diagnosis.md): cosa leggere per distinguere una notifica vecchia, un recupero in corso, un blocco intenzionale e una transizione persa.
 - [Contratto del monitor](skills/cf-triage/references/heartbeat.md): quando evitare il turno modello, cosa includere, come distinguere episodi e quando non inviare due volte lo stesso avviso.
