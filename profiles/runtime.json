@@ -1,0 +1,135 @@
+{
+  "common": {
+    "model": {
+      "provider": "openai-codex",
+      "default": "gpt-6.3-astra"
+    },
+    "fallback_providers": [],
+    "agent": {
+      "reasoning_overrides": {},
+      "service_tier": "",
+      "daybreak": false
+    },
+    "memory": {
+      "memory_enabled": false,
+      "user_profile_enabled": false
+    },
+    "web": {
+      "search_backend": "openai-native"
+    },
+    "approvals": {
+      "cron_mode": "deny",
+      "single_query_mode": "deny",
+      "unattended_mode": "deny"
+    },
+    "delegation": {
+      "auto_resume": false
+    },
+    "auxiliary": {
+      "background_review": {
+        "enabled": false
+      }
+    },
+    "curator": {
+      "enabled": false
+    },
+    "skills": {
+      "auto_load": [],
+      "project_discovery": false,
+      "trusted_project_dirs": [],
+      "external_dirs": [],
+      "inline_shell": false,
+      "write_approval": true
+    },
+    "kanban": {
+      "dispatch_in_gateway": false,
+      "auto_decompose": false,
+      "auto_subscribe_on_create": false
+    }
+  },
+  "roles": {
+    "software-architect": {
+      "default": "high",
+      "ceiling": "xhigh",
+      "max_turns": 35,
+      "run_minutes": 35,
+      "triggers": [
+        "technical_conflict",
+        "irreversible_design"
+      ]
+    },
+    "orchestrator": {
+      "default": "medium",
+      "ceiling": "high",
+      "max_turns": 20,
+      "run_minutes": 15,
+      "triggers": [
+        "dependency_cycle",
+        "integration_conflict"
+      ]
+    },
+    "coder": {
+      "default": "medium",
+      "ceiling": "high",
+      "max_turns": 65,
+      "run_minutes": 60,
+      "triggers": [
+        "functional_rework",
+        "complex_change"
+      ]
+    },
+    "reviewer": {
+      "default": "high",
+      "ceiling": "xhigh",
+      "max_turns": 32,
+      "run_minutes": 30,
+      "triggers": [
+        "unresolved_invariant",
+        "critical_counterexample"
+      ]
+    },
+    "orchestrator-assistant": {
+      "default": "low",
+      "ceiling": "low",
+      "max_turns": 6,
+      "run_minutes": 5,
+      "triggers": []
+    }
+  },
+  "dispatcher": {
+    "kanban": {
+      "dispatch_in_gateway": true,
+      "dispatch_profiles": [
+        "coder",
+        "reviewer"
+      ],
+      "max_in_progress": 2,
+      "max_in_progress_per_profile": 1,
+      "auto_decompose": false,
+      "auto_subscribe_on_create": false,
+      "dispatch_interval_seconds": 60,
+      "failure_limit": 2,
+      "review_dispatch": true
+    }
+  },
+  "limits": {
+    "feature_rounds": 2,
+    "escalations_per_role_per_feature": 1,
+    "transient_retries": 1,
+    "active_cards_per_project": 1,
+    "parallel_model_calls": 2,
+    "pause_new_work_below_pct": 20,
+    "stop_automatic_below_pct": 10,
+    "unknown_quota_probe_minutes": 30
+  },
+  "monitor": {
+    "interval_minutes": 5,
+    "pending_ci_minutes": 30,
+    "handoff_minutes": 10,
+    "reset_grace_minutes": 2,
+    "stalled_minutes": 20,
+    "max_notification_gap_minutes": 60,
+    "retain_run_artifacts_days": 7,
+    "retain_state_days": 30
+  }
+}

@@ -26,7 +26,7 @@ I nomi sono esempi. Un numero di issue da solo non identifica il lavoro. Il repo
 | Orchestrator | Pianifica, crea issue e card, coordina documenti generali, stabilisce e autorizza l’ordine di integrazione | Scrivere il codice delle feature, approvarsi il lavoro o aggirare i controlli |
 | Orchestrator Assistant | Diagnostica anomalie in sola lettura e segnala il passaggio mancante | Ridefinire priorità, aprire feature o decidere merge |
 | Coder | Scrive test, codice e documentazione locale; apre e aggiorna la PR | Modificare unilateralmente regole generali, approvare o integrare la propria PR |
-| Reviewer | Verifica criteri, diff e prove con un altro modello; approva o chiede modifiche | Correggere il codice, decidere l’ordine dei merge o ignorare la CI |
+| Reviewer | Verifica criteri, diff e prove con una sessione indipendente; approva o chiede modifiche | Correggere il codice, decidere l’ordine dei merge o ignorare la CI |
 
 Lo Strategy Advisor è [rinviato](07-sviluppi-futuri.md). I profili non sono conversazioni permanenti. L’Orchestrator lavora in sessioni circoscritte al progetto e ricostruisce la situazione dalle fonti persistenti. Il dispatcher Hermes assegna il lavoro già autorizzato: la chiusura della chat di pianificazione non deve fermare la coda.
 

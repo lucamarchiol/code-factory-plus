@@ -125,7 +125,7 @@ class Access(unittest.TestCase):
             "orchestrator": {"read", "manage_issues", "planning_pr", "merge_dev"},
             "coder": {"read", "feature_pr"},
             "reviewer": {"read", "review_pr"},
-            "orchestrator-assistant": {"read"},
+            "orchestrator-assistant": {"snapshot_read"},
         }
         self.assertEqual(
             {name: set(info["github"]) for name, info in check.POLICY["roles"].items()},
@@ -134,7 +134,7 @@ class Access(unittest.TestCase):
         self.assertEqual(
             check.POLICY["mcp_filter"],
             {
-                "tools": {"include": ["search", "extract"]},
+                "tools": {"include": ["tavily_search", "tavily_extract"]},
                 "sampling": {"enabled": False},
             },
         )

@@ -18,7 +18,7 @@ gh api "repos/$REPO/commits/dev" --jq .sha
 
 - Verifica la correlazione con issue, branch e card. Se è già integrata passa alla riconciliazione. Se è chiusa senza merge, non riaprirla automaticamente.
 - Confronta i risultati con l’elenco obbligatorio previsto per `dev` e i relativi produttori. Non accettare un insieme vuoto, una verifica parziale, un controllo saltato o una provenienza non dimostrata. Se necessario verifica i check run per SHA e identità dell’app: un nome o un badge verde non bastano. Se i risultati sono pendenti, termina la sessione indicando l’evento di ripresa.
-- Richiedi la prova del verdetto del Reviewer indipendente sullo SHA corrente, con modello distinto da quello di implementazione. Se sono previste approvazioni formali GitHub verifica anche identità del revisore, esito e commit esaminato. Il verdetto Hermes non è un’approvazione GitHub. Non approvare la propria PR.
+- Richiedi la prova del verdetto del Reviewer indipendente sullo SHA corrente, con profilo e run distinti da quelli di implementazione e impostazioni effettive conformi alla policy; non richiedere un modello diverso. Se sono previste approvazioni formali GitHub verifica anche identità del revisore, esito e commit esaminato. Il verdetto Hermes non è un’approvazione GitHub. Non approvare la propria PR.
 - Controlla compatibilità con il `dev` corrente. Se la base è cambiata, richiedi le prove di integrazione previste dal progetto. Se serve un aggiornamento della PR, torna al Coder. Uno SHA modificato richiede sia CI che review nuove. Per un difetto o una collisione accertata usa [la politica dei giri](rounds.md).
 
 ## 3. Integra solo con l’autorità prevista

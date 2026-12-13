@@ -1,7 +1,7 @@
 ---
 name: cf-flow
 description: "Coordina issue, card Hermes, correzioni e merge su dev."
-version: 0.2.0
+version: 0.3.0
 metadata:
   hermes:
     tags: [orchestrator, kanban, github]

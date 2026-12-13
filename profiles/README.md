@@ -14,7 +14,7 @@ Il manuale essenziale `hermes-agent` è comune a tutti. Per ogni ruolo le proced
 |---|---|---|---|
 | [Software Architect](software-architect/SOUL.md) | [shape-tool](software-architect/skills/shape-tool/SKILL.md) se serve, poi [grilling + domain-modeling](software-architect/README.md) | [to-spec](software-architect/skills/to-spec/SKILL.md) senza nuovo comando; `grounded-citations` | Documenti e preparazione del repository solo su mandato. |
 | [Orchestrator](orchestrator/SOUL.md) | [to-tickets](orchestrator/skills/to-tickets/SKILL.md) | [cf-flow](orchestrator/skills/cf-flow/SKILL.md), `github` | Issue, ammissione Kanban, correzioni e integrazione protetta. |
-| [Orchestrator Assistant](orchestrator-assistant/SOUL.md) | [cf-triage](orchestrator-assistant/skills/cf-triage/SKILL.md) | Nessuna | Solo lettura degli stati pertinenti, se non bastano le evidenze del controllo. |
+| [Orchestrator Assistant](orchestrator-assistant/SOUL.md) | [cf-triage](orchestrator-assistant/skills/cf-triage/SKILL.md) | Nessuna | Solo lettura delle evidenze aggiornate dal monitor. |
 | [Coder](coder/SOUL.md) | [cf-feature](coder/skills/cf-feature/SKILL.md) | [Riferimenti a richiesta](coder/README.md), `systematic-debugging`, `dogfood`, `computer-use` | Ramo della feature, commento PR e lettura dei controlli. Niente merge. |
 | [Reviewer](reviewer/SOUL.md) | [cf-verdict](reviewer/skills/cf-verdict/SKILL.md) | `sdlc-review`, `dogfood`, `computer-use` | Leggere diff, test e CI; registrare il giudizio. Niente modifiche al codice o merge. |
 

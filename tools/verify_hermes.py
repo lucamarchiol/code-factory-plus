@@ -66,10 +66,36 @@ def verify_role(role, source, home):
         raise ValueError("Filtro MCP non ristretto")
     mapped = {
         mcp_prefixed_tool_name("research", n)
-        for n in ("search", "extract")
+        for n in ("tavily_search", "tavily_extract")
         if accept(n)
     }
     check.surface(role, sorted(selected | mapped))
+    import runtime
+    from agent.reasoning_effort import route_effort
+    from agent.transports.codex import _resolve_reasoning
+    from hermes_cli.config_defaults import DEFAULT_CONFIG
+    from hermes_constants import parse_reasoning_effort, resolve_reasoning_config
+
+    for key in runtime.PLAN["dispatcher"]["kanban"]:
+        if key not in DEFAULT_CONFIG["kanban"]:
+            raise ValueError(f"Chiave Kanban non riconosciuta: {key}")
+    row = runtime.PLAN["roles"][role]
+    for reason in [None, *row["triggers"]]:
+        cfg = runtime.resolve(role, reason)
+        model = cfg["model"]["default"]
+        effort = cfg["agent"]["reasoning_effort"]
+        parsed = parse_reasoning_effort(effort)
+        if resolve_reasoning_config(cfg, model) != parsed:
+            raise ValueError(f"Override effort inatteso: {role}/{effort}")
+        if route_effort(
+            effort, cfg["model"]["provider"], model
+        ) != effort or _resolve_reasoning(model, {"reasoning_config": parsed}) != (
+            effort,
+            True,
+        ):
+            raise ValueError(f"Effort alterato: {role}/{effort}")
+    print(role, model, row["default"], "->", row["ceiling"])
+
     print(
         f"{role}: {len(seen)} skills, {len(names)} native tool names, {len(mapped)} MCP mappings"
     )

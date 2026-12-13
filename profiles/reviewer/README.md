@@ -6,7 +6,7 @@
 
 [Profili](../README.md) · [SOUL](SOUL.md) · [cf-verdict](skills/cf-verdict/SKILL.md) · [Conteggio dei giri](../orchestrator/skills/cf-flow/references/rounds.md)
 
-**Un solo verdetto per revisione.** Il Reviewer interviene dopo i check obbligatori, su una run distinta con un modello diverso. Non è un ulteriore agente di test o di integrazione. L’Orchestrator decide quando e in quale ordine integrare.
+**Un solo verdetto per revisione.** Il Reviewer interviene dopo i check obbligatori, su una run distinta e con un’identità GitHub separata. Il [modello iniziale](../../docs/11-modelli-e-quote.md) è lo stesso del Coder. Non è un ulteriore agente di test o di integrazione. L’Orchestrator decide quando e in quale ordine integrare.
 
 | Risorsa | Responsabilità |
 |---|---|
@@ -22,4 +22,4 @@ La skill nativa usa lo storico delle richieste di modifica per scegliere il tipo
 
 ## Prima dell’attivazione
 
-Il [gateway](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/gateway/session_kanban.py#L43-L47) aggiunge `sdlc-review` alle skill della card. `cf-verdict` appartiene al profilo Reviewer, non alla card condivisa. Verificare che il profilo lo carichi e che gli override di modello o provider non annullino l’indipendenza. Il controllo prima del dispatch, i permessi, l’isolamento dei test e la protezione di `dev` richiedono configurazione o integrazione: non sono garantiti dal testo. Il [controllo PR nativo](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/hermes_cli/kanban_pr_acceptance.py) è una verifica ulteriore al completamento, non è l’ammissione alla review.
+Il [gateway](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/gateway/session_kanban.py#L43-L47) aggiunge `sdlc-review` alle skill della card. `cf-verdict` appartiene al profilo Reviewer, non alla card condivisa. Verificare che il profilo lo carichi e che la card non imponga modello, provider o effort. Il controllo prima del dispatch, i permessi, l’isolamento dei test e la protezione di `dev` richiedono configurazione o integrazione: non sono garantiti dal testo. Il [controllo PR nativo](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/hermes_cli/kanban_pr_acceptance.py) è una verifica ulteriore al completamento, non è l’ammissione alla review.

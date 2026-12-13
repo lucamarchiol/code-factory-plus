@@ -19,13 +19,13 @@ Le feature indipendenti possono procedere in parallelo. Una dipendenza di codice
 | 1. Avvio | Dispatcher Hermes | Card autorizzata, progetto corretto, dipendenze disponibili, sessione distinta e worktree dedicato |
 | 2. Implementazione | Coder | Test del comportamento atteso, codice, verifiche locali e documentazione della feature aggiornati; PR aperta verso `dev` con commento di consegna aggiornato |
 | 3. CI | GitHub | Tutti i controlli obbligatori sulla revisione candidata hanno esito positivo. Se sono pendenti o mancanti, non si avvia la review. |
-| 4. Review | Reviewer | Profilo separato, modello diverso, valutazione indipendente del diff rispetto ai requisiti e ai test. Esito motivato legato alla revisione esaminata. |
+| 4. Review | Reviewer | Profilo, sessione e identità GitHub separati, valutazione indipendente del diff rispetto ai requisiti e ai test. Esito motivato legato alla revisione esaminata. |
 | 5. Integrazione | Orchestrator | Ordine confermato, ramo di destinazione corretto, nessun conflitto, approvazione e CI valide per la modifica corrente. GitHub deve consentire il merge. |
 | 6. Chiusura | Orchestrator | Merge verificato su `dev`, riferimento al commit integrato registrato, stato dell’issue verificato, dipendenze rivalutate |
 
 Il Coder scrive anche i test. Quando applicabile dimostra che il test fallisce prima della correzione e passa dopo. Non esiste un profilo Test Agent né una seconda pipeline per casi speciali.
 
-Il Reviewer legge prima i criteri di accettazione, il diff e le evidenze. Il riepilogo del Coder non costituisce una prova. Una sessione distinta e un modello diverso riducono la dipendenza dal ragionamento iniziale, senza garantire assenza di errori condivisi.
+Il Reviewer legge prima i criteri di accettazione, il diff e le evidenze. Il riepilogo del Coder non costituisce una prova. La [configurazione iniziale](11-modelli-e-quote.md) usa lo stesso modello: per contrastare gli errori condivisi il Reviewer cerca un controesempio e ripete almeno la prova decisiva, senza acquisire la conversazione del Coder.
 
 Il [Reviewer](../profiles/reviewer/README.md) produce un solo verdetto con prove sulla specifica e sulle regole del progetto. Riconcilia pubblicazione GitHub e transizione Kanban separatamente: se la prima è riuscita ma è mancata la seconda, non ripubblica alla cieca. Il numero di review della card non determina quanti giri della feature restano.
 
@@ -45,7 +45,7 @@ A introduce un nuovo formato dati; B aggiunge un esportatore. L’Orchestrator i
 
 ## Protezione di `dev`
 
-Il Coder non può fare push diretto su `dev`. Le regole GitHub devono impedire merge senza controlli e approvazioni valide. Se si richiede un’approvazione formale GitHub, l’identità del Reviewer deve essere distinta da quella dell’autore della PR. L’automazione non deve poter aggirare le protezioni.
+Il Coder non può fare push diretto su `dev`. Le regole GitHub devono impedire merge senza controlli e approvazioni valide. È richiesta una approvazione formale GitHub valida da un’identità distinta dall’autore della PR. L’automazione non deve poter aggirare le protezioni.
 
 L’Orchestrator sceglie **quale PR può essere integrata e quando**. Un eventuale auto-merge è solo un meccanismo esecutivo subordinato a quella decisione. Se `dev` non è il branch predefinito, la chiusura dell’issue va verificata esplicitamente dopo il merge.
 

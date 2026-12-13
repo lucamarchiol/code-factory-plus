@@ -2,7 +2,7 @@
 
 **13 dicembre 2026 · Profili verificati con Hermes Agent v1.0.3.** Le verifiche iniziali del Kanban si riferiscono alla v1.0.0.
 
-Prima di attivare i worker resta da allineare il template alle nuove regole di installazione e scrittura. [Vincoli per l’avvio](docs/08-workspace.md#nuovi-progetti).
+**Per installare sul server parti dalla [consegna admin](docs/12-consegna-admin.md).** [Modelli e quote](docs/11-modelli-e-quote.md) · [Parametri per profilo](profiles/runtime.json) · [Automazioni da collegare](docs/13-automazioni.md). Il template è allineato. Prima di avviare i worker verificare accesso Plus, isolamento e protezioni del repository privato pilota.
 
 La persona descrive direttamente allo Software Architect il tool desiderato e approva la specifica prima dello sviluppo. La factory organizza lo sviluppo di più progetti indipendenti fino all’integrazione su `dev`. L’utente torna a intervenire quando occorre una decisione o il ciclo automatico non risolve un problema.
 
@@ -59,6 +59,9 @@ L’**Orchestrator Assistant** sorveglia l’esecuzione Hermes e segnala anomali
 | [08 · Workspace e permessi](docs/08-workspace.md) | Dove lavorano gli agenti, cosa possono scrivere e come si controllano le skill? |
 | [09 · Strumenti e permessi](docs/09-strumenti-e-permessi.md) | Cosa può fare ogni ruolo, chi tutela i confini e come verificarli? |
 | [10 · Cataloghi](docs/10-cataloghi.md) | Quali skill Hermes mantenere o escludere, e perché? |
+| [11 · Modelli e quote](docs/11-modelli-e-quote.md) | Quali livelli di ragionamento, limiti ed escalation? Perché rimandare Gemini? |
+| [12 · Consegna admin](docs/12-consegna-admin.md) | Come preparare, collaudare e arrestare la factory senza toccare la produzione? |
+| [13 · Automazioni](docs/13-automazioni.md) | Quali integrazioni mancano fra cron, dispatcher e GitHub? |
 
 ## Decisioni di fondo
 
@@ -69,4 +72,4 @@ L’**Orchestrator Assistant** sorveglia l’esecuzione Hermes e segnala anomali
 - **Una correzione automatica, poi la persona.** I problemi di infrastruttura sono distinti dai difetti della soluzione.
 - **Manutenzione minima.** Preferire le funzioni native e le protezioni di GitHub; introdurre codice specifico solo per requisiti che non si possono far rispettare altrimenti.
 
-Le sezioni «Da definire», i candidati e gli esempi di formato non sono scelte tecniche definitive. Le regole relative a `dev` riguardano i repository gestiti dalla factory; non definiscono una strategia di rilascio in produzione.
+Le prove sul server e sul prodotto pilota restano a carico della sessione amministrativa. Le regole relative a `dev` riguardano i repository gestiti dalla factory; non definiscono una strategia di rilascio in produzione.

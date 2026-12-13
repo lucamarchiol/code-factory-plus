@@ -15,20 +15,20 @@ Parti dalla sezione pertinente della [specifica](docs/SPEC.md) e dall’incarico
 
 ## Autonomia durante i test
 
-Il Coder può preparare ed eseguire le prove previste dal progetto senza chiedere ogni volta conferma per le operazioni locali già autorizzate. Usa gli strumenti disponibili nell’ambiente assegnato. Il permesso di eseguire un programma non implica il permesso di cambiare l’host o la configurazione della factory.
+Coder e Reviewer possono installare nelle rispettive copie isolate e ricreabili librerie, programmi, browser alternativi, compilatori e pacchetti di sistema da fonti autorizzate senza conferma per singolo pacchetto. Il Reviewer verifica il codice candidato senza modificarlo. Non cambiare l’host, la factory o gli altri progetti.
 
-- **Dipendenze:** crea un ambiente dedicato alla run o al worktree (ad esempio `.venv`). Installa le dipendenze dichiarate dalle fonti autorizzate, rispettando le versioni fissate. Non modificare l’ambiente globale. Un ambiente virtuale separa le dipendenze, non protegge l’host dal codice eseguito.
-- **App, CLI e servizi:** avvia il programma da testare, usa dati sintetici e risorse dedicate. Verifica il risultato reale, inclusi gli errori pertinenti. Chiudi soltanto i processi che hai avviato. Nessun servizio condiviso o di produzione senza mandato specifico.
+- **Dipendenze:** rispetta le versioni fissate dal progetto. Il Coder registra le nuove dipendenze persistenti nei manifest e nei lockfile pertinenti. Non consegnare strumenti di prova effimeri. Un ambiente virtuale separa le dipendenze, non protegge l’host dal codice eseguito.
+- **App, CLI e servizi:** avvia il programma da testare, usa dati sintetici e risorse dedicate. Verifica il risultato reale, inclusi gli errori pertinenti. Chiudi soltanto i processi che hai avviato. Nessun accesso alla produzione o deploy.
 - **Web:** usa una sessione browser di prova isolata, senza cookie personali. Prova il flusso richiesto e almeno un caso limite pertinente. Osserva il risultato nell’interfaccia e, se necessario, i dati prodotti. Non usare il profilo browser della persona.
 - **Desktop:** se serve una GUI nativa, usa l’ambiente di test dedicato autorizzato per quel programma, non il desktop personale. Se manca, esegui le altre prove possibili e segnala cosa resta da verificare.
 
-Se manca una risorsa, distingui ambiente indisponibile, permesso assente e difetto del codice. Non dichiarare superata una prova non eseguita. Non usare dati reali, pubblicare servizi, sostenere costi o installare software di sistema senza autorizzazione.
+Se manca una risorsa, distingui ambiente indisponibile, permesso assente e difetto del codice. Non dichiarare superata una prova non eseguita. Non usare dati reali, pubblicare servizi o sostenere costi non autorizzati.
 
 ## Scritture e consegna
 
 - **Software Architect:** specifica, istruzioni e documenti di progettazione autorizzati. Non implementa le feature.
 - **Orchestrator:** coordina i documenti comuni, le issue e l’integrazione. Non cambia unilateralmente le decisioni approvate.
-- **Coder:** lavora sul ramo e nel worktree assegnati. Consegna solo le modifiche della feature, i test e il documento locale previsto. Se serve ampliare il perimetro dei file versionati, proponi la variazione all’Orchestrator. Nessun push diretto su `dev`.
+- **Coder:** nel worktree assegnato puoi creare e cambiare codice, test, dipendenze, lockfile, migrazioni e configurazioni applicative necessari alla feature. Aggiorna il documento concordato in `docs/features/`. Non serve il permesso per singolo file. Specifiche, documenti generali, istruzioni degli agenti, profili, skill, segreti, CI/CD e infrastruttura sono protetti: segnala le esigenze all’Orchestrator. Nessun push diretto su `dev`.
 - **Reviewer:** verifica senza modificare il prodotto. Può ripetere i test su una copia isolata della revisione candidata, senza credenziali di pubblicazione. Registra il verdetto sulla PR e sulla card.
 - **Orchestrator Assistant:** sola diagnosi, nessuna modifica a repository, card o servizi.
 

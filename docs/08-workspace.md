@@ -40,7 +40,7 @@ Copiare solo il contenuto di `templates/project/`, compresi i file nascosti, in 
 
 Il template include `README.md`, [AGENTS.md](../templates/project/AGENTS.md), `docs/SPEC.md` e `.gitignore`. Sostituire tutti i campi `{{…}}` e togliere quelli non pertinenti. Prima di abilitare i worker servono istruzioni di progetto approvate e comandi di verifica controllati: il template da solo non autorizza lo sviluppo. Aggiungere codice, test, `docs/features/`, ADR e roadmap solo quando c’è contenuto effettivo. Niente cartelle vuote, copie numerate o altri diari di avanzamento.
 
-**Prima dell’attivazione:** il template `AGENTS.md` conserva la precedente restrizione sulle dipendenze dichiarate e sull’ampliamento dei file. Non usarlo per avviare un worker finché non sarà allineato e approvato. In caso di conflitto fermarsi; non ignorare le istruzioni più restrittive.
+**Prima dell’attivazione:** verificare che il worker nel worktree legga il template compilato e approvato. Le installazioni autonome restano confinate alle copie isolate. In caso di conflitto fermarsi; non ignorare le istruzioni più restrittive.
 
 ## Ambiente di esecuzione
 

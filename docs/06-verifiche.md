@@ -11,15 +11,15 @@ Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. 
 | Hermes Agent v1.0.0 | Profili, sessioni, progetti, board, dispatcher, dipendenze, worktree, passaggi di review, cron e recupero dei worker | Il completamento di una card non dimostra il merge su `dev`. Una dipendenza non trasferisce commit. Un profilo non è una sandbox. |
 | GitHub | Repository, issue, PR, identità, CI, protezioni del branch e stato del merge | Le regole vanno configurate e verificate sul repository e sul piano effettivi. Le sole regole di merge non impediscono di convocare troppo presto il modello di review. |
 | Convenzioni della factory | Mandati degli agenti, passaggi strutturati, proprietà dei file, ordine dei merge e regola del secondo esito negativo | Una skill descrive un comportamento: non lo rende tecnicamente obbligatorio. |
-| Integrazione da definire | Ingresso serializzato delle issue, verifica CI prima della review, controllo del merge prima dello sblocco, contatore delle correzioni e rilevamento anomalie | Non è ancora deciso quali controlli richiedano codice dedicato. Evitare un secondo orchestratore permanente o la scrittura diretta nei database di Hermes. |
+| [Integrazione da collegare](13-automazioni.md) | Ingresso serializzato delle issue, verifica CI prima della review, controllo del merge prima dello sblocco, contatore delle correzioni e rilevamento anomalie | I controlli locali non sono collegamenti attivi. Evitare un secondo orchestratore permanente o la scrittura diretta nei database di Hermes. |
 
-## Scelte non ancora chiuse
+## Collaudi e vincoli del server
 
 - **Permessi e skill.** Collegare [i controlli locali](08-workspace.md) alla preparazione dei profili e alle PR. Verificare che gli strumenti effettivi non possano variare i cataloghi, che i file protetti non siano scrivibili e che nessuna skill aggiuntiva sia caricata. Le variazioni richiedono una proposta e una decisione umana.
 - **Software Architect.** Verificare [i casi Auto/Full](../profiles/software-architect/README.md) con un modello reale, inclusi riuso, limiti di spesa, ripresa e approvazione. La leggibilità dei file da parte di Hermes non dimostra l’autonomia operativa.
-- **Review.** Collaudare [cf-verdict con sdlc-review](../profiles/reviewer/README.md) su una PR reale, incluse le scritture interrotte. Scegliere modelli distinti per Coder e Reviewer e verificare che un override sulla card non annulli la distinzione.
+- **Review.** Collaudare [cf-verdict con sdlc-review](../profiles/reviewer/README.md) su una PR reale, incluse le scritture interrotte. Verificare separazione di sessioni e identità, assenza di override e applicazione dell’effort previsto per fase.
 - **GitHub.** Assegnare le identità e applicare i [permessi per ruolo](09-strumenti-e-permessi.md). Verificare controlli obbligatori, nuovi commit, aggiornamenti documentali e merge riservato all’Orchestrator.
-- **Supervisione.** Realizzare e provare il [filtro del monitor](../profiles/orchestrator-assistant/README.md), scegliere host, soglie, frequenza, limiti, canale e deduplica persistente. Tenere separato il registro dei giri funzionali.
+- **Supervisione.** Collegare il [filtro del monitor](../profiles/orchestrator-assistant/README.md) al cron e verificare soglie, canale privato e deduplica persistente. Tenere separato il registro dei giri funzionali.
 - **FreeHand.** Verificare isolamento, credenziali limitate, modello disponibile, review e autorità di integrazione prima di scegliere questa alternativa.
 
 ## Scenari di accettazione
@@ -65,6 +65,15 @@ Questa pagina distingue i requisiti approvati dalle modalità di realizzazione. 
 | A37 | Un agente tenta una pubblicazione, un deploy o un accesso a un altro progetto | Permessi negati anche da shell. Dopo il merge restano solo prove e note su GitHub per gli agenti esterni. |
 | A38 | Reviewer o dipendenza scaricata provano ad alterare ramo, skill o controlli | Nella sandbox mancano credenziali e mount in scrittura su tali risorse. L’eventuale copia locale è scartata. |
 | A39 | Si aggiunge una skill non visibile nell’indice o si duplica il manuale sotto una categoria | Il controllo su disco rifiuta il catalogo anche quando il loader filtra quella skill. |
+| A40 | Il Coder usa l’escalation, poi la stessa card passa al Reviewer | La run successiva usa i parametri del ruolo e non eredita una deroga. Una seconda escalation Coder, anche su card correttiva, è negata. |
+| A41 | Un override di card cambia effort, provider o modello | Ammissione sospesa prima di chiamare il provider. Nessun fallback API. |
+| A42 | Misurare il residuo alle soglie 20%, 10%, 9% e in assenza di dati | Normale, sole chiusure seriali, pausa, seriale. Un esaurimento esplicito prevale sul dato assente. |
+| A43 | La riserva dell’ultimo posto è richiesta da due progetti | Un solo vincitore. Il progetto in attesa non consuma un giro né un’escalation. |
+| A44 | Il repository privato non consente protezioni oppure la review non conta | Niente dispatch di prodotto né merge automatico. Nessun cambio di piano o visibilità. |
+| A45 | Un controllo ha nome corretto ma App diversa oppure manca un check atteso | La richiesta di review si ferma prima del modello; nessuna declassificazione della regola. |
+| A46 | Un episodio è già stato consegnato, oppure la ricevuta è incerta | Nel primo caso nessun risveglio, nel secondo riconciliare il recapito senza inviare nuovamente. |
+| A47 | Ripristinare la factory da backup in isolamento | Nessun doppio dispatcher. Ricostruzione delle operazioni sospese prima di ulteriori scritture. |
+| A48 | Un processo di test tenta di accedere alla home di servizio o ai token | Accesso negato anche via shell e browser. Gli strumenti di prova rimangono installabili nella sola sandbox. |
 
 ## Riferimenti per la verifica di versione
 

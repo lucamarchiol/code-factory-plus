@@ -11,14 +11,14 @@
   },
   "research": {
     "native_search": "web_search",
-    "api_search": "mcp__research__search",
-    "api_read": "mcp__research__extract"
+    "api_search": "mcp__research__tavily_search",
+    "api_read": "mcp__research__tavily_extract"
   },
   "mcp_filter": {
     "tools": {
       "include": [
-        "search",
-        "extract"
+        "tavily_search",
+        "tavily_extract"
       ]
     },
     "sampling": {
@@ -156,14 +156,9 @@
       "workspace": "disposable_copy"
     },
     "orchestrator-assistant": {
-      "tools": {
-        "kanban": [
-          "kanban_show",
-          "kanban_list"
-        ]
-      },
+      "tools": {},
       "github": [
-        "read"
+        "snapshot_read"
       ],
       "workspace": "diagnostic_snapshot"
     }

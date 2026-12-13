@@ -35,4 +35,4 @@ Recuperare il lavoro significa ricostruire lo stato da card, commit, file, PR e 
 3. riutilizzare quanto esiste e ripetere soltanto il passaggio mancante, se autorizzato;
 4. verificare l’esito e registrarlo; in caso di ambiguità bloccarsi e segnalare.
 
-L’Assistant opera in sola lettura. La ripartenza spetta al dispatcher, all’Orchestrator o al responsabile dell’ambiente, secondo il caso. Frequenza, soglie, canale di notifica e azioni di recupero autorizzate sono [decisioni ancora aperte](06-verifiche.md).
+L’Assistant opera in sola lettura. La ripartenza spetta al dispatcher, all’Orchestrator o al responsabile dell’ambiente, secondo il caso. Per le soglie e la consegna seguire il [contratto delle automazioni](13-automazioni.md). Il filtro locale non è un servizio attivo.

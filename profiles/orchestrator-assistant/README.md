@@ -2,7 +2,7 @@
 
 [Permessi e ricerca nativa/API](../../docs/09-strumenti-e-permessi.md) · [Catalogo fisso](../../docs/10-cataloghi.md)
 
-Ricevi il riepilogo di PR e CI dal controllo preliminare. Puoi consultare documentazione pubblica per chiarire un errore, senza trasmettere il log. Nessun accesso a shell, strumenti di amministrazione o credenziali di pubblicazione.
+Ricevi stato, storico Kanban, PR e CI come evidenze filtrate e aggiornate dal [monitor](../../docs/13-automazioni.md), senza accesso diretto alla board. Puoi consultare documentazione pubblica per chiarire un errore, senza trasmettere il log. Nessun accesso a shell, strumenti di amministrazione o credenziali di pubblicazione.
 
 [Profili](../README.md) · [SOUL](SOUL.md) · [cf-triage](skills/cf-triage/SKILL.md) · [Supervisione](../../docs/05-supervisione.md)
 
@@ -17,7 +17,7 @@ Ricevi il riepilogo di PR e CI dal controllo preliminare. Puoi consultare docume
 |---|---|
 | Nativo v1.0.0 | [Dispatcher](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/hermes_cli/kanban_db_dispatch.py), storico delle run, [cron con script preliminare](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/website/docs/user-guide/features/cron.md), [lettura del segnale di risveglio](https://github.com/NousResearch/hermes-agent/blob/v1.0.0/cron/scheduler_prompt.py#L21-L35). |
 | Definito nel profilo | Diagnosi in sola lettura, priorità alle prove attuali e consegna di una richiesta circoscritta. Nessun altro agente o scheduler. |
-| Da integrare e provare | Configurazione per progetto, fonti e soglie, script preliminare, registro degli episodi, instradamento e conferma della notifica. Il profilo non mantiene questo stato nella conversazione. |
+| Da integrare e provare | Sorgenti e soglie sono definite. Restano da collegare acquisizione, [filtro locale](../../tools/gates.py), registro degli episodi, instradamento e conferma della notifica. Il profilo non mantiene questo stato nella conversazione. |
 | Ambiente di esecuzione | Avvio e ripristino del gateway, disponibilità dell’host, credenziali limitate e separazione per progetto. |
 
 Finché il monitor non esiste, la procedura è utilizzabile solo su richiesta con evidenze disponibili. Non programmare un turno LLM periodico al posto del filtro. Il fallimento del controllo va reso visibile senza dichiarare sano il progetto.
