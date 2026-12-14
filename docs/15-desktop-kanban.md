@@ -19,3 +19,7 @@ Restano: esecutore automatico isolato per il ciclo di modifica e test, transazio
 ## Rientro
 
 Pausare il cron per ID verificato; fermare e disabilitare `cf-pilot-observer.socket`. Conservare ricevute e stato. Confrontare con il backup `.cf-pre-automation` dell’utente di servizio (config originale, profili, istruzioni, export board e cron). Ripristinare selettivamente senza sovrascrivere cambi successivi. Non ripristinare il dispatch illimitato con card eseguibili. Verificare gateway, board e privilegi prima della ripresa. Nessun segreto o dump di runtime nel repository.
+
+## CF-SERIAL-01 · Orchestrator
+
+Il processo MCP già residente non esponeva `procedure` pur con probe stdio verde. Dopo aggiornamento degli argomenti e riconnessione del solo server factory nel profilo orchestrator, verificati nel log di una conversazione Hermes via CLI `mcp__factory__procedure` (cf-flow, Dall’issue al merge) e `mcp__factory__status`. Anche `tasks` verificato. Non imporre i nomi dei wrapper di discovery nel prompt: dipendono dalla superficie. Nessun test grafico, nessuna nuova feature o modifica delle soglie.

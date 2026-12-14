@@ -21,7 +21,13 @@ allow = (
 d["mcp_servers"] = {
     "factory": dict(
         command=sys.executable,
-        args=["-I", "-B", "/opt/cf-pilot/factory_control.py", role],
+        args=[
+            "-I",
+            *(["-u"] if role == "orchestrator" else []),
+            "-B",
+            "/opt/cf-pilot/factory_control.py",
+            role,
+        ],
         tools=dict(include=allow),
         sampling=dict(enabled=False),
     )
