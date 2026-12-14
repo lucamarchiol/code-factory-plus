@@ -52,6 +52,8 @@ mcp_servers:
       enabled: false
 ```
 
+**Eccezione pilota già collaudata:** per il solo pilota prevalgono [i due check vincolati al produttore](14-pilota-presidiato.md); Review richiede anche Checks in scrittura, mai Contents in scrittura.
+
 **GitHub.** Usare due GitHub App installate solo sui repository autorizzati. Emissione di token brevi per singolo repository con i soli permessi dell’operazione. Le chiavi rimangono nel componente fidato. Non riusare l’identità di chi installa.
 
 | Identità | Permessi da predisporre | Restrizioni del componente fidato |
