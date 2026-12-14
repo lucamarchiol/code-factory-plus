@@ -52,19 +52,39 @@ def req(t, method, path, body=None, status=200):
 
 @contextlib.contextmanager
 def scoped(role, permissions):
-    must(
-        os.geteuid() == 0
-        and os.uname().nodename.split(".")[0] == "hermes-100"
-        and P.resolve() == P,
-        "wrong host or user",
-    )
-    k = P / "keys" / (role + ".pem")
-    must(
-        k.resolve() == k
-        and k.stat().st_uid == 0
-        and stat.S_IMODE(k.stat().st_mode) == 0o600,
-        "key mode",
-    )
+    must(os.uname().nodename.split(".")[0] == "hermes-100", "wrong host")
+    if os.geteuid() == 0:
+        k = P / "keys" / (role + ".pem")
+        must(
+            P.resolve() == P
+            and k.resolve() == k
+            and k.stat().st_uid == 0
+            and stat.S_IMODE(k.stat().st_mode) == 0o600,
+            "key mode",
+        )
+    else:
+        # Unprivileged observer receives only a private systemd credential.
+        must(
+            role == "delivery"
+            and permissions
+            == {
+                "contents": "read",
+                "pull_requests": "read",
+                "checks": "read",
+                "issues": "read",
+            },
+            "observer read only",
+        )
+        k = pathlib.Path(os.environ["CREDENTIALS_DIRECTORY"]) / "delivery.pem"
+        must(
+            k.resolve() == k
+            and k.parent.parent == pathlib.Path("/run/credentials")
+            and k.stat().st_uid == 0
+            and k.stat().st_gid == 0
+            and stat.S_IMODE(k.stat().st_mode) in (0o400, 0o440)
+            and os.access(k, os.R_OK),
+            "credential mode",
+        )
     app, installation = A[role]
     now = int(time.time())
     import jwt
