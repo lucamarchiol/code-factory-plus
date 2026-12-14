@@ -1,0 +1,7 @@
+# 19 · Consegna autonoma dal Desktop: last_word
+
+14 dicembre 2026, board cf-pilot, progetto p_8fca4e4f. La prima richiesta in modalità intake_only non ha generato card. Dopo il rinnovo del processo MCP factory del solo Orchestrator (argomento build-5b93ad55ad5f), la sessione Desktop ha ricevuto serial_catalog, invocato queue_feature e verificato t_1bd8b9ff. Dal secondo invio fino a Done non sono serviti interventi amministrativi. Durata dalla creazione alla chiusura: 229 secondi.
+
+Il servizio cf-pilot-flow, non il dispatcher generico, ha coordinato le run 12–14. Cinque errori attesi al RED, 23/23 GREEN. [Issue 8](https://github.com/lucamarchiol/code-factory-plus-pilot/issues/8) chiusa completed. [PR 9](https://github.com/lucamarchiol/code-factory-plus-pilot/pull/9) su dev, SHA 459344f51a4aba05d391ff4fc1cb882939da7666. Review 6339375217 APPROVED sullo stesso SHA. CI 152010660537 (15368) e check indipendente 152011492931 (6207103) success. Merge Delivery 5516aa3dfd458d5eb98206ce83b27350edf833b0 alle 20:53:25 UTC. Checkout VPS allineato, test post-merge 23/23 anche in ripetizione isolata, ricevuta pr_acceptance positiva e nessuna run attiva sulla card.
+
+Ambito dimostrato: un incarico del catalogo, in serie. Non prova richieste libere, recupero da errori o interventi multi-progetto. Per i futuri aggiornamenti MCP controllare PID e build del figlio del gateway, non solo il test stdio in un nuovo processo.
