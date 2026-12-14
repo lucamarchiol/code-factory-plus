@@ -187,6 +187,27 @@ def status():
     data["stale"] = abs(time.time() - data["at"]) > 720
     if data["stale"]:
         data["wakeAgent"] = True
+    data["repository"] = REPO
+    data["base"] = "dev"
+    flow = Path("/opt/cf-pilot/flow.json")
+    if (
+        flow.exists()
+        and flow.resolve() == flow
+        and flow.stat().st_uid == 0
+        and not flow.stat().st_mode & 0o022
+    ):
+        state = json.loads(flow.read_text())
+        data["flow"] = state
+        if (
+            0 <= time.time() - state["at"] < 420
+            and not data["stale"]
+            and not data["errors"]
+        ):
+            data["mode"] = (
+                "serial_catalog" if state.get("stage") != "stopped" else "reconcile"
+            )
+        else:
+            data["wakeAgent"] = True
     return data
 
 
@@ -194,12 +215,13 @@ def tasks():
     """Elenca solo ID, stato e assegnatario delle card attive del pilota."""
     with board() as (k, c):
         return [
-            dict(id=t.id, status=t.status, assignee=t.assignee) for t in k.list_tasks(c)
+            dict(id=t.id, status=t.status, assignee=t.assignee, run=t.current_run_id)
+            for t in k.list_tasks(c)
         ]
 
 
 def queue_feature(title: str, acceptance: str):
-    """Registra una richiesta esplicita sul pilota come card BLOCKED. Non avvia il lavoro. Non inserire segreti."""
+    """Crea card bloccata. Solo catalogo seriale con esplicito AUTORIZZO PILOTA: title=CF-AUTO: nome, acceptance=CF-PILOT-V1-AUTO. Il servizio separato controlla e avvia. Niente segreti."""
     title = " ".join(title.split())
     acceptance = " ".join(acceptance.split())
     check(5 <= len(title) <= 120 and 12 <= len(acceptance) <= 1200, "input length")
@@ -214,6 +236,14 @@ def queue_feature(title: str, acceptance: str):
     s = status()
     check(not s["stale"] and not s["errors"], "monitor unavailable")
     reason = s["quota"]["action"]
+    if title.startswith("CF-AUTO:"):
+        check(
+            s["mode"] == "serial_catalog"
+            and reason == "normal"
+            and acceptance == "CF-PILOT-V1-AUTO"
+            and title in ["CF-AUTO: " + name for name in s["flow"]["catalog"]],
+            "catalog or quota",
+        )
     with board() as (k, c):
         prior = [
             t
@@ -271,6 +301,16 @@ def catalog_for(role):
             and p.stat().st_uid == 0
             and not p.stat().st_mode & 0o022
         }
+        if role == "orchestrator" and "cf-flow" in allowed:
+            for ref in ("intake", "rounds", "integration"):
+                path = allowed["cf-flow"].parent / "references" / (ref + ".md")
+                if (
+                    path.is_file()
+                    and path.resolve() == path
+                    and path.stat().st_uid == 0
+                    and not path.stat().st_mode & 0o022
+                ):
+                    allowed["cf-flow/" + ref] = path
         if not name:
             return ", ".join(sorted(allowed))
         check(name in allowed, "not in role catalog")

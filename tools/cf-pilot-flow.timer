@@ -1,0 +1,9 @@
+[Unit]
+Description=CF pilot serial admission and reconciliation
+[Timer]
+OnActiveSec=3s
+OnUnitInactiveSec=18s
+AccuracySec=2s
+Unit=cf-pilot-flow.service
+[Install]
+WantedBy=timers.target
