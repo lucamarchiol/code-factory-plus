@@ -24,7 +24,7 @@ try:
   from hermes_cli import kanban_db as k
   from hermes_cli.kanban_db_connect import connect
   c=connect(board='cf-pilot');tid=sys.argv[4];t=k.get_task(c,tid)
-  assert t.status=='review' and t.assignee=='reviewer' and t.project_id=='p_8fca4e4f' and (t.completion_contract==sys.argv[2] or (sys.argv[5] and t.branch_name==sys.argv[5] and t.completion_contract==sys.argv[1] and t.created_by=='orchestrator' and t.body=='CF-PILOT-V1-AUTO' and t.title.startswith('CF-AUTO: ')) or (tid=='t_cfef80f1' and t.completion_contract==sys.argv[1] and t.branch_name=='cf/pilot-first-word' and sys.argv[2].endswith('/pull/5') and sys.argv[3]=='adbdfb187a40da1f330e38d5c5dedb79a4c6f0ea'))
+  assert t.status=='review' and t.assignee=='reviewer' and t.project_id=='p_8fca4e4f' and (t.completion_contract==sys.argv[2] or (sys.argv[5] and t.branch_name==sys.argv[5] and t.completion_contract==sys.argv[1] and t.created_by=='orchestrator' and ((t.body=='CF-PILOT-V1-AUTO' and t.title.startswith('CF-AUTO: ')) or (t.idempotency_key.startswith('cf-feature-') and t.branch_name=='cf/'+t.idempotency_key and t.idempotency_key=='cf-feature-'+__import__('hashlib').sha256((t.title.casefold()+chr(10)+t.body).encode()).hexdigest()[:24]))) or (tid=='t_cfef80f1' and t.completion_contract==sys.argv[1] and t.branch_name=='cf/pilot-first-word' and sys.argv[2].endswith('/pull/5') and sys.argv[3]=='adbdfb187a40da1f330e38d5c5dedb79a4c6f0ea'))
   run=k.claim_review_task(c,tid,ttl_seconds=160,expect_assignee='reviewer',claimer='admin:native-audit');assert run
   try:
    assert k.complete_task(c,tid,result='Contratto nativo PR verificato: '+sys.argv[2]+' SHA '+sys.argv[3],metadata={'published_pr':sys.argv[2]},expected_run_id=run.current_run_id,fire_lifecycle_hook=False)

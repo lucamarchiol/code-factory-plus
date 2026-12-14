@@ -3,7 +3,6 @@
 import collections
 import contextlib
 import fcntl
-import hashlib
 import json
 import os
 import re
@@ -204,7 +203,13 @@ def status():
             and not data["errors"]
         ):
             data["mode"] = (
-                "serial_catalog" if state.get("stage") != "stopped" else "reconcile"
+                (
+                    "serial_feature"
+                    if state.get("version") == "free-v1"
+                    else "serial_catalog"
+                )
+                if state.get("stage") != "stopped"
+                else "reconcile"
             )
         else:
             data["wakeAgent"] = True
@@ -220,30 +225,46 @@ def tasks():
         ]
 
 
-def queue_feature(title: str, acceptance: str):
-    """Crea card bloccata. Solo catalogo seriale con esplicito AUTORIZZO PILOTA: title=CF-AUTO: nome, acceptance=CF-PILOT-V1-AUTO. Il servizio separato controlla e avvia. Niente segreti."""
+def await_feature(task_id: str):
+    """Attendi l'esito reale della card. Ripeti se pending. Non crea né avvia lavoro."""
+    check(re.fullmatch("t_[a-f0-9]{8}", task_id), "task id")
+    end = time.monotonic() + 80
+    while True:
+        state = status()
+        row = next(
+            (
+                x
+                for x in state.get("flow", {}).get("history", [])
+                if x.get("id") == task_id
+            ),
+            {"id": task_id, "stage": "intake"},
+        )
+        if row["stage"] in ("done", "stopped", "refused"):
+            return dict(row, pending=False)
+        if time.monotonic() >= end or state["mode"] != "serial_feature":
+            return dict(row, pending=True, mode=state["mode"])
+        time.sleep(3)
+
+
+def submit_feature(title: str, acceptance: str):
+    """Consegna su dev del pilota una funzione Python di testo richiesta dall'utente, con test e review. Nessun catalogo. Dopo la ricevuta usa await_feature(task_id=id) nello stesso turno."""
+    sys.path.insert(0, "/opt/cf-pilot")
+    from feature_policy import admit_job, job_key
+
     title = " ".join(title.split())
     acceptance = " ".join(acceptance.split())
-    check(5 <= len(title) <= 120 and 12 <= len(acceptance) <= 1200, "input length")
-    check(
-        not re.search(
-            r"(?i)https?://|private key|password|gh[pousr]_|sk-|bearer |token[=:]",
-            title + acceptance,
-        ),
-        "sensitive content",
-    )
-    key = "cf-intake-" + hashlib.sha256(title.casefold().encode()).hexdigest()[:24]
+    admit_job(title, acceptance)
+    key = job_key(title, acceptance)
     s = status()
-    check(not s["stale"] and not s["errors"], "monitor unavailable")
     reason = s["quota"]["action"]
-    if title.startswith("CF-AUTO:"):
-        check(
-            s["mode"] == "serial_catalog"
-            and reason == "normal"
-            and acceptance == "CF-PILOT-V1-AUTO"
-            and title in ["CF-AUTO: " + name for name in s["flow"]["catalog"]],
-            "catalog or quota",
-        )
+    check(
+        s["mode"] == "serial_feature"
+        and not s["expired"]
+        and reason == "normal"
+        and s["github"]["ok"]
+        and quota()["action"] == "normal",
+        "admission unavailable",
+    )
     with board() as (k, c):
         prior = [
             t
@@ -329,7 +350,8 @@ def serve(role):
     if role != "orchestrator-assistant":
         server.tool()(tasks)
     if role == "orchestrator":
-        server.tool()(queue_feature)
+        server.tool()(submit_feature)
+        server.tool()(await_feature)
     server.run()
 
 

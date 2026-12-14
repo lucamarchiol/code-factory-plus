@@ -16,7 +16,7 @@ assert d["model"]["default"] == "gpt-6.3-astra" and set(d.get("mcp_servers") or 
 allow = (
     ["status", "procedure"]
     + ([] if role == "orchestrator-assistant" else ["tasks"])
-    + (["queue_feature"] if role == "orchestrator" else [])
+    + (["submit_feature", "await_feature"] if role == "orchestrator" else [])
 )
 d["mcp_servers"] = {
     "factory": dict(
@@ -27,6 +27,18 @@ d["mcp_servers"] = {
             "-B",
             "/opt/cf-pilot/factory_control.py",
             role,
+            *(
+                [
+                    "build-"
+                    + __import__("hashlib")
+                    .sha256(
+                        pathlib.Path("/opt/cf-pilot/factory_control.py").read_bytes()
+                    )
+                    .hexdigest()[:12]
+                ]
+                if role == "orchestrator"
+                else []
+            ),
         ],
         tools=dict(include=allow),
         sampling=dict(enabled=False),
