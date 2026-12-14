@@ -236,7 +236,7 @@ def card(x, code):
     must(re.fullmatch("t_[a-f0-9]{8}", tid) and x["branch"] == "cf/" + key, "id")
     permit(x["name"])
     return board(
-        f"""tid={tid!r};t=k.get_task(db,tid);assert t.project_id==fc.PROJECT and t.title=={"CF-AUTO: " + x["name"]!r} and t.body=='CF-PILOT-V1-AUTO' and t.created_by=='orchestrator' and t.idempotency_key=={key!r} and t.completion_contract==fc.REPO and t.branch_name=={x["branch"]!r} and t.workspace_kind=='worktree' and t.workspace_path=={c.REPO + "/.worktrees/" + tid!r} and not any([t.tenant,t.skills,t.goal_mode,t.model_override,t.provider_override,t.reasoning_effort,t.workflow_template_id,t.scheduled_until])
+        f"""tid={tid!r};t=k.get_task(db,tid);assert t.project_id==fc.PROJECT and t.title=={"CF-AUTO: " + x["name"]!r} and t.body=='CF-PILOT-V1-AUTO' and t.created_by=='orchestrator' and t.idempotency_key=={key!r} and t.completion_contract==({x.get("pr", {}).get("url")!r} if t.status=='done' else fc.REPO) and t.branch_name=={x["branch"]!r} and t.workspace_kind=='worktree' and t.workspace_path=={c.REPO + "/.worktrees/" + tid!r} and not any([t.tenant,t.skills,t.goal_mode,t.model_override,t.provider_override,t.reasoning_effort,t.workflow_template_id,t.scheduled_until])
 assert not any(a.id!=tid and (a.current_run_id or a.status in ('running','ready','review')) for a in k.list_tasks(db))
 """
         + code
@@ -380,15 +380,12 @@ def develop(x):
     rid = int(
         card(
             x,
-            "assert t.status=='blocked' and t.assignee=='coder' and not t.current_run_id and (not t.started_at or "
-            + repr(x.get("recovered_run") == 8)
-            + ");assert k.unblock_task(db,tid);a=k.claim_task(db,tid,ttl_seconds=600,expect_assignee='coder',claimer='cf-flow');assert a;print(a.current_run_id)",
+            "assert t.status=='blocked' and t.assignee=='coder' and not t.current_run_id and not t.started_at;assert k.unblock_task(db,tid);a=k.claim_task(db,tid,ttl_seconds=600,expect_assignee='coder',claimer='cf-flow');assert a;print(a.current_run_id)",
         )
     )
     update(x, "coding", run=rid)
     checkrun(x)
-    if not x.get("recovered_run"):
-        git_at_task("worktree", "add", "-b", d.BR, c.WT, d.BASE, root=c.REPO)
+    git_at_task("worktree", "add", "-b", d.BR, c.WT, d.BASE, root=c.REPO)
     must(
         git_at_task("branch", "--show-current") == d.BR
         and not git_at_task("status", "--porcelain")
@@ -734,6 +731,18 @@ def sync(oid):
     must(git_at_task("rev-parse", "pilot/dev", root=c.REPO) == oid, "fetch")
 
 
+def verify_done(x):
+    must(
+        x["pr"]["url"] == f"https://github.com/{REPO}/pull/{x['pr']['number']}"
+        and x["pr"]["head"] == x["head"],
+        "contract",
+    )
+    card(
+        x,
+        f"assert t.status=='done' and not t.current_run_id and t.assignee=='reviewer';a=[e.payload for e in k.list_events(db,tid) if e.kind=='pr_acceptance'][-1];assert a['ok'] and a['pr_url']==t.completion_contract and a['head_sha']=={x['head']!r} and len(a['checks'])==2 and all(r['head_sha']==a['head_sha'] and r['conclusion']=='success' for r in a['checks'])",
+    )
+
+
 def finish(x):
     validate_review(x)
     oid = x["merge"]
@@ -762,7 +771,7 @@ def finish(x):
             req(t, "PATCH", path, dict(state="closed", state_reason="completed"))
         must(req(t, "GET", path)["state_reason"] == "completed", "close")
     auth.audit(x["pr"]["number"], x["head"], d.ID, x["branch"])
-    card(x, "assert t.status=='done' and not t.current_run_id")
+    verify_done(x)
     update(x, "done", count=x["count"] + 5)
 
 
@@ -860,53 +869,35 @@ if __name__ == "__main__":
             source(dict(base=INITIAL, original=d.BLOBS)), "reverse_words", 13, "base"
         )
         print("preflight OK", select())
-    elif sys.argv[1:] == ["recover-8"]:
-        x = json.loads(
-            db.execute("select payload from jobs where id='t_2dc18693'").fetchone()[0]
-        )
+    elif sys.argv[1:] == ["verify-closed"]:
+        rows = [
+            json.loads(r[0])
+            for r in db.execute("select payload from jobs")
+            if json.loads(r[0])["stage"] != "done"
+        ]
+        must(len(rows) == 1, "active job")
+        x = rows[0]
         bind(x)
         must(
             x["stage"] == "stopped"
-            and x["run"] == 8
-            and x["failure"] == "coding:Stop"
-            and "issue" not in x
-            and "local" not in x
-            and x["base"] == INITIAL
-            and x["name"] == "reverse_words",
-            "recovery target",
+            and x["failure"] == "closing:Denied"
+            and git_at_task("rev-parse", "dev", root=c.REPO) == x["merge"],
+            "closure only",
         )
-        card(
-            x,
-            "assert not t.current_run_id and t.status=='blocked' and any(e.kind=='reclaimed' and e.run_id==8 for e in k.list_events(db,tid))",
-        )
-        must(
-            git_at_task("rev-parse", "HEAD") == INITIAL
-            and git_at_task("branch", "--show-current") == d.BR
-            and not git_at_task("status", "--porcelain"),
-            "recovery checkout",
-        )
-        health()
+        with scoped(
+            "delivery",
+            dict(contents="read", issues="read", pull_requests="read", checks="read"),
+        ) as t:
+            must(
+                req(t, "GET", R + "/issues/" + str(x["issue"]))["state_reason"]
+                == "completed"
+                and req(t, "GET", R + "/branches/dev")["commit"]["sha"] == x["merge"]
+                and g.live(t, x["pr"]["number"], x["head"], d.BASE, True)[2],
+                "receipt",
+            )
+        verify_done(x)
         x.pop("failure")
-        update(x, "admitted", recovered_run=8)
-    elif sys.argv[1:] == ["recover-issue-6"]:
-        x = json.loads(
-            db.execute("select payload from jobs where id='t_2dc18693'").fetchone()[0]
-        )
-        bind(x)
-        must(
-            x["stage"] == "stopped"
-            and x["run"] == 9
-            and x["failure"] == "branch_pending:KeyError"
-            and x["issue"] == 6
-            and "head" not in x
-            and git_at_task("rev-parse", "HEAD") == x["local"]
-            and not git_at_task("status", "--porcelain"),
-            "recovery target",
-        )
-        checkrun(x)
-        sandbox(x["data"], x["name"], x["count"], "green")
-        x.pop("failure")
-        update(x, "tested")
+        update(x, "done", count=x["count"] + 5)
     elif not sys.argv[1:]:
         tick()
     else:
