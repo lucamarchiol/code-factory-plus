@@ -1,13 +1,19 @@
 """Complete the pinned first_word pilot only; root operator entry, never a worker tool."""
 
-import sys, os, fcntl, json, hashlib, time, re, socket
-from pathlib import Path
+import fcntl
+import hashlib
+import json
+import os
+import re
+import socket
+import sys
+import time
 
 if __name__ == "__main__":
     sys.path.insert(0, "/opt/cf-pilot")
-import serial_coder as c
 import review_gate as g
-from review_gate import must, scoped, R, req, REPO
+import serial_coder as c
+from review_gate import R, must, req, scoped
 
 BASE = c.BASE
 BR = c.BRANCH
@@ -104,14 +110,20 @@ def exact(t, x):
         and not p["draft"]
         and not p["auto_merge"]
         and p["state"] == "open"
-        and p["changed_files"] == 2
+        and 1 <= len(BLOBS) <= 30
+        and p["changed_files"] == len(BLOBS)
         and p["html_url"] == x["url"],
         "PR drift",
     )
     d = req(t, "GET", path + "/files")
     must(
-        len(d) == 2
-        and all(f["status"] == "modified" for f in d)
+        len(d) == len(BLOBS)
+        and all(
+            f["status"]
+            == ("added" if f["filename"] in x.get("new_files", []) else "modified")
+            and f.get("patch")
+            for f in d
+        )
         and {f["filename"]: f["sha"] for f in d} == BLOBS,
         "unexpected diff",
     )

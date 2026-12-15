@@ -38,7 +38,7 @@ def validate(files):
     return files
 
 
-def run_tests(files):
+def run_tests(files, combined=False):
     validate(files)
     script = """import io,json,os,sys,unittest,pathlib
 assert os.geteuid()==65534 and set(os.listdir('/sys/class/net'))=={'lo'} and not os.access('/',os.W_OK)
@@ -50,6 +50,11 @@ sys.path.insert(0,'/tmp');sys.path.insert(1,'/tmp/src')
 suite=unittest.defaultTestLoader.discover('tests' if os.path.isdir('tests') else '.')
 r=unittest.TextTestRunner(stream=io.StringIO()).run(suite)
 print(json.dumps(dict(total=r.testsRun,failed=len(r.errors)+len(r.failures),skipped=len(r.skipped),errors=[msg[-180:] for _,msg in (r.failures+r.errors)[:3]])))"""
+    if combined:
+        script = script.replace(";sys.path.insert(1,'/tmp/src')", "").replace(
+            "unittest.defaultTestLoader.discover('tests' if os.path.isdir('tests') else '.')",
+            "unittest.defaultTestLoader.loadTestsFromName('test_normalize')",
+        )
     cmd = [
         "/usr/bin/docker",
         "run",
