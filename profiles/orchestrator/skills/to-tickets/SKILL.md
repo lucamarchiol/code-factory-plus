@@ -38,6 +38,24 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. If no batch can land green independently, revisit the boundary with the Architect. Do not invent a shared integration branch or waive checks.
 
+#### 3.5. Draft shared contracts
+
+A decision that spans more than one slice cannot belong to a single slice. Version it in `contracts.md` alongside the spec. Every slice that touches the contract must use it and cite its ID, never redefine it. Start from [templates/contracts.md](templates/contracts.md):
+
+```markdown
+# Contratti — <progetto>
+
+## C-<NOME>
+<Una sola frase normativa che tutte le issue devono rispettare.>
+Nessuna issue ridefinisce questo contratto. Chi lo tocca lo cita per ID.
+```
+
+Examples, not requirements: a shared data schema (common fields, versioning, soft delete), a save/concurrency protocol (409, diff, reapply), a refresh protocol (polling, interval, focus, dirty forms), access and sessions, cross-cutting permissions, or the stack and architectural boundaries.
+
+A feature, acceptance criterion or task is not a contract. If it has an acceptance criterion of its own, it belongs in an issue. Admit a contract only if it rules out alternative solutions to the shared decision: if two compliant issues could implement that point differently, it is not yet a contract.
+
+If the spec leaves a cross-slice decision open, ask the Architect one question before writing the issues. Do not open an issue for the question or decide it yourself.
+
 ### 4. Validate the plan without an extra approval round
 
 For each candidate record title, what it delivers, acceptance IDs, true blockers, shared surfaces and a demonstration. Test the split:
@@ -48,6 +66,43 @@ For each candidate record title, what it delivers, acceptance IDs, true blockers
 - Can a new Coder session start from the issue and the referenced versioned documents? If not, improve the brief. If the task is too broad, split by behavior rather than by layer.
 
 Resolve granularity and ordering yourself. Auto/Full determines the Architect's interview style, not the Orchestrator's autonomy. A changed product goal goes to the person; an invalid technical premise goes to the Architect. Hold only the affected scope. Do not ask the user to confirm routine batches.
+
+#### 4.5. Cut review
+
+This section is a filter applied before §4 during execution.
+§4.5 runs before publishing; §4 runs during implementation.
+When both could apply, §4.5 wins. In particular:
+- a 'scheduling conflict over a shared fragile contract' (§4)
+  is superseded by writing the contract in §3.5;
+- an 'intermediate compatible state' (§4) is allowed only if
+  the interface it relies on is itself a contract in §3.5.
+
+Before publishing issues, write the cut review in `cut.md` alongside the spec, using [templates/cut.md](templates/cut.md). This is the Orchestrator's self-check, not client approval. If the review finds **any rework (> 0)**, do not publish or hand off the plan. Return to §3 and redo the split. If the spec cannot be split vertically, return it to the Architect.
+
+Rework means that slice N cannot be implemented without modifying code created by slice M. Merely depending on M is normal. If N has to change M's code, the split is horizontal even if it looks vertical.
+
+```markdown
+# Cut review — <progetto>
+
+## Forward-dependency
+Per ogni coppia (M, N) con M < N:
+«Implementare N richiede di modificare codice creato in M?» Sì/No.
+Se sì, fondi N con M oppure fai assorbire a M il contratto che N avrebbe ridefinito.
+In entrambi i casi N sparisce come issue separata.
+Rework atteso: X/N. Se > 0, il taglio è sbagliato.
+
+## Cardinalità
+Numero di issue: K.
+- Se K > 7: stai tagliando per strati o per settimane? Rifai il taglio.
+- Se K = 1: dichiara esplicitamente «il progetto è una sessione».
+
+## Fusioni
+<Coppie fuse e motivo di ogni fusione.>
+
+## Issue risultanti
+1. <Frase che un utente capisce>
+2. ...
+```
 
 ### 5. Publish only authorized GitHub issues
 
