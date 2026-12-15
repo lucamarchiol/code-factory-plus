@@ -314,7 +314,7 @@ def catalog_for(role):
     directory = Path("/srv/code-factory-plus/catalog") / role / "skills"
 
     def procedure(name: str = "") -> str:
-        """Elenca le skill autorizzate o legge SKILL.md dal catalogo fidato del ruolo."""
+        """Elenca o legge skill e riferimenti del ruolo. Usa solo nomi elencati."""
         allowed = {
             p.parent.name: p
             for p in directory.rglob("SKILL.md")
@@ -322,6 +322,28 @@ def catalog_for(role):
             and p.stat().st_uid == 0
             and not p.stat().st_mode & 0o022
         }
+        if role == "software-architect":
+            for ref in (
+                "grilling/references/decision-policy.md",
+                "grilling/references/technology-stacks.md",
+                "grilling/references/wayfinder.md",
+                "domain-modeling/GLOSSARY-FORMAT.md",
+                "domain-modeling/ADR-FORMAT.md",
+                "shape-tool/references/examples.md",
+                "shape-tool/references/process.md",
+                "grounded-citations/references/citation-formats.md",
+                "grounded-citations/references/grounding-rationale.md",
+            ):
+                skill = ref.split("/", 1)[0]
+                path = directory / ref
+                if (
+                    skill in allowed
+                    and path.is_file()
+                    and path.resolve() == path
+                    and path.stat().st_uid == 0
+                    and not path.stat().st_mode & 0o022
+                ):
+                    allowed[ref] = path
         if role == "orchestrator" and "cf-flow" in allowed:
             for ref in ("intake", "rounds", "integration"):
                 path = allowed["cf-flow"].parent / "references" / (ref + ".md")

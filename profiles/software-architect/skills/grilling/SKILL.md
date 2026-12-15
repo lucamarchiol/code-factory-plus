@@ -15,6 +15,8 @@ A direct request to design a tool is a design mandate, not approval of implement
 
 Stress-test the plan until the consequential decisions are resolved. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
+**Missing answers are not consent.** For `clarify`, check `outcome` and every response. On timeout, cancellation, delivery failure or partial answers, preserve explicit choices, identify the unanswered items in ordinary chat and ask for a written reply. Mark recommendations as proposals, not decisions. End the turn there: do not call `save_design`, request approval or advance to `to-spec`. Resume only after the person answers the open questions or explicitly delegates them. A product answer is never approval of a revision.
+
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Classify each item as fact, delegated technical choice, or human decision. In **Auto** (default), resolve technical choices within mandate yourself, recording rationale and implications in the draft. Never answer a human decision on the user's behalf. In **Full**, include the open technical choices in the human set. For either mode, ask the whole human subset in one round: number each question and give your recommended answer. Wait on those branches. If the subset is empty, do not manufacture a question; advance the tree.
 
 Format a round like so:

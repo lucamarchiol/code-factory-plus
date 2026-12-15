@@ -104,6 +104,34 @@ def confirmed(revision, shown, reply):
     ] and bool(re.fullmatch(r"approvo (?:la )?specifica[.!]?", reply.strip(), re.I))
 
 
+def settled_questions(db, sid, before):
+    # Only the offer turn. A later human answer can start a fresh offer.
+    rows = db.execute(
+        "SELECT content FROM messages WHERE session_id=? AND id<? "
+        "AND role='tool' AND tool_name='clarify' AND id>COALESCE(("
+        "SELECT max(id) FROM messages WHERE session_id=? AND id<? AND role='user'),0)",
+        (sid, before, sid, before),
+    )
+    for (raw,) in rows:
+        try:
+            data = json.loads(raw)
+        except (ValueError, TypeError):
+            return False
+        if not isinstance(data, dict) or data.get("outcome") != "submitted":
+            return False
+        answers = data.get("responses")
+        if not isinstance(answers, list) or not answers:
+            return False
+        for item in answers:
+            if (
+                not isinstance(item, dict)
+                or item.get("status") != "answered"
+                or item.get("user_response") in (None, "", [])
+            ):
+                return False
+    return True
+
+
 def receipt(revision):
     # Only a persisted human reply directly after a single-revision Architect turn.
     with closing(
@@ -124,6 +152,7 @@ def receipt(revision):
                 not prev
                 or prev[0] != "assistant"
                 or not confirmed(revision, prev[1] or "", reply)
+                or not settled_questions(db, sid, prev[2])
             ):
                 continue
             tool = db.execute(
