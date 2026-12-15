@@ -1,0 +1,11 @@
+[Unit]
+Description=Factory reader local socket
+[Socket]
+ListenStream=/run/cf-spec.sock
+SocketUser=root
+SocketGroup=codefactory
+SocketMode=0660
+Accept=yes
+MaxConnections=1
+[Install]
+WantedBy=sockets.target

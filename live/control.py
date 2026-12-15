@@ -45,7 +45,7 @@ def status():
         flow=a.visible(flow, policy["release"], now),
         last_offer=offer,
         publication=False,
-        project_drafts="Per altri progetti usa read_design e save_design con repository=lucamarchiol/nome anche se il pilota non è disponibile. La creazione GitHub non è abilitata.",
+        project_drafts="Per altri progetti usa read_design e save_design con repository=lucamarchiol/nome anche se il pilota non è disponibile. Creazione privata con SPEC.md: save_design new_repository=true, poi conferma Desktop esatta e confirmed_revision.",
         authorization="Solo nuove specifiche dopo il passaggio, planning approvato e consenso sviluppo separato. plan_tasks richiede verification del progetto. Risultato: candidato privato, niente push o merge del prodotto.",
     )
     data["wakeAgent"] = (
@@ -107,13 +107,25 @@ def design_adapter(name, original):
         return repo.lower()
 
     def save_design(
-        title: str,
-        spec: str,
-        instructions: str,
+        title: str = "",
+        spec: str = "",
+        instructions: str = "",
         repository: str = "",
         new_repository: bool = False,
+        confirmed_revision: str = "",
     ):
-        """Per progetti diversi dal pilota usa repository=lucamarchiol/nome, anche se il monitor pilota è indisponibile. Solo su richiesta esplicita di creazione usa new_repository=true. Salva bozza privata, non pubblica né avvia lavori."""
+        """Per progetti diversi dal pilota usa repository=lucamarchiol/nome, anche se il monitor pilota è indisponibile. Solo su richiesta esplicita di creazione usa new_repository=true. Mostra la frase confirmation esatta. Solo dopo risposta umana identica richiama save_design con repository, new_repository=true e confirmed_revision, senza ripetere i testi. Crea privato e carica solo SPEC.md. Nessun avvio lavori."""
+        from . import private_create as creator
+
+        if confirmed_revision:
+            a.require(
+                new_repository and not (title or spec or instructions), "creation only"
+            )
+            repo = target(repository)
+            creator.validate(repo, confirmed_revision)
+            row = read_design(confirmed_revision, repo)
+            a.require(row["new_repository"] is True, "not a creation request")
+            return creator.request("cf-create", repo, confirmed_revision)
         if not repository and not new_repository:
             return original(title, spec, instructions)
         repo = target(repository)
@@ -126,13 +138,15 @@ def design_adapter(name, original):
             instructions=pp.text(instructions, 20, 12000),
         )
         rev = a.digest(row)
+        confirmation = creator.phrase(repo, rev) if new_repository else None
         pp.persist(folder, rev + ".json", pp.encode(row))
         return dict(
             repository=repo,
             revision=rev,
             created=False,
             published=False,
-            state="creation_permission_required" if new_repository else "unbound_draft",
+            state="confirmation_required" if new_repository else "unbound_draft",
+            confirmation=confirmation,
             approved_for_plan=False,
         )
 

@@ -1,0 +1,11 @@
+[Unit]
+Description=Factory writer local socket
+[Socket]
+ListenStream=/run/cf-create.sock
+SocketUser=root
+SocketGroup=codefactory
+SocketMode=0660
+Accept=yes
+MaxConnections=1
+[Install]
+WantedBy=sockets.target
