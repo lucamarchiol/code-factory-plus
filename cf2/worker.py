@@ -96,6 +96,11 @@ def catalog(role):
         (p / "SOUL.md").read_text()
         + "\n"
         + "\n".join(x.read_text() for x in (p / "skills").glob("cf-*/SKILL.md"))
+        + (
+            (p / "skills/sdlc-review/SKILL.md").read_text()
+            if role == "reviewer"
+            else ""
+        )
     )
 
 
