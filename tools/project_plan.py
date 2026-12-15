@@ -208,6 +208,89 @@ def materialize(k, c, rev, tickets):
     return ids
 
 
+def development_reply(db, now):
+    row = db.execute(
+        """select m.id,m.session_id,m.content,m.timestamp from messages m join sessions s on s.id=m.session_id where s.source='local' and m.role='user' and m.active=1 and not m.compacted order by m.id desc limit 1"""
+    ).fetchone()
+    if not row:
+        return None
+    mid, sid, reply, at = row
+    ok = re.fullmatch(
+        r"Autorizzo lo sviluppo ([0-9a-f]{12})", (reply or "").strip(), re.I
+    )
+    if not ok or not 0 <= now - at <= 3600:
+        return None
+    prior = db.execute(
+        """select role,content,tool_name,timestamp from messages where session_id=? and id<? and active=1 and not compacted and role in ('user','tool','assistant') order by id desc limit 2""",
+        (sid, mid),
+    ).fetchall()
+    if len(prior) != 2:
+        return None
+    (role, shown, _, ts), (kind, raw, name, tt) = prior
+    if (
+        role != "assistant"
+        or kind != "tool"
+        or name != "mcp__factory__plan_tasks"
+        or not tt <= ts <= at <= tt + 86400
+    ):
+        return None
+    keys = re.findall(r"CFPLAN:([0-9a-f]{64}):([0-9a-f]{64})(?![0-9a-f])", raw or "")
+    if len(keys) != 1:
+        return None
+    rev, key = keys[0]
+    shown = shown or ""
+    if (
+        REPO not in shown
+        or not re.search(r"\bdev\b", shown)
+        or ok[1].lower() != key[:12]
+        or re.findall(r"Autorizzo lo sviluppo ([0-9a-f]{12})(?![0-9a-f])", shown, re.I)
+        != [key[:12]]
+    ):
+        return None
+    return [rev, key, mid]
+
+
+def approval_offer(design, items, ids):
+    rev = sha(encode(design))
+    cards = []
+    for i, (item, tid) in enumerate(zip(items, ids), 1):
+        cards.append(
+            dict(
+                id=tid,
+                key=f"cf-plan-{rev[:32]}-{i}",
+                parents=sorted(ids[j - 1] for j in item["parents"]),
+                title=item["title"],
+                body="Spec: " + rev + "\n" + item["acceptance"],
+            )
+        )
+    key = sha(
+        encode(
+            dict(
+                design=design,
+                cards=cards,
+                revision=rev,
+                base=design["base"],
+                repo=REPO,
+                rid=1495563307,
+                project=PROJECT,
+                board="cf-pilot",
+                branch="dev",
+                develop=True,
+            )
+        )
+    )
+    return dict(
+        cards=ids,
+        status="blocked",
+        started=False,
+        receipt="CFPLAN:" + rev + ":" + key,
+        repository=REPO,
+        branch="dev",
+        reply="Autorizzo lo sviluppo " + key[:12],
+        instructions="Mostra attività e criteri, repository completo e ramo dev, effetto PR e merge protetto. Concludi con la frase reply esatta una volta. Attendi la risposta umana. Non richiamare plan_tasks dopo la conferma: il servizio verifica la risposta.",
+    )
+
+
 def register(server, role, board, status):
     def base():
         s = status()
@@ -255,7 +338,7 @@ def register(server, role, board, status):
     def plan_tasks(revision: str, tickets: list[dict]):
         """Solo pianificazione approvata. Card bloccate: title, acceptance e parents (indici precedenti da 1). Nessuna pubblicazione."""
         b = base()
-        read(ROOT, revision, b)
+        design = read(ROOT, revision, b)
         mid = receipt(revision)
         if not mid:
             return dict(cards=[], status="approval_required", started=False)
@@ -269,7 +352,7 @@ def register(server, role, board, status):
             )
             with board() as (k, c):
                 ids = materialize(k, c, revision, tickets)
-        return dict(cards=ids, status="blocked", started=False)
+        return approval_offer(design, tickets, ids)
 
     if role in ("software-architect", "orchestrator"):
         server.tool()(read_design)

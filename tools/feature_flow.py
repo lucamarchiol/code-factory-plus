@@ -857,6 +857,9 @@ def tick():
     else:
         prev = rows[-1] if rows else {}
         report(prev)
+        import authorize_plan
+
+        authorize_plan.desktop(rows)
         x = multi.next_job(ROOT, rows)
         if x:
             health()

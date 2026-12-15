@@ -20,7 +20,7 @@ def inspect_plan(rev, base):
     raw = f.board(f"""import project_plan as pp
 rev={rev!r};design=pp.read(pp.ROOT,rev,{base!r});plan=json.loads((pp.ROOT/(rev+'.plan')).read_text());assert plan['revision']==rev and pp.receipt(rev)==plan['approval'] and plan['approval'];items=pp.graph(plan['tickets']);ids=[]
 for i,ticket in enumerate(items,1):
- key='cf-plan-'+rev[:32]+'-'+str(i);t,=[t for t in k.list_tasks(db,include_archived=True) if t.idempotency_key==key];assert t.title==ticket['title'] and t.body=='Spec: '+rev+chr(10)+ticket['acceptance'] and t.created_by=='orchestrator' and t.status=='blocked' and not t.started_at and not t.current_run_id and t.project_id==fc.PROJECT and t.assignee=='coder' and t.branch_name=='cf/'+key and t.completion_contract==fc.REPO and sorted(k.parent_ids(db,t.id))==sorted(ids[j-1]['id'] for j in ticket['parents']);ids.append(dict(id=t.id,key=key,parents=k.parent_ids(db,t.id),title=t.title,body=t.body))
+ key='cf-plan-'+rev[:32]+'-'+str(i);t,=[t for t in k.list_tasks(db,include_archived=True) if t.idempotency_key==key];assert t.title==ticket['title'] and t.body=='Spec: '+rev+chr(10)+ticket['acceptance'] and t.created_by=='orchestrator' and t.status=='blocked' and not t.started_at and not t.current_run_id and t.project_id==fc.PROJECT and t.assignee=='coder' and t.branch_name=='cf/'+key and t.completion_contract==fc.REPO and sorted(k.parent_ids(db,t.id))==sorted(ids[j-1]['id'] for j in ticket['parents']);ids.append(dict(id=t.id,key=key,parents=sorted(k.parent_ids(db,t.id)),title=t.title,body=t.body))
 print(json.dumps(dict(design=design,cards=ids)))""")
     return json.loads(raw)
 
@@ -39,10 +39,12 @@ def package(payload, base):
     )
 
 
-def pin(data, expected):
+def pin(data, expected, message=None):
     must(digest(data) == expected, "changed plan")
     path = f.ROOT / "development.json"
     must(not path.exists(), "prior mandate")
+    if message is not None:
+        data = dict(data, desktop_message=message, plan_digest=expected)
     temp = path.with_suffix(".next")
     with temp.open("x") as out:
         json.dump(dict(data, expires=int(time.time()) + 86400), out)
@@ -60,6 +62,63 @@ def pin(data, expected):
         path.rename(path.with_suffix(".rejected"))
         raise
     print("pinned", saved["revision"], [a["id"] for a in saved["cards"]])
+
+
+def chat_reply():
+    return json.loads(
+        f.board("""import project_plan as pp
+with pp.closing(sqlite3.connect('file:'+str(pp.HOME/'profiles/orchestrator/state.db')+'?mode=ro',uri=True)) as chat:
+ print(json.dumps(pp.development_reply(chat,time.time())))""")
+    )
+
+
+def desktop(rows):
+    # Called only by the serial owner, under its existing exclusive lock.
+    current = f.multi.mandate(f.ROOT)
+    if current:
+        if "desktop_message" not in current:
+            return
+        done = {
+            j["id"]
+            for j in rows
+            if j["stage"] == "done" and j.get("revision") == current["revision"]
+        }
+        if done != {a["id"] for a in current["cards"]}:
+            return
+        archive = f.ROOT / ("completed-" + current["revision"] + ".json")
+        must(not archive.exists(), "duplicate receipt")
+        (f.ROOT / "development.json").rename(archive)
+    reply = chat_reply()
+    if not reply:
+        return
+    rev, expected, mid = reply
+    must(
+        re.fullmatch("[a-f0-9]{64}", rev)
+        and re.fullmatch("[a-f0-9]{64}", expected)
+        and type(mid) == int
+        and mid > 0,
+        "reply",
+    )
+    if (
+        any(j.get("revision") == rev for j in rows)
+        or (f.ROOT / ("completed-" + rev + ".json")).exists()
+    ):
+        return
+    base = rows[-1]["merge"]
+    if f.select():
+        return
+    try:
+        f.health()
+    except f.Stop:
+        return
+    payload = inspect_plan(rev, base)
+    must(set(payload) == {"design", "cards"}, "plan schema")
+    data = package(payload, base)
+    must(data["revision"] == rev and digest(data) == expected, "changed plan")
+    f.source(dict(base=base, original=rows[-1]["blobs"]))
+    if chat_reply() != reply:
+        return
+    pin(data, expected, mid)
 
 
 def ready():
