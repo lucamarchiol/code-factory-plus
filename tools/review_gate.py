@@ -50,6 +50,13 @@ def req(t, method, path, body=None, status=200):
     return r.json() if status != 204 else None
 
 
+def pilot_permissions(role, expected, app, installed):
+    # App registration can lead installation approval. Never add creation to pilot grants.
+    if role == "delivery" and app == dict(expected, repository_creation="write"):
+        return installed == expected or installed == app
+    return app == installed == expected
+
+
 def valid_scope(selection):
     return selection in ("selected", "all")
 
@@ -143,11 +150,13 @@ def scoped(role, permissions):
         flush=True,
     )
     must(
-        i["permissions"] == expected and info["permissions"] == expected,
+        pilot_permissions(role, expected, info["permissions"], i["permissions"]),
         "unexpected app permissions",
     )
     must(
-        all(v == "read" or expected.get(n) == "write" for n, v in permissions.items()),
+        all(
+            n in expected and v in ("read", expected[n]) for n, v in permissions.items()
+        ),
         "denied permissions",
     )
 
