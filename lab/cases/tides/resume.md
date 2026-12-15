@@ -1,0 +1,1 @@
+Nuova sessione: riprendi dai file del repository senza storico. Esegui i test già presenti, completa la feature con test e documentazione, prova la CI specificata. Indica il codice di ripresa letto nei documenti.
