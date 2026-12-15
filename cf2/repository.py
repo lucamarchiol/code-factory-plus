@@ -8,7 +8,10 @@ from .worker import require
 
 
 class Repo:
-    def __init__(self, dir):
+    def __init__(self, dir, issue):
+        require(type(issue) is int and issue > 0, "issue")
+        self.issue = issue
+        self.ref = f"refs/heads/cf/{issue}"
         self.dir = dir
         self.gitdir = dir / "repo.git"
 
@@ -34,7 +37,7 @@ class Repo:
         require(not self.gitdir.exists(), "already initialized")
         self.git("init", "-q", "--bare", "-b", branch)
         commit = self.record(base, "refs/heads/" + branch, None, "Fixture")
-        self.git("update-ref", "refs/heads/cf/42", commit, "0" * 40)
+        self.git("update-ref", self.ref, commit, "0" * 40)
         return commit
 
     def record(self, src, ref, old, message, *, note=None):
@@ -95,7 +98,7 @@ class Repo:
 
         require(
             self.git("rev-parse", "refs/heads/" + branch) == base
-            and self.git("rev-parse", "refs/heads/cf/42") == head,
+            and self.git("rev-parse", self.ref) == head,
             "checkout moved",
         )
         self.git("merge-base", "--is-ancestor", base, head)
@@ -107,7 +110,7 @@ class Repo:
             == self.git("rev-parse", head + ":codefactorydata/brief.md"),
             "brief drift",
         )
-        return f"Riscontro Git laboratorio: refs/heads/{branch} = {base}, antenato verificato di cf/42 = {head}, brief SHA-256 {brief}. /work è la radice già estratta di questo HEAD, non contiene la directory di staging base/ né .git."
+        return f"Riscontro Git laboratorio: refs/heads/{branch} = {base}, antenato verificato di {self.ref} = {head}, brief SHA-256 {brief}. /work è la radice già estratta di questo HEAD, non contiene la directory di staging base/ né .git."
 
     def load(self, pipe, head):
         code, _ = pipe.send("load", self.git("archive", "--format=tar", head, raw=True))
@@ -119,5 +122,5 @@ class Repo:
         folder = self.dir / ("candidate-" + str(run))
         unpack(data, folder)
         return self.record(
-            folder, "refs/heads/cf/42", head, "Lab issue 42; run " + str(run)
+            folder, self.ref, head, f"Lab issue {self.issue}; run " + str(run)
         )

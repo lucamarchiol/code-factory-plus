@@ -69,7 +69,7 @@ def apply(repo, head, digest):
     require(1 <= len(data) <= 8192, "note")
     oid = repo.record(
         out,
-        "refs/heads/cf/42",
+        repo.ref,
         head,
         "Architect: technical erratum",
         note=hashlib.sha256(data).hexdigest(),

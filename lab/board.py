@@ -21,6 +21,8 @@ def save(p, data):
 def invoke(root, pipe, fd, op, slug, *args):
     require(re.fullmatch("[a-z][a-z0-9-]{1,30}", slug), "slug")
     case = root / "runtime/lab/cases" / slug
+    number = int((case / "number").read_text())
+    issue_key = f"{slug}:{number}"
     from lab.intake import digest, prepare
 
     d = root / slug
@@ -42,13 +44,13 @@ def invoke(root, pipe, fd, op, slug, *args):
             == {"plan": digest(case), "scope": "offline-fixture"},
             "lab scope drift",
         )
-    repo = Repo(d)
+    repo = Repo(d, number)
     branch = (case / "branch").read_text().strip()
     issue = (case / "issue.md").read_text()
     if op == "clarify-tech":
         from lab.technical import clarify
 
-        head = repo.git("rev-parse", "cf/42")
+        head = repo.git("rev-parse", repo.ref)
         ref = json.loads((d / ("refer-" + head + ".json")).read_bytes())
         require(ref["head"] == head, "scope")
         return clarify(root, repo, pipe, head, ref["run"])
@@ -60,7 +62,7 @@ def invoke(root, pipe, fd, op, slug, *args):
             and role in ("coder", "reviewer"),
             "request",
         )
-        require(repo.git("rev-parse", "cf/42") == sha, "head")
+        require(repo.git("rev-parse", repo.ref) == sha, "head")
         repo.load(pipe, sha)
         if phase == "review":
             require(role == "reviewer", "review identity")
@@ -156,14 +158,14 @@ def invoke(root, pipe, fd, op, slug, *args):
         )
         tid = k.create_task(
             db,
-            title=slug + " #42",
+            title=f"{slug} #{number}",
             body=issue,
             parents=[parent],
             assignee="coder",
             initial_status="blocked",
             board=board,
             completion_contract="local-only",
-            idempotency_key=slug + ":42",
+            idempotency_key=issue_key,
         )
         require(
             k.unsatisfied_parents(db, tid) and k.unblock_task(db, parent), "dependency"
@@ -197,12 +199,19 @@ def invoke(root, pipe, fd, op, slug, *args):
             status=t.status,
             role=t.assignee,
             run=t.current_run_id,
-            head=repo.git("rev-parse", "cf/42"),
+            head=repo.git("rev-parse", repo.ref),
             target=repo.git("rev-parse", branch),
             pending=k.unsatisfied_parents(db, tid),
             parents=k.parent_ids(db, tid),
         )
 
+    if op in ("attest", "simulate"):
+        from lab.attest import attest, simulate
+
+        report, events = attest(db, repo, state(), case, issue_key)
+        if op == "simulate":
+            return simulate(d / "offline-port.db", issue_key, report, events)
+        return report
     if op in ("init", "status"):
         return state()
     require(
@@ -420,10 +429,10 @@ def invoke(root, pipe, fd, op, slug, *args):
                 )
                 closed = d / "closed-lab-issue.json"
                 if not closed.exists():
-                    save(closed, {"issue": slug + ":42", "merged": oid})
+                    save(closed, {"issue": issue_key, "merged": oid})
                 require(
                     json.loads(closed.read_bytes())
-                    == {"issue": slug + ":42", "merged": oid},
+                    == {"issue": issue_key, "merged": oid},
                     "issue outcome",
                 )
                 require(

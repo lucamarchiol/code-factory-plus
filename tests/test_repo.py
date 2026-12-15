@@ -12,7 +12,7 @@ class History(unittest.TestCase):
             src = root / "base"
             src.mkdir()
             (src / "README.md").write_text("team")
-            r = Repo(root)
+            r = Repo(root, 42)
             base = r.init(src, "trunk")
             (src / "app").write_text("new")
             head = r.record(src, "refs/heads/cf/42", base, "test")
@@ -26,7 +26,7 @@ class History(unittest.TestCase):
         import hashlib
 
         with tempfile.TemporaryDirectory() as d:
-            repo = Repo(Path(d))
+            repo = Repo(Path(d), 42)
             src = Path(d) / "base"
             (src / "codefactorydata").mkdir(parents=True)
             (src / "codefactorydata/brief.md").write_text("criteria")
@@ -41,3 +41,13 @@ class History(unittest.TestCase):
                 src, ref, oid, "note", note=hashlib.sha256(b"example").hexdigest()
             )
             self.assertNotEqual(sha, oid)
+
+    def test_not_fixed_to_issue_42(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo = Repo(Path(d), 108)
+            src = Path(d) / "base"
+            src.mkdir()
+            (src / "a").write_text("a")
+            oid = repo.init(src, "integration")
+            self.assertEqual(repo.git("rev-parse", "cf/108"), oid)
+            self.assertNotIn("cf/42", repo.git("show-ref"))
