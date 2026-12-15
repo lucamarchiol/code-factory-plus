@@ -21,3 +21,23 @@ class History(unittest.TestCase):
             (src / "README.md").rename(src / "other")
             with self.assertRaises(ValueError):
                 r.record(src, "refs/heads/cf/42", head, "rename")
+
+    def test_scoped_erratum(self):
+        import hashlib
+
+        with tempfile.TemporaryDirectory() as d:
+            repo = Repo(Path(d))
+            src = Path(d) / "base"
+            (src / "codefactorydata").mkdir(parents=True)
+            (src / "codefactorydata/brief.md").write_text("criteria")
+            oid = repo.init(src, "dev")
+            (src / "codefactorydata/errata.md").write_text("example")
+            ref = "refs/heads/cf/42"
+            with self.assertRaises(ValueError):
+                repo.record(src, ref, oid, "no grant")
+            with self.assertRaises(ValueError):
+                repo.record(src, ref, oid, "wrong", note="wrong")
+            sha = repo.record(
+                src, ref, oid, "note", note=hashlib.sha256(b"example").hexdigest()
+            )
+            self.assertNotEqual(sha, oid)

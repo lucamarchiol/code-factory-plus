@@ -37,7 +37,7 @@ class Repo:
         self.git("update-ref", "refs/heads/cf/42", commit, "0" * 40)
         return commit
 
-    def record(self, src, ref, old, message):
+    def record(self, src, ref, old, message, *, note=None):
         with tempfile.TemporaryDirectory(dir=self.dir) as idx:
             env = {"GIT_INDEX_FILE": idx + "/index", "GIT_WORK_TREE": str(src)}
             self.git("add", "--all", "--force", "--", str(src), env=env)
@@ -53,26 +53,61 @@ class Repo:
                     .decode()
                     .split("\0")[:-1]
                 )
-                require(
-                    all(
-                        not x.startswith(
-                            (
-                                "codefactorydata/",
-                                "AGENTS.md",
-                                "README.md",
-                                "docs/shared/",
-                            )
+                if note is not None:
+                    import hashlib
+
+                    require(
+                        paths == ["codefactorydata/errata.md"]
+                        and self.git(
+                            "diff", "--diff-filter=A", "--name-only", old, tree
                         )
-                        for x in paths
-                    ),
-                    "protected change",
-                )
+                        == paths[0]
+                        and hashlib.sha256(
+                            self.git("show", tree + ":" + paths[0], raw=True)
+                        ).hexdigest()
+                        == note,
+                        "erratum scope",
+                    )
+                else:
+                    require(
+                        all(
+                            not x.startswith(
+                                (
+                                    "codefactorydata/",
+                                    "AGENTS.md",
+                                    "README.md",
+                                    "docs/shared/",
+                                )
+                            )
+                            for x in paths
+                        ),
+                        "protected change",
+                    )
             commit = self.git(
                 "commit-tree", tree, *(["-p", old] if old else []), "-m", message
             )
             self.git("update-ref", ref, commit, old or "0" * 40)
             require(self.git("rev-parse", ref) == commit, "readback")
             return commit
+
+    def checkout_proof(self, branch, base, head):
+        import hashlib
+
+        require(
+            self.git("rev-parse", "refs/heads/" + branch) == base
+            and self.git("rev-parse", "refs/heads/cf/42") == head,
+            "checkout moved",
+        )
+        self.git("merge-base", "--is-ancestor", base, head)
+        brief = hashlib.sha256(
+            self.git("show", base + ":codefactorydata/brief.md", raw=True)
+        ).hexdigest()
+        require(
+            self.git("rev-parse", base + ":codefactorydata/brief.md")
+            == self.git("rev-parse", head + ":codefactorydata/brief.md"),
+            "brief drift",
+        )
+        return f"Riscontro Git laboratorio: refs/heads/{branch} = {base}, antenato verificato di cf/42 = {head}, brief SHA-256 {brief}. /work è la radice già estratta di questo HEAD, non contiene la directory di staging base/ né .git."
 
     def load(self, pipe, head):
         code, _ = pipe.send("load", self.git("archive", "--format=tar", head, raw=True))

@@ -21,10 +21,37 @@ def save(p, data):
 def invoke(root, pipe, fd, op, slug, *args):
     require(re.fullmatch("[a-z][a-z0-9-]{1,30}", slug), "slug")
     case = root / "runtime/lab/cases" / slug
+    from lab.intake import digest, prepare
+
     d = root / slug
+    if op in ("design", "plan"):
+        return prepare(root, pipe, op, case, slug, tuple(args))
+    if (case / "request.md").is_file():
+        case = root / "evidence" / slug / "plan"
+        if op == "init":
+            require(
+                case.is_dir() and args == ("lab-only", digest(case)) and not d.exists(),
+                "explicit test plan required",
+            )
+            save(
+                case.parent / "pin.json",
+                {"plan": digest(case), "scope": "offline-fixture"},
+            )
+        require(
+            json.loads((case.parent / "pin.json").read_bytes())
+            == {"plan": digest(case), "scope": "offline-fixture"},
+            "lab scope drift",
+        )
     repo = Repo(d)
     branch = (case / "branch").read_text().strip()
     issue = (case / "issue.md").read_text()
+    if op == "clarify-tech":
+        from lab.technical import clarify
+
+        head = repo.git("rev-parse", "cf/42")
+        ref = json.loads((d / ("refer-" + head + ".json")).read_bytes())
+        require(ref["head"] == head, "scope")
+        return clarify(root, repo, pipe, head, ref["run"])
     if op == "worker":
         run, role, phase, sha = args
         require(
@@ -44,7 +71,7 @@ def invoke(root, pipe, fd, op, slug, *args):
                 "review evidence",
             )
             prompt = (
-                "Reviewer indipendente. Non modificare la revisione. Leggi il brief in codefactorydata/ e le convenzioni; ripeti i controlli in questa copia effimera, cerca un controesempio, non imporre preferenze. Prima riga testuale esatta: APPROVE "
+                "Reviewer indipendente. Non modificare la revisione. Leggi brief ed eventuali errata in codefactorydata/ e le convenzioni; ripeti i controlli in questa copia effimera, cerca un controesempio, non imporre preferenze. Prima riga testuale esatta: APPROVE "
                 + sha
                 + " oppure CHANGES "
                 + sha
@@ -69,6 +96,9 @@ def invoke(root, pipe, fd, op, slug, *args):
             prompt = (
                 issue + "\n" + (case / (phase + ".md")).read_text() + "\nSHA " + sha
             )
+        ref = json.loads((d / "binding.json").read_bytes())
+        proof = repo.checkout_proof(branch, ref["base"], sha)
+        prompt += f"\nIncarico attuale di prova {role}, esegui ora senza effetti esterni. Card {ref['task']}, dipendenza {ref['parent']} verificata da Hermes. {proof}"
         result = worker.turn(pipe, role, prompt, root / "homes")
         result.update(input=sha, run=int(run))
         save(d / ("turn-" + run + ".json"), result)
@@ -225,6 +255,50 @@ def invoke(root, pipe, fd, op, slug, *args):
         )
         return code
 
+    if op == "apply-tech":
+        from lab.technical import apply
+
+        require(
+            state()["role"] == "coder"
+            and state()["status"] in ("triage", "blocked")
+            and len(args) == 1,
+            "need technical decision",
+        )
+        resolved = apply(repo, head, args[0])
+        note = "Architect: leggi codefactorydata/errata.md sul nuovo HEAD, correggi il vettore indicato mantenendo i requisiti e le prove."
+        with (d / ("fix-" + resolved + ".txt")).open("x") as out:
+            out.write(note)
+        if state()["status"] == "triage":
+            require(
+                k.specify_triage_task(
+                    db, tid, body=issue + "\n" + note, author="lab-integration"
+                ),
+                "triage",
+            )
+            k.recompute_ready(db)
+        else:
+            require(k.unblock_task(db, tid), "resume")
+        return state()
+    if op == "refer-tech":
+        code = get_receipt(rid)
+        require(
+            state()["role"] == "coder"
+            and code["head"] == head
+            and code["role"] == "coder",
+            "identity",
+        )
+        require(
+            json.loads((d / ("ci-" + head + ".json")).read_bytes())["status"] == 1,
+            "no CI failure",
+        )
+        require(
+            k.block_task(
+                db, tid, reason="technical decision: Architect", expected_run_id=rid
+            ),
+            "hold",
+        )
+        save(d / ("refer-" + head + ".json"), {"head": head, "run": rid})
+        return state()
     hand = d / ("handoff-" + head + ".json")
     if op in ("decide", "integrate-local", "close-local"):
         require(
@@ -242,7 +316,10 @@ def invoke(root, pipe, fd, op, slug, *args):
                 with target.open("x") as out:
                     out.write(review["summary"])
             require(target.read_text() == review["summary"], "rework conflict")
-            if len(list(d.glob("fix-*.txt"))) < 2:
+            rejection = d / ("negative-" + head + ".json")
+            if not rejection.exists():
+                save(rejection, {"sha": head, "cause": "review"})
+            if len(list(d.glob("negative-*.json"))) < 2:
                 require(
                     k.request_changes(
                         db, tid, reason=review["summary"][:1200], expected_run_id=rid
