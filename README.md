@@ -1,4 +1,10 @@
-# code factory +
+# Code Factory 2.0 · ramo di laboratorio
+
+**Non attivo in produzione.** [Mandato](docs/25-code-factory-2.md) · [Percorso eseguito e rientro](docs/26-laboratorio-2.md) · [Matrice A01–A48](docs/27-riscontri.md) · [Archivio pilota](archive/engine-v1/README.md).
+
+Le istruzioni che seguono descrivono il pilota storico e non installano la 2.0.
+
+## Code Factory+ · versione storica
 
 **13 dicembre 2026 · Profili verificati con Hermes Agent v1.0.3.** Le verifiche iniziali del Kanban si riferiscono alla v1.0.0.
 
