@@ -1,0 +1,1 @@
+Prima sessione: scrivi i test di accettazione, verifica RED e prepara dipendenza e lockfile offline. FERMATI al rosso intenzionale senza implementare il server: lascialo alla prossima sessione, che troverà soltanto il repository.

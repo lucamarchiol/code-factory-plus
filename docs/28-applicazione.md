@@ -1,0 +1,18 @@
+# 28 · Applicazione della 2.0 — canale nativo
+
+Questa revisione aggiunge l’adattatore `live/`, distinto dal collaudo descritto nel documento 26. Resta un solo timer della Factory. La sovrapposizione systemd azzera il precedente ExecStart e seleziona il supervisore della release. Il processo privilegiato detiene il lock storico e può soltanto predisporre un container isolato con parametri fissati nel codice. Tutta la logica di ammissione e gestione Git/Kanban e il client Hermes girano come codefactory. Nessun Docker socket o credenziale nel checkout degli strumenti. Nessun demone aggiuntivo.
+
+## Ingresso
+
+Il connettore Factory conserva nomi, ruoli e monitor di sola lettura. `status` distingue `flow` 2.0, `last_offer` e `legacy`. `submit_feature` della v1 non assegna più lavoro. Non riutilizzare i precedenti piani o i vecchi messaggi di approvazione. La sorgente già collegata è `lucamarchiol/code-factory-plus-pilot`, ramo `dev`. Non è il repository della Factory. La board CF2 è privata nel runtime, non è una seconda copia della coda `cf-pilot` nel Desktop.
+
+1. Architect salva una nuova specifica e ne ottiene l’approvazione esatta per la pianificazione. Orchestrator usa `read_design`, poi `plan_tasks(revision,tickets,verification)` con il comando di verifica offline scelto per il progetto. Riporta anche dipendenze, perimetro e limiti. Nessuna card è attivata alla sola offerta.
+2. Il nuovo consenso esplicito deve riferirsi all’offerta nello stesso turno interattivo. La 2.0 verifica due soglie di messaggi al passaggio, base, specifica, piano e comando; ammette solo nuove richieste. È il confine del Desktop esistente, non una nuova autenticazione indipendente del titolare. Non usarlo per concedere privilegi esterni.
+3. Il dispatcher Hermes opera solo sulla board nativa dedicata a un contratto nuovo. I turni producono un commit in uno store Git privato. CI e revisione lavorano in copie distinte. Ogni esito è legato alla run e allo SHA. Un CHANGES torna al Coder, una seconda bocciatura si arresta; una CI negativa attende classificazione, non avvia il Reviewer. I casi incerti restano da riconciliare.
+4. Il limite operativo della release è `publication_required`: nessun cambio al repository di prodotto, nessun merge o Done presunto. Si ferma sul primo candidato; le card successive dipendenti restano ferme. Una consegna privata non è un publisher GitHub. Non cancellare `active.json`, né eseguire un secondo incarico al suo posto. Il collegamento multiprogetto, l’autorizzazione alla pubblicazione del prodotto e la riconciliazione post-merge non sono forniti da questa attivazione.
+
+## Gestione
+
+`/opt/code-factory-v2/current` seleziona la release immutabile. Il percorso originario `/opt/cf-pilot/factory_control.py` è l’ingresso MCP; il monitor resta separato. `live/supervisor.py check` è un controllo a vuoto, non un comando per azzerare una coda. `doctor` verifica il trasporto effimero e lo schema del Coder, senza turno modello. Le verifiche native con turni sono documentate in `checks/isolated_tick.py`: solo fixture, monitor e consenso sintetici, fuori dal payload installato. Verificare sempre timer, servizio, proiezione e MCP effettivo, non il solo selettore.
+
+Rientro autorizzato: fermare il timer, accertare assenza di attività, riconciliare gli effetti dopo il passaggio, acquisire il lock seriale, ripristinare il file di ingresso MCP verificato e rimuovere soltanto l’override di questa release. Ricaricare le unità e verificare ExecStart. Riavviare solo il gateway Code Factory dopo il controllo delle sessioni; riabilitare l’esecutore precedente soltanto se nessun lavoro ripartirebbe senza mandato. Non riscrivere database di progetto o consensi con un vecchio backup.

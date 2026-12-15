@@ -1,0 +1,9 @@
+# Motore dismesso nel ramo di sviluppo, non nel servizio
+
+Base fbadcc6, snapshot Git bf625888e2953a1bab728ad7723f40a0a1efa4d2 (anche 00db74a), 15 dicembre 2026. Non usare il pilota come produttore: impone un solo progetto, JSON, percorsi e test prefissati, confonde errori tecnici e funzionali e duplica la regia. I vecchi riferimenti in docs/01–24 sono storici. Non caricare questi tarball nel runtime o nei prodotti.
+
+`source.tar.gz`: tutti i 128 file Git, incluse unità, integrazioni, ruoli, documenti e test. `inventory.json`: percorso installato su hermes-100, contenuto, modo e proprietari. Un nome di file come source indica la copia nel tar sorgenti con quei byte (in particolare /opt/cf-pilot/pilot_flow.py è tools/feature_flow.py, NON tools/pilot_flow.py). `delta`: percorsi assoluti senza slash iniziale nei due tar delta. `private`: resto dei cataloghi e configurazioni, solo nello snapshot separato sul server. 236 voci: 69 ricostruibili da Git, 167 solo private. Esclusi credenziali, binari di terzi, metadati Apple, copie transitorie, log, stato e prodotti. Le due basi SQLite sono backup separati, non una transazione globale né un mandato riproducibile. Non ripristinarle su live.
+
+## Ripristino isolato verificato
+
+Da questa directory: `shasum -a 256 -c SHA256SUMS`, poi in una directory privata vuota estrarre i tre tar.gz con `tar xzf ARCHIVIO -C DESTINAZIONE` senza privilegi e senza installare nulla. Dalla radice estratta: `python3 -B -m unittest discover -s tools`. Prova: 77 test superati prima e dopo estrazione, confronto byte per byte con `git show bf62588:percorso` e SHA-256 di tutte le voci non private. I percorsi sotto opt, srv ed etc sono solo materiale di confronto. Mai eseguire il timer o riprodurre le ricevute. Per rientrare arrestare prima le ammissioni, riconciliare run ed effetti esterni, selezionare un solo proprietario. Il registro privato di consegna contiene posizioni e hash dei backup.
