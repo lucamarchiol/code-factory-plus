@@ -57,3 +57,26 @@ class Project(unittest.TestCase):
         for k in ("id", "title", "body", "parents"):
             with self.assertRaises(Stop):
                 p.match(dict(x, **{k: "changed"}), auth)
+
+    def test_account_requirement(self):
+        self.assertTrue(
+            p.safe_card(
+                "Account",
+                "Un invito attiva nome utente e password; rifiutare inviti scaduti.",
+            )
+        )
+        for item in (
+            "password: valore",
+            "password=valore",
+            "mostra nome utente e password",
+            "invia password",
+            "attiva nome utente e password: valore",
+            "attiva nome utente e password; password=valore",
+            "attiva nome utente e password; sudo",
+            "attiva nome utente e password; https://example.invalid",
+        ):
+            self.assertFalse(p.safe_card("Account", item), item)
+        self.assertFalse(
+            p.safe_card("password=valore", "attiva nome utente e password;")
+        )
+        self.assertTrue(p.safe_card("Account", "Gestire gli inviti"))

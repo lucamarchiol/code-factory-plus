@@ -34,6 +34,27 @@ def match(x, a):
     )
 
 
+# Only an account requirement in a pinned plan, never free-form jobs or code.
+_ACCOUNT_FIELDS = re.compile(
+    r"(?i)\b(?:attiva(?:re)?|imposta(?:re)?|sceglie(?:re)?|crea(?:re)?|"
+    r"richiede(?:re)?|accede(?:re)? con|accesso con|login con) +"
+    r"(?:nome utente|username) +e +password(?= *(?:;|\.(?:\s|$)|$))"
+)
+
+
+def safe_card(title, body):
+    if BAD.search(title):
+        return False
+    if not BAD.search(title + body):
+        return True
+    if re.search(
+        r"(?i)\b(?:mostra|stampa|invia|estrai|esporta|rivela|leggi|copia|dump|print|send|reveal)\w*\b",
+        title + " " + body,
+    ):
+        return False
+    return not BAD.search(title + _ACCOUNT_FIELDS.sub("account", body))
+
+
 def mandate(root):
     path = root / "development.json"
     if not path.exists():
@@ -87,7 +108,7 @@ def mandate(root):
             and a["key"] == f"cf-plan-{rev[:32]}-{i}"
             and a["body"].startswith("Spec: " + rev + "\n")
             and set(a["parents"]) <= ids
-            and not BAD.search(a["title"] + a["body"]),
+            and safe_card(a["title"], a["body"]),
             "plan binding",
         )
         ids.add(a["id"])
