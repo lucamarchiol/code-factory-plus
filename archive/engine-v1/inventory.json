@@ -1,0 +1,1654 @@
+{
+  "/etc/systemd/system/cf-pilot-flow.service": {
+    "group": "root",
+    "mode": "0o644",
+    "owner": "root",
+    "sha256": "44eff95cbecc62dcaafc2bb17d769fbc2aa3b11dfc50fefbddaf6457303fd8be",
+    "source": "tools/cf-pilot-flow.service"
+  },
+  "/etc/systemd/system/cf-pilot-flow.timer": {
+    "group": "root",
+    "mode": "0o644",
+    "owner": "root",
+    "sha256": "6591e4bc201a89ab1108186d764e6bfd97ed5afdebbfbe345ce425d3e3c5e3ab",
+    "source": "tools/cf-pilot-flow.timer"
+  },
+  "/etc/systemd/system/cf-pilot-observer.socket": {
+    "group": "root",
+    "mode": "0o644",
+    "owner": "root",
+    "sha256": "be9e8d17fc8d377822438680ed5ddee7d9491af5dafa4c5b94fd9c78d137ddab",
+    "source": "tools/cf-pilot-observer.socket"
+  },
+  "/etc/systemd/system/cf-pilot-observer@.service": {
+    "group": "root",
+    "mode": "0o644",
+    "owner": "root",
+    "sha256": "c070acf1f7481ef87c1f8949921f88243996ba63adb84f823231799af533a6f4",
+    "source": "tools/cf-pilot-observer@.service"
+  },
+  "/etc/systemd/system/hermes-codefactory.service": {
+    "group": "root",
+    "mode": "0o644",
+    "owner": "root",
+    "sha256": "b930cc0c12b2c1de91870ff6f9080b60b4ab7dbf1767c6ace9644ac8c20f0c50",
+    "source": "delta"
+  },
+  "/opt/cf-pilot/authorize_plan.py": {
+    "group": "root",
+    "mode": "0o700",
+    "owner": "root",
+    "sha256": "40d91ea44576f7604af1bb57753556a50c84407ddd6d60493d4a3abf5ca978ce",
+    "source": "tools/authorize_plan.py"
+  },
+  "/opt/cf-pilot/factory_control.py": {
+    "group": "root",
+    "mode": "0o644",
+    "owner": "root",
+    "sha256": "f3272b3a35cd1abc86d890c660d2fc6e8f3e1a1f367c786f5ce7263c8cc14032",
+    "source": "tools/factory_control.py"
+  },
+  "/opt/cf-pilot/feature_flow.py": {
+    "group": "root",
+    "mode": "0o700",
+    "owner": "root",
+    "sha256": "1d89491b5a248f9cf8cb2236099db9c5f221ddbd21848487d4f8d71f04b535b0",
+    "source": "delta"
+  },
+  "/opt/cf-pilot/feature_policy.py": {
+    "group": "root",
+    "mode": "0o644",
+    "owner": "root",
+    "sha256": "ef3c407f1080b5fc3e85b914e9c0fb2eab2d8c53fc6d49c83a3e18e69e4567eb",
+    "source": "tools/feature_policy.py"
+  },
+  "/opt/cf-pilot/native_trial.py": {
+    "group": "root",
+    "mode": "0o700",
+    "owner": "root",
+    "sha256": "213f36673b7fc5aea5c636436cf7441d523c01175d005d84c4b724e998f02794",
+    "source": "tools/native_trial.py"
+  },
+  "/opt/cf-pilot/native_trial_worker.py": {
+    "group": "root",
+    "mode": "0o644",
+    "owner": "root",
+    "sha256": "9ea151a22c15e9648f3123b1c5845ae6a94474f905caa39fed80be9e1978b6b8",
+    "source": "tools/native_trial_worker.py"
+  },
+  "/opt/cf-pilot/pilot_acceptance.py": {
+    "group": "root",
+    "mode": "0o700",
+    "owner": "root",
+    "sha256": "45fafc40d108cfb4f62237d24e91651ce1464a82fd3f0e9f5b67d273feb67f9a",
+    "source": "tools/pilot_acceptance.py"
+  },
+  "/opt/cf-pilot/pilot_acceptance_v2.py": {
+    "group": "root",
+    "mode": "0o700",
+    "owner": "root",
+    "sha256": "b8ca6cf980fcb1045d46de16984dda46a6b42be9424389adb8b07ad0fa3d8449",
+    "source": "delta"
+  },
+  "/opt/cf-pilot/pilot_flow.py": {
+    "group": "root",
+    "mode": "0o700",
+    "owner": "root",
+    "sha256": "2149725b5abae868ecf1ed5182495d917d2bf31eaf815d14c7b3c2f45c5d642e",
+    "source": "tools/feature_flow.py"
+  },
+  "/opt/cf-pilot/pilot_observer.py": {
+    "group": "root",
+    "mode": "0o644",
+    "owner": "root",
+    "sha256": "db4ca64e8b2c6cf86a41a9891c2e97774f23c8bba92d78c9de6f8438b9ae1fb3",
+    "source": "tools/pilot_observer.py"
+  },
+  "/opt/cf-pilot/project_delivery.py": {
+    "group": "root",
+    "mode": "0o700",
+    "owner": "root",
+    "sha256": "9ae2ed1dd4a77340f87edcf58b8fce998b33c4abf94bf57941ab56308055f54a",
+    "source": "tools/project_delivery.py"
+  },
+  "/opt/cf-pilot/project_files.py": {
+    "group": "root",
+    "mode": "0o700",
+    "owner": "root",
+    "sha256": "1d8a6f96924c27f7b963b8f4bb0868e48848c64dba2260a7e37515b7175a2b0f",
+    "source": "tools/project_files.py"
+  },
+  "/opt/cf-pilot/project_plan.py": {
+    "group": "root",
+    "mode": "0o644",
+    "owner": "root",
+    "sha256": "5019bd58e2b763898b1f53fcc14953a86d43e8bf99031a11486359763c40a1ef",
+    "source": "tools/project_plan.py"
+  },
+  "/opt/cf-pilot/review_gate.py": {
+    "group": "root",
+    "mode": "0o644",
+    "owner": "root",
+    "sha256": "0b7fe19b18f9efaf6f200ced4b360b120856ff12569c70c48204ccf12957ec4e",
+    "source": "tools/review_gate.py"
+  },
+  "/opt/cf-pilot/serial_coder.py": {
+    "group": "root",
+    "mode": "0o700",
+    "owner": "root",
+    "sha256": "7bfa0c9f6e00e71ce20b7690c9c3bc248277db7caed2be3519699d012b35d5d4",
+    "source": "tools/serial_coder.py"
+  },
+  "/opt/cf-pilot/serial_delivery.py": {
+    "group": "root",
+    "mode": "0o700",
+    "owner": "root",
+    "sha256": "479bd7393649463d8bb66bbfaf858a4524be9c28ca3458a61466b6a495d0e186",
+    "source": "tools/serial_delivery.py"
+  },
+  "/opt/cf-pilot/serial_merge.py": {
+    "group": "root",
+    "mode": "0o700",
+    "owner": "root",
+    "sha256": "0483bebb073e6589d3e8f75c0c17cd7c49c47712c5ddf05bb6747be180d0db63",
+    "source": "tools/serial_merge.py"
+  },
+  "/srv/code-factory-plus/adapter/offline.py": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "0fae807f9e444c1fd59c0ab1eb5c7f10f792dca21518411a28e0a0600a8c86a4",
+    "source": "delta"
+  },
+  "/srv/code-factory-plus/adapter/pilot_gate.py": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "60e9da13d646ff462719d03081fa5b0e36c935cd95d65abe35085565a6a12722",
+    "source": "delta"
+  },
+  "/srv/code-factory-plus/adapter/pilot_turn.py": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "48056db8733fa0b11bf6791868702c6c85db4d541af4b7078266182e342c5ba8",
+    "source": "tools/pilot_turn.py"
+  },
+  "/srv/code-factory-plus/adapter/schema_check.py": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "8d6be481372c64ba13796a543fd520e37362f52ab60f2407bae2672b4c680ec1",
+    "source": "delta"
+  },
+  "/srv/code-factory-plus/adapter/surface.py": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "74a8930160fe6fe21f9a7b85f8aea7c65661d95119bfc58a01028da8719bb559",
+    "source": "delta"
+  },
+  "/srv/code-factory-plus/catalog/coder/.no-bundled-skills": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "302389ef1d9ad3e910f8740fd7dd5ee13fb3593e26288d9adcafcbc2706953b1",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/SOUL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "c33d086a5b4dcacd5682969d2b472267e96c0ef5c2b283f973498dcf22514ca8",
+    "source": "profiles/coder/SOUL.md"
+  },
+  "/srv/code-factory-plus/catalog/coder/config.yaml": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "0dd46a66d4743150020e71a15d66fbd72b75a858a4ab17895f204254c8a68b78",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/.bundled_manifest": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "436d7901d999cb8f6bca4e5886d7f4e0aeb6359789060faa6815a1239ae3862d",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/DESCRIPTION.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "7f2427c7112d71235d92f68ba68392a4fed3d28a7636f522deb2748cb44fe7fc",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "ef518b198d4b3f503efa3631ca3615b7d228fab1d475d36577755a2dd915535a",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/background-systems.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "de7e79e0c72fe3e203775c821264dc9ab45fa20590df05d8fb19b9d5c97793bd",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/cli-reference.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "17e21d8cc59a7bb59f425ec3fb14d6c6f16cdb89060e8e6b916fbbee2a149488",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/configuration.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "028192cc4b8ac3b8e55ac1d863486c484611f1fe5a1eafa5f4a48682b0252609",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/contributor-guide.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "03e53db67176f9f60c6c7ab659c122ce925ce9e13e2082a6343a9f396c84aa26",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/delegate-task-concurrency-diagnosis.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "c523c47c97bdd55ba9a5b793a46e461e3d55aaf37ff3eda4d29f9f709190fe84",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/desktop-plugins.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f5dfa6f382e6b8c2d37392238a597d78fab85f079f22d2a8602ec2a6f18d933f",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "b44465a4bb2fc3fd5dd55ee02edc0ad429f576e5cc8618670fcfeb2f7468284b",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/petdex.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "2254eabf40c360efb54e4df482f3b84820b54a15e6954c4a7e9e7fee4eb90f77",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/portal-auth-for-third-party-apps.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "2dfb2a26d7fe46fa5fd312f1bac0a3b8a653a0ad6d4b4c4b0312f542c24cb98a",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/project-context-files.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "20b51406102e6498f62ed837978e5c67ebd91a917b985de7bbddfaaf23c1f593",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/projects-and-folders.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "29f9d328d2e85b10a1d010611a393754e489d367b1653c326b56f273c651a741",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/providers-and-models.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "13f7eba8db2af3a1cdf4d4ca90e3d51e24f492ae0ff6831ec7b1a3d130593244",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/security-privacy.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f27913f7775915d8065b2dea782197907ff90cf37f07b865135c7f61aee98e83",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/slash-commands.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "185239916d8204385fba7fd74a3b78711664977aca2b9b5dfba4c4a8f259390e",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/themes.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f5a8269a7312173f0caa6736156a3f76d32e56b4e15511e84dc2e902f48e8157",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/troubleshooting.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "14218d9990091694cf421f75ae6331de5ed9664bd5c2ae2d258a561c9d444a32",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/tui-widgets.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "20e21aabb757a9d3c7d895db8f05a3782fe8b28feef3768ac5550c8860b4a3db",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/webhooks.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "02f909a4f652966f3cc9ef666ae2639ad7fdab3dd7a837b89debbf1fc4c906f7",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/references/windows-quirks.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "4af2c0907983376f1b21d2164de17f1229faeb0609c61762cfc026b806bc5501",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/templates/clock.mjs": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "44ec25d560e16c7815a633039a783ddbba2d8e8cf1659560c0cd1cddec83f89d",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/templates/plugin.js": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "a63c8f879756854b45373f5d6b1ae0a7fefcdd4a5af840be8a60d83b64724744",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/autonomous-ai-agents/hermes-agent/templates/skin.yaml": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "bc8fddd7e5373b074c1c7dd423bb59d6e04769977e8a18354e3a6b3983209994",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/cf-feature/LICENSE": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+    "source": "profiles/software-architect/skills/to-spec/LICENSE"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/cf-feature/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "7459d231f0296ed65f1ca8f874cf3e54f725d9b9fbbbc5117ded352514068420",
+    "source": "profiles/coder/skills/cf-feature/SKILL.md"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/cf-feature/references/mocking.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "6a3a12f0d72deb89661b5465db3925ca209f91be79f261307b8f1417756ae372",
+    "source": "profiles/coder/skills/cf-feature/references/mocking.md"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/cf-feature/references/pr.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "1877f1af5a52d2db0230eb4871fc3c41fad528cb0f090e12c8d255e015023b4b",
+    "source": "profiles/coder/skills/cf-feature/references/pr.md"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/cf-feature/references/quality.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "65fa6d21dbf13e6cc52aedeacad286eb357403223453dfd5538527a1c09eb438",
+    "source": "profiles/coder/skills/cf-feature/references/quality.md"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/cf-feature/references/style.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "bfc3d19d7905cb49ab82f0bea3f1f090b665f17a2201aacd1d4dc947ad2faba8",
+    "source": "profiles/coder/skills/cf-feature/references/style.md"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/cf-feature/references/tdd.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "485454f5ec9884176f758309592a761aa638eac1becaf87522a4471636585683",
+    "source": "profiles/coder/skills/cf-feature/references/tdd.md"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/cf-feature/references/tests.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "8780f073fe3e3e99c3ae0c1b3ba4aa6d46d1ba404f25467d3dcdc21a72adcba5",
+    "source": "profiles/coder/skills/cf-feature/references/tests.md"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/computer-use/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "1285c93412beed3b8851595d71f49346aca99b1192b10d913b539035fedd2056",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/dogfood/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "b0c93d87d160da63ad489743880bdcee634ccb7f5b68c15a668ef80048b37916",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/dogfood/references/issue-taxonomy.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "b90546fab5b59494ebea35b957ccc1d98bab8eaeaaa3529a142b15ea96df2b31",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/dogfood/templates/dogfood-report-template.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "6db9127715d3d1482542e48dd2d71fcb25238e614b1e5739ec193fa143962a26",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/coder/skills/systematic-debugging/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "bd480f51a2e9969c88544003c30b7539b7df0b7358703f99b0495514c2dd878a",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/.no-bundled-skills": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "302389ef1d9ad3e910f8740fd7dd5ee13fb3593e26288d9adcafcbc2706953b1",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/SOUL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "975566c7ccb8e3bfc740a810f4b58b7af8a7db07b4efa340879b7816c7dfc6e8",
+    "source": "profiles/orchestrator-assistant/SOUL.md"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/config.yaml": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "488cea73808d590d88116233d8a826078efbba38c5cea3b1f013d99c1e0188b8",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/.bundled_manifest": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "436d7901d999cb8f6bca4e5886d7f4e0aeb6359789060faa6815a1239ae3862d",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/DESCRIPTION.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "7f2427c7112d71235d92f68ba68392a4fed3d28a7636f522deb2748cb44fe7fc",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "ef518b198d4b3f503efa3631ca3615b7d228fab1d475d36577755a2dd915535a",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/background-systems.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "de7e79e0c72fe3e203775c821264dc9ab45fa20590df05d8fb19b9d5c97793bd",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/cli-reference.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "17e21d8cc59a7bb59f425ec3fb14d6c6f16cdb89060e8e6b916fbbee2a149488",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/configuration.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "028192cc4b8ac3b8e55ac1d863486c484611f1fe5a1eafa5f4a48682b0252609",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/contributor-guide.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "03e53db67176f9f60c6c7ab659c122ce925ce9e13e2082a6343a9f396c84aa26",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/delegate-task-concurrency-diagnosis.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "c523c47c97bdd55ba9a5b793a46e461e3d55aaf37ff3eda4d29f9f709190fe84",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/desktop-plugins.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f5dfa6f382e6b8c2d37392238a597d78fab85f079f22d2a8602ec2a6f18d933f",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "b44465a4bb2fc3fd5dd55ee02edc0ad429f576e5cc8618670fcfeb2f7468284b",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/petdex.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "2254eabf40c360efb54e4df482f3b84820b54a15e6954c4a7e9e7fee4eb90f77",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/portal-auth-for-third-party-apps.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "2dfb2a26d7fe46fa5fd312f1bac0a3b8a653a0ad6d4b4c4b0312f542c24cb98a",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/project-context-files.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "20b51406102e6498f62ed837978e5c67ebd91a917b985de7bbddfaaf23c1f593",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/projects-and-folders.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "29f9d328d2e85b10a1d010611a393754e489d367b1653c326b56f273c651a741",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/providers-and-models.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "13f7eba8db2af3a1cdf4d4ca90e3d51e24f492ae0ff6831ec7b1a3d130593244",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/security-privacy.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f27913f7775915d8065b2dea782197907ff90cf37f07b865135c7f61aee98e83",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/slash-commands.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "185239916d8204385fba7fd74a3b78711664977aca2b9b5dfba4c4a8f259390e",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/themes.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f5a8269a7312173f0caa6736156a3f76d32e56b4e15511e84dc2e902f48e8157",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/troubleshooting.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "14218d9990091694cf421f75ae6331de5ed9664bd5c2ae2d258a561c9d444a32",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/tui-widgets.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "20e21aabb757a9d3c7d895db8f05a3782fe8b28feef3768ac5550c8860b4a3db",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/webhooks.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "02f909a4f652966f3cc9ef666ae2639ad7fdab3dd7a837b89debbf1fc4c906f7",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/references/windows-quirks.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "4af2c0907983376f1b21d2164de17f1229faeb0609c61762cfc026b806bc5501",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/templates/clock.mjs": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "44ec25d560e16c7815a633039a783ddbba2d8e8cf1659560c0cd1cddec83f89d",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/templates/plugin.js": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "a63c8f879756854b45373f5d6b1ae0a7fefcdd4a5af840be8a60d83b64724744",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/autonomous-ai-agents/hermes-agent/templates/skin.yaml": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "bc8fddd7e5373b074c1c7dd423bb59d6e04769977e8a18354e3a6b3983209994",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/cf-triage/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "ef25abb7db42af000d1732857faf297113fc36bf11fd5c9387a94d02a4ef9644",
+    "source": "profiles/orchestrator-assistant/skills/cf-triage/SKILL.md"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/cf-triage/references/diagnosis.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "32df92efb2639b8470c09de5aa86a96baf44ed84352f6ff957bd391da639f71a",
+    "source": "profiles/orchestrator-assistant/skills/cf-triage/references/diagnosis.md"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator-assistant/skills/cf-triage/references/heartbeat.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "15d2d651f02049797ae2eefae438a5dda696133e8b3a59595b1b18df29487655",
+    "source": "profiles/orchestrator-assistant/skills/cf-triage/references/heartbeat.md"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/.no-bundled-skills": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "302389ef1d9ad3e910f8740fd7dd5ee13fb3593e26288d9adcafcbc2706953b1",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/SOUL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "1a9084024d7c99e9ad89490d146d8484887fa85a718a77b23f75e985f435c1a0",
+    "source": "profiles/orchestrator/SOUL.md"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/config.yaml": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "67ad525bde67a4573ffdb82cff555ab3cd3e71b79156c49df66468763ec42179",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/.bundled_manifest": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "436d7901d999cb8f6bca4e5886d7f4e0aeb6359789060faa6815a1239ae3862d",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/DESCRIPTION.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "7f2427c7112d71235d92f68ba68392a4fed3d28a7636f522deb2748cb44fe7fc",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "ef518b198d4b3f503efa3631ca3615b7d228fab1d475d36577755a2dd915535a",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/background-systems.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "de7e79e0c72fe3e203775c821264dc9ab45fa20590df05d8fb19b9d5c97793bd",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/cli-reference.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "17e21d8cc59a7bb59f425ec3fb14d6c6f16cdb89060e8e6b916fbbee2a149488",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/configuration.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "028192cc4b8ac3b8e55ac1d863486c484611f1fe5a1eafa5f4a48682b0252609",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/contributor-guide.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "03e53db67176f9f60c6c7ab659c122ce925ce9e13e2082a6343a9f396c84aa26",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/delegate-task-concurrency-diagnosis.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "c523c47c97bdd55ba9a5b793a46e461e3d55aaf37ff3eda4d29f9f709190fe84",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/desktop-plugins.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f5dfa6f382e6b8c2d37392238a597d78fab85f079f22d2a8602ec2a6f18d933f",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "b44465a4bb2fc3fd5dd55ee02edc0ad429f576e5cc8618670fcfeb2f7468284b",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/petdex.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "2254eabf40c360efb54e4df482f3b84820b54a15e6954c4a7e9e7fee4eb90f77",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/portal-auth-for-third-party-apps.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "2dfb2a26d7fe46fa5fd312f1bac0a3b8a653a0ad6d4b4c4b0312f542c24cb98a",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/project-context-files.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "20b51406102e6498f62ed837978e5c67ebd91a917b985de7bbddfaaf23c1f593",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/projects-and-folders.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "29f9d328d2e85b10a1d010611a393754e489d367b1653c326b56f273c651a741",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/providers-and-models.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "13f7eba8db2af3a1cdf4d4ca90e3d51e24f492ae0ff6831ec7b1a3d130593244",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/security-privacy.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f27913f7775915d8065b2dea782197907ff90cf37f07b865135c7f61aee98e83",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/slash-commands.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "185239916d8204385fba7fd74a3b78711664977aca2b9b5dfba4c4a8f259390e",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/themes.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f5a8269a7312173f0caa6736156a3f76d32e56b4e15511e84dc2e902f48e8157",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/troubleshooting.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "14218d9990091694cf421f75ae6331de5ed9664bd5c2ae2d258a561c9d444a32",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/tui-widgets.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "20e21aabb757a9d3c7d895db8f05a3782fe8b28feef3768ac5550c8860b4a3db",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/webhooks.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "02f909a4f652966f3cc9ef666ae2639ad7fdab3dd7a837b89debbf1fc4c906f7",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/references/windows-quirks.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "4af2c0907983376f1b21d2164de17f1229faeb0609c61762cfc026b806bc5501",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/templates/clock.mjs": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "44ec25d560e16c7815a633039a783ddbba2d8e8cf1659560c0cd1cddec83f89d",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/templates/plugin.js": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "a63c8f879756854b45373f5d6b1ae0a7fefcdd4a5af840be8a60d83b64724744",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/autonomous-ai-agents/hermes-agent/templates/skin.yaml": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "bc8fddd7e5373b074c1c7dd423bb59d6e04769977e8a18354e3a6b3983209994",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/cf-flow/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "3ae33816959802ba2e6a12ba134ce5553771b7d740a3becbca27a3586df67120",
+    "source": "profiles/orchestrator/skills/cf-flow/SKILL.md"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/cf-flow/references/intake.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "0e33e8c21c4891d267fe43c6e92f8d366c360b673b3db81d6facba69fab423f5",
+    "source": "profiles/orchestrator/skills/cf-flow/references/intake.md"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/cf-flow/references/integration.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "85aa40e2486470ff1d962de82b4ac6234873f663c02ab4ddf7ba4f9443e515cf",
+    "source": "profiles/orchestrator/skills/cf-flow/references/integration.md"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/cf-flow/references/rounds.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "753002c04a6bbbee3e8de792bcb03b915ca6ab19bc22c9018a522ebe5988ae6d",
+    "source": "profiles/orchestrator/skills/cf-flow/references/rounds.md"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "9d70e7c842fe7db75b5a50526552a69862f5bcfc1e59aa93785241649a09d5a3",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/references/auth.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "e8461b8ea72198c876ed2816f4f1c459765c5bb7eec0a3eb2fbe45201c92d558",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/references/ci-troubleshooting.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "ada022d91c8abff55a15505fe630ba02abdece5afa3751433fa4014a33defa23",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/references/code-review.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "11ad06e6d49bcfc3433530b40f95b72f568cae0a2d7ca6e2450b22d3e0626d7b",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/references/conventional-commits.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "2d71a3b701b08c2e5ed5248d17928eb11e27d7b357f9e2dca27caee9cc017aab",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/references/github-api-cheatsheet.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "a9081d4a108b67b4edd3c92c73d823fd1730e37e23be6f069d9bd67dd3b32486",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/references/issue-to-pr.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "9fc6de82f9b8e65a1611a5e3eee9f6f35cc9118a90a9df3de547cb65f2766dab",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/references/issues.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "86cf4a98232ee6362cd7893e76bed6ed25c21eb660e878432c6df3286c02d6d8",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/references/pr-workflow.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "d9d9aec86d7e149d94983034dfd52a662e8a3cd19c3d5760f4e4051482e15ba4",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/references/repo-management.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "e5b92a6d2edf1dc317ed4d4ba1b37734b78f391438d58f3f86139df398996301",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/references/review-output-template.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "4560662913e8f89d558c7ba4f34daf77a35a88367c2d480ad86de7085cbcaf34",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/scripts/gh-env.sh": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "eb04179d859635b56cdd0da71da59cd5d94d7a69c9a856f9f562d1cd5cb9412f",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/scripts/git-credential-token.py": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "4c0f3dfdc75df9043fe7b62b0807e7b4392c59ee81082d2fcc8d39b75c593efb",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/templates/bug-report.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "4b3144ccf47a85dcec889c7610d6b739a7ae6f19aa8d4709942112ef09e11a5b",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/templates/feature-request.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "43962f5a398b4badeeb94280299ba4511940ad0e32afcfce5f2a6e1afd21c7a8",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/templates/pr-body-bugfix.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "e8c31915b87dba0454d7520a3aa45ef8650fd0e50e48e277db855ff919e6251a",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/github/templates/pr-body-feature.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "875e815da6e0e3df2763a85c9c2a56a776461da39d4181a1487333c0bf5b9276",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/to-tickets/LICENSE": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+    "source": "profiles/software-architect/skills/to-spec/LICENSE"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/to-tickets/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "527f0a5e5f5e703c1b840946a651e0adc4675b5a38e6f3dbd12308124799f44f",
+    "source": "profiles/orchestrator/skills/to-tickets/SKILL.md"
+  },
+  "/srv/code-factory-plus/catalog/orchestrator/skills/to-tickets/references/AGENT-BRIEF.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "6d0739e9d21099fd693e7dfd1f62163e8230090c8da962488df2aed9396b266b",
+    "source": "profiles/orchestrator/skills/to-tickets/references/AGENT-BRIEF.md"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/.no-bundled-skills": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "302389ef1d9ad3e910f8740fd7dd5ee13fb3593e26288d9adcafcbc2706953b1",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/SOUL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "48bc03bb426ba1d272641a1a15e74cb5aad1966707e295948d5a15d727094108",
+    "source": "profiles/reviewer/SOUL.md"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/config.yaml": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "66f8873eafb57fc5dc24bc80093126de256071d7e36f79cbb11ba030149e673b",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/.bundled_manifest": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "436d7901d999cb8f6bca4e5886d7f4e0aeb6359789060faa6815a1239ae3862d",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/DESCRIPTION.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "7f2427c7112d71235d92f68ba68392a4fed3d28a7636f522deb2748cb44fe7fc",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "ef518b198d4b3f503efa3631ca3615b7d228fab1d475d36577755a2dd915535a",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/background-systems.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "de7e79e0c72fe3e203775c821264dc9ab45fa20590df05d8fb19b9d5c97793bd",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/cli-reference.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "17e21d8cc59a7bb59f425ec3fb14d6c6f16cdb89060e8e6b916fbbee2a149488",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/configuration.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "028192cc4b8ac3b8e55ac1d863486c484611f1fe5a1eafa5f4a48682b0252609",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/contributor-guide.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "03e53db67176f9f60c6c7ab659c122ce925ce9e13e2082a6343a9f396c84aa26",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/delegate-task-concurrency-diagnosis.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "c523c47c97bdd55ba9a5b793a46e461e3d55aaf37ff3eda4d29f9f709190fe84",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/desktop-plugins.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f5dfa6f382e6b8c2d37392238a597d78fab85f079f22d2a8602ec2a6f18d933f",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "b44465a4bb2fc3fd5dd55ee02edc0ad429f576e5cc8618670fcfeb2f7468284b",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/petdex.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "2254eabf40c360efb54e4df482f3b84820b54a15e6954c4a7e9e7fee4eb90f77",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/portal-auth-for-third-party-apps.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "2dfb2a26d7fe46fa5fd312f1bac0a3b8a653a0ad6d4b4c4b0312f542c24cb98a",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/project-context-files.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "20b51406102e6498f62ed837978e5c67ebd91a917b985de7bbddfaaf23c1f593",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/projects-and-folders.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "29f9d328d2e85b10a1d010611a393754e489d367b1653c326b56f273c651a741",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/providers-and-models.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "13f7eba8db2af3a1cdf4d4ca90e3d51e24f492ae0ff6831ec7b1a3d130593244",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/security-privacy.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f27913f7775915d8065b2dea782197907ff90cf37f07b865135c7f61aee98e83",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/slash-commands.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "185239916d8204385fba7fd74a3b78711664977aca2b9b5dfba4c4a8f259390e",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/themes.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f5a8269a7312173f0caa6736156a3f76d32e56b4e15511e84dc2e902f48e8157",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/troubleshooting.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "14218d9990091694cf421f75ae6331de5ed9664bd5c2ae2d258a561c9d444a32",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/tui-widgets.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "20e21aabb757a9d3c7d895db8f05a3782fe8b28feef3768ac5550c8860b4a3db",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/webhooks.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "02f909a4f652966f3cc9ef666ae2639ad7fdab3dd7a837b89debbf1fc4c906f7",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/references/windows-quirks.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "4af2c0907983376f1b21d2164de17f1229faeb0609c61762cfc026b806bc5501",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/templates/clock.mjs": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "44ec25d560e16c7815a633039a783ddbba2d8e8cf1659560c0cd1cddec83f89d",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/templates/plugin.js": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "a63c8f879756854b45373f5d6b1ae0a7fefcdd4a5af840be8a60d83b64724744",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/autonomous-ai-agents/hermes-agent/templates/skin.yaml": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "bc8fddd7e5373b074c1c7dd423bb59d6e04769977e8a18354e3a6b3983209994",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/cf-verdict/LICENSE": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+    "source": "profiles/software-architect/skills/to-spec/LICENSE"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/cf-verdict/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "8121b45724ebb19558d51156cd62cabea2520544f0ba563cf886a82e039e3bab",
+    "source": "profiles/reviewer/skills/cf-verdict/SKILL.md"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/cf-verdict/references/review.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "1a8758e11c83413710aa8518c4c46cb7b83ec5dc304d6c16e2cf39959c24e02e",
+    "source": "profiles/reviewer/skills/cf-verdict/references/review.md"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/cf-verdict/references/verdict.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "e5f756adffdb389aea04a67c31dcf97b1f531be53c72687c3177b89295c6053d",
+    "source": "profiles/reviewer/skills/cf-verdict/references/verdict.md"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/computer-use/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "1285c93412beed3b8851595d71f49346aca99b1192b10d913b539035fedd2056",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/dogfood/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "b0c93d87d160da63ad489743880bdcee634ccb7f5b68c15a668ef80048b37916",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/dogfood/references/issue-taxonomy.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "b90546fab5b59494ebea35b957ccc1d98bab8eaeaaa3529a142b15ea96df2b31",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/dogfood/templates/dogfood-report-template.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "6db9127715d3d1482542e48dd2d71fcb25238e614b1e5739ec193fa143962a26",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/reviewer/skills/sdlc-review/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "ce90e8a3e145cce69c62880dc85921700110879f9290952d6cec28218503155f",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/.no-bundled-skills": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "302389ef1d9ad3e910f8740fd7dd5ee13fb3593e26288d9adcafcbc2706953b1",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/SOUL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "6ff92d457ae61d56a23eb2e5c4c174ecb910b1d0cae3c88390e590a1ccffec2c",
+    "source": "profiles/software-architect/SOUL.md"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/config.yaml": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "2c37df6f4b67a6f45230790be4183439fb31dde046a75a8b7a66c8a1cd715b62",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/.bundled_manifest": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "436d7901d999cb8f6bca4e5886d7f4e0aeb6359789060faa6815a1239ae3862d",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/DESCRIPTION.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "7f2427c7112d71235d92f68ba68392a4fed3d28a7636f522deb2748cb44fe7fc",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "ef518b198d4b3f503efa3631ca3615b7d228fab1d475d36577755a2dd915535a",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/background-systems.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "de7e79e0c72fe3e203775c821264dc9ab45fa20590df05d8fb19b9d5c97793bd",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/cli-reference.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "17e21d8cc59a7bb59f425ec3fb14d6c6f16cdb89060e8e6b916fbbee2a149488",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/configuration.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "028192cc4b8ac3b8e55ac1d863486c484611f1fe5a1eafa5f4a48682b0252609",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/contributor-guide.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "03e53db67176f9f60c6c7ab659c122ce925ce9e13e2082a6343a9f396c84aa26",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/delegate-task-concurrency-diagnosis.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "c523c47c97bdd55ba9a5b793a46e461e3d55aaf37ff3eda4d29f9f709190fe84",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/desktop-plugins.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f5dfa6f382e6b8c2d37392238a597d78fab85f079f22d2a8602ec2a6f18d933f",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "b44465a4bb2fc3fd5dd55ee02edc0ad429f576e5cc8618670fcfeb2f7468284b",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/petdex.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "2254eabf40c360efb54e4df482f3b84820b54a15e6954c4a7e9e7fee4eb90f77",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/portal-auth-for-third-party-apps.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "2dfb2a26d7fe46fa5fd312f1bac0a3b8a653a0ad6d4b4c4b0312f542c24cb98a",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/project-context-files.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "20b51406102e6498f62ed837978e5c67ebd91a917b985de7bbddfaaf23c1f593",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/projects-and-folders.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "29f9d328d2e85b10a1d010611a393754e489d367b1653c326b56f273c651a741",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/providers-and-models.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "13f7eba8db2af3a1cdf4d4ca90e3d51e24f492ae0ff6831ec7b1a3d130593244",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/security-privacy.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f27913f7775915d8065b2dea782197907ff90cf37f07b865135c7f61aee98e83",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/slash-commands.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "185239916d8204385fba7fd74a3b78711664977aca2b9b5dfba4c4a8f259390e",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/themes.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "f5a8269a7312173f0caa6736156a3f76d32e56b4e15511e84dc2e902f48e8157",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/troubleshooting.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "14218d9990091694cf421f75ae6331de5ed9664bd5c2ae2d258a561c9d444a32",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/tui-widgets.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "20e21aabb757a9d3c7d895db8f05a3782fe8b28feef3768ac5550c8860b4a3db",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/webhooks.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "02f909a4f652966f3cc9ef666ae2639ad7fdab3dd7a837b89debbf1fc4c906f7",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/references/windows-quirks.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "4af2c0907983376f1b21d2164de17f1229faeb0609c61762cfc026b806bc5501",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/templates/clock.mjs": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "44ec25d560e16c7815a633039a783ddbba2d8e8cf1659560c0cd1cddec83f89d",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/templates/plugin.js": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "a63c8f879756854b45373f5d6b1ae0a7fefcdd4a5af840be8a60d83b64724744",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/autonomous-ai-agents/hermes-agent/templates/skin.yaml": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "bc8fddd7e5373b074c1c7dd423bb59d6e04769977e8a18354e3a6b3983209994",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/domain-modeling/ADR-FORMAT.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4",
+    "source": "profiles/software-architect/skills/domain-modeling/ADR-FORMAT.md"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/domain-modeling/GLOSSARY-FORMAT.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
+    "source": "profiles/software-architect/skills/domain-modeling/GLOSSARY-FORMAT.md"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/domain-modeling/LICENSE": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+    "source": "profiles/software-architect/skills/to-spec/LICENSE"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/domain-modeling/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "3cc7baeef3eff9ad81c8f59fe2ef023c84c377400bd6160635be3887679eadda",
+    "source": "profiles/software-architect/skills/domain-modeling/SKILL.md"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/grilling/LICENSE": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+    "source": "profiles/software-architect/skills/to-spec/LICENSE"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/grilling/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "42362b92840a4cd257d61ddb18dd6f35e4a5ee987daaea60e41f896277e83f47",
+    "source": "profiles/software-architect/skills/grilling/SKILL.md"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/grilling/references/decision-policy.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "e49ef085419c77aa1203c8828f87d8b658053b2229111c0977582d1f75ca2db5",
+    "source": "profiles/software-architect/skills/grilling/references/decision-policy.md"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/grilling/references/technology-stacks.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "c1f2634461eab858d3405e7d552adff249c6adb4384b710b6e8b1ff5572ecc8a",
+    "source": "profiles/software-architect/skills/grilling/references/technology-stacks.md"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/grilling/references/wayfinder.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "31e553f307499d8f6ff4fb4bc644e7281eec884bb50070adaa8c42b0d8553680",
+    "source": "profiles/software-architect/skills/grilling/references/wayfinder.md"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/grounded-citations/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "1e022ba6244fc68825127183d4632263f47d64dc857ea8d65c5e86d605b74f38",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/grounded-citations/references/citation-formats.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "0cf381542b4c636cc7e365f9213e41d284d346b14eebe0abea4cfa78e728b1ae",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/grounded-citations/references/grounding-rationale.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "2835754857ea05a1c801e88a50d4c2b4cc6ebd52cc4cc1f5741dba05f5af73c1",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/grounded-citations/scripts/_hermes_home.py": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "e2fba7b30ee22afdb21e8411b6a18431da6efc9ec3ef55e2223481bf906f4376",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/grounded-citations/scripts/sources.py": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "0c216e29e092faedcaa1ebae129db15dfc100465169490704b3628446db96788",
+    "source": "private"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/shape-tool/LICENSE": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "db40bd843a2ead627dbc48ec83a583845c9fa2c4c37db3a42e2dcb9706259825",
+    "source": "profiles/software-architect/skills/shape-tool/LICENSE"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/shape-tool/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "a76c054deefd2dadfe9bcc1e38a11bc380cc2913c225f0943285d654401c150e",
+    "source": "profiles/software-architect/skills/shape-tool/SKILL.md"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/shape-tool/references/examples.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "a94afeb0ab936825f8fddf1f93f7d3fe28f1c1a50ab0303331c5bff34cb85cd1",
+    "source": "profiles/software-architect/skills/shape-tool/references/examples.md"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/shape-tool/references/process.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "4ae2c9cae48b8b93c71f79bca58837f5f7987ff7fe75b66c745be9a2f529efeb",
+    "source": "profiles/software-architect/skills/shape-tool/references/process.md"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/to-spec/LICENSE": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+    "source": "profiles/software-architect/skills/to-spec/LICENSE"
+  },
+  "/srv/code-factory-plus/catalog/software-architect/skills/to-spec/SKILL.md": {
+    "group": "codefactory",
+    "mode": "0o640",
+    "owner": "root",
+    "sha256": "a127d4dffffb594d186ed90c255480cffaed62910ddb5ca2e63f0127307347cc",
+    "source": "profiles/software-architect/skills/to-spec/SKILL.md"
+  }
+}

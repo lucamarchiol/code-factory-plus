@@ -1,0 +1,13 @@
+[Unit]
+Description=CF pilot bounded serial delivery
+After=network-online.target docker.service hermes-codefactory.service
+ConditionPathExists=/srv/code-factory-plus/admin/flow/enabled
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/cf-pilot
+ExecStart=/usr/bin/python3 -I -B /opt/cf-pilot/pilot_flow.py
+UMask=0077
+PrivateTmp=true
+NoNewPrivileges=true
+TimeoutStartSec=390

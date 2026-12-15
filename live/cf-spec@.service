@@ -1,0 +1,20 @@
+[Unit]
+Description=Factory isolated private repository reader
+[Service]
+User=codefactory
+ProtectHome=read-only
+RestrictAddressFamilies=AF_UNIX
+PrivateNetwork=yes
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+ExecStart=/usr/bin/python3 -I -B /opt/code-factory-v2/current/live/private_create.py reader
+ProtectSystem=strict
+PrivateDevices=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RuntimeMaxSec=90
+TasksMax=8
+MemoryMax=160M
+UMask=0077

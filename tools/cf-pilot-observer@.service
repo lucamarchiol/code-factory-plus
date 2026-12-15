@@ -1,0 +1,20 @@
+[Unit]
+Description=CF Pilot filtered GitHub observer
+[Service]
+DynamicUser=yes
+LoadCredential=delivery.pem:/srv/code-factory-plus/admin/github-pilot/keys/delivery.pem
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+ExecStart=/usr/bin/python3 -I -B /opt/cf-pilot/pilot_observer.py
+ProtectHome=yes
+ProtectSystem=strict
+PrivateDevices=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RuntimeMaxSec=55
+TasksMax=8
+MemoryMax=128M
+UMask=0077

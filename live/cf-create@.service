@@ -1,0 +1,24 @@
+[Unit]
+Description=Factory isolated private repository writer
+[Service]
+DynamicUser=yes
+User=cf-create
+SupplementaryGroups=codefactory
+ProtectHome=yes
+StateDirectory=cf-create
+StateDirectoryMode=0700
+LoadCredential=delivery.pem:/srv/code-factory-plus/admin/github-pilot/keys/delivery.pem
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+ExecStart=/usr/bin/python3 -I -B /opt/code-factory-v2/current/live/private_create.py writer
+ProtectSystem=strict
+PrivateDevices=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RuntimeMaxSec=90
+TasksMax=8
+MemoryMax=160M
+UMask=0077
