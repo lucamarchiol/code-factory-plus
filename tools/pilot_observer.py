@@ -65,5 +65,10 @@ if __name__ == "__main__":
             data = snapshot()
     except Exception as e:
         print("observer error", type(e).__name__, file=sys.stderr)
-        data = dict(ok=False, error="source_error")
+        data = dict(
+            ok=False,
+            error="pilot_unavailable"
+            if str(e) == "pilot_unavailable"
+            else "source_error",
+        )
     print(json.dumps(data), flush=True)

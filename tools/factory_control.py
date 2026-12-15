@@ -70,6 +70,8 @@ def github():
         s.settimeout(58)
         s.connect("/run/cf-pilot-observer.sock")
         data = json.loads(s.makefile("rb").readline(32768))
+        if data.get("ok") is False and data.get("error") == "pilot_unavailable":
+            return dict(ok=False, error="pilot_unavailable")
         check(
             data.get("ok") and abs(time.time() - data["at"]) < 90, "github unavailable"
         )
@@ -137,6 +139,22 @@ def episodes(data, prior, now):
     return active
 
 
+def sources():
+    result = {"errors": []}
+    for name, fn in [("quota", quota), ("github", github)]:
+        try:
+            result[name] = fn()
+            if name == "github" and not result[name].get("ok"):
+                check(
+                    result[name].get("error") == "pilot_unavailable",
+                    "github unavailable",
+                )
+                result["errors"].append("github:pilot_unavailable")
+        except Exception:
+            result["errors"].append(name + ":source_error")
+    return result
+
+
 def snapshot():
     with board() as (k, c):
         tasks = k.list_tasks(c)
@@ -156,11 +174,7 @@ def snapshot():
         mode="intake_only",
         errors=[],
     )
-    for name, fn in [("quota", quota), ("github", github)]:
-        try:
-            result[name] = fn()
-        except Exception:
-            result["errors"].append(name + ":source_error")
+    result.update(sources())
     result["at"] = int(time.time())
     prior = {}
     if (STATE / "snapshot.json").is_file():

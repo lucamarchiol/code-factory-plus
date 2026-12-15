@@ -45,6 +45,7 @@ def status():
         flow=a.visible(flow, policy["release"], now),
         last_offer=offer,
         publication=False,
+        project_drafts="Per altri progetti usa read_design e save_design con repository=lucamarchiol/nome anche se il pilota non è disponibile. La creazione GitHub non è abilitata.",
         authorization="Solo nuove specifiche dopo il passaggio, planning approvato e consenso sviluppo separato. plan_tasks richiede verification del progetto. Risultato: candidato privato, niente push o merge del prodotto.",
     )
     data["wakeAgent"] = (
@@ -92,6 +93,90 @@ def await_feature(task_id: str):
     return dict(state, pending=state["stage"] in ("coder", "running", "ci", "reviewer"))
 
 
+def design_adapter(name, original):
+    pp = a.pp
+    folder = a.WORK / "project-drafts"
+
+    def target(repo):
+        a.require(
+            re.fullmatch(r"lucamarchiol/[A-Za-z0-9_.-]{1,100}", repo)
+            and repo.split("/")[1] not in (".", "..")
+            and not repo.lower().endswith(".git"),
+            "repository",
+        )
+        return repo.lower()
+
+    def save_design(
+        title: str,
+        spec: str,
+        instructions: str,
+        repository: str = "",
+        new_repository: bool = False,
+    ):
+        """Per progetti diversi dal pilota usa repository=lucamarchiol/nome, anche se il monitor pilota è indisponibile. Solo su richiesta esplicita di creazione usa new_repository=true. Salva bozza privata, non pubblica né avvia lavori."""
+        if not repository and not new_repository:
+            return original(title, spec, instructions)
+        repo = target(repository)
+        a.require(not new_repository or repo != pp.REPO.lower(), "pilot")
+        row = dict(
+            repository=repo,
+            new_repository=new_repository,
+            title=pp.text(title, 5, 120),
+            spec=pp.text(spec, 100, 32000),
+            instructions=pp.text(instructions, 20, 12000),
+        )
+        rev = a.digest(row)
+        pp.persist(folder, rev + ".json", pp.encode(row))
+        return dict(
+            repository=repo,
+            revision=rev,
+            created=False,
+            published=False,
+            state="creation_permission_required" if new_repository else "unbound_draft",
+            approved_for_plan=False,
+        )
+
+    def read_design(revision: str = "", repository: str = ""):
+        """Per bozze indipendenti indica repository=lucamarchiol/nome o la revisione esatta. Senza argomenti: solo pilota."""
+        repo = target(repository) if repository else ""
+        if revision:
+            a.require(re.fullmatch("[a-f0-9]{64}", revision), "revision")
+            path = folder / (revision + ".json")
+            if path.exists():
+                row = a.read(path)
+                a.require(
+                    a.digest(row) == revision
+                    and (not repo or row["repository"] == repo),
+                    "draft",
+                )
+                return dict(row, revision=revision, approved_for_plan=False)
+            a.require(not repo, "unknown revision")
+        if not repo:
+            return original(revision)
+        rows = []
+        for path in sorted(
+            folder.glob("*.json"), key=lambda p: p.lstat().st_mtime, reverse=True
+        ):
+            row = read_design(path.stem)
+            if row["repository"] == repo:
+                rows.append(
+                    {
+                        k: row[k]
+                        for k in (
+                            "title",
+                            "revision",
+                            "repository",
+                            "approved_for_plan",
+                        )
+                    }
+                )
+                if len(rows) == 20:
+                    break
+        return rows
+
+    return {"save_design": save_design, "read_design": read_design}[name]
+
+
 def serve(role, fc):
     from mcp.server.mcpserver import MCPServer
 
@@ -112,7 +197,7 @@ def serve(role, fc):
             def tool():
                 def only(fn):
                     if fn.__name__ in ("read_design", "save_design"):
-                        server.tool()(fn)
+                        server.tool()(design_adapter(fn.__name__, fn))
                     return fn
 
                 return only

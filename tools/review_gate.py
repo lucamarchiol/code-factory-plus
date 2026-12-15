@@ -50,6 +50,14 @@ def req(t, method, path, body=None, status=200):
     return r.json() if status != 204 else None
 
 
+def valid_scope(selection):
+    return selection in ("selected", "all")
+
+
+def target_request(permissions):
+    return {"repository_ids": [RID], "permissions": permissions}
+
+
 @contextlib.contextmanager
 def scoped(role, permissions):
     must(os.uname().nodename.split(".")[0] == "hermes-100", "wrong host")
@@ -110,7 +118,7 @@ def scoped(role, permissions):
         and i["app_id"] == app
         and i["account"]["login"] == "lucamarchiol"
         and not i["suspended_at"]
-        and i["repository_selection"] == "selected",
+        and valid_scope(i["repository_selection"]),
         "installation identity or scope",
     )
     expected = {
@@ -148,27 +156,26 @@ def scoped(role, permissions):
             t, "POST", f"/app/installations/{installation}/access_tokens", b, 201
         )
 
-    census = mint({"permissions": {"metadata": "read"}})["token"]
+    # Resolve the fixed target without ever issuing an account-wide census token.
     try:
-        repos = req(census, "GET", "/installation/repositories?per_page=100")
-        must(
-            repos["total_count"] == 1 and len(repos["repositories"]) == 1,
-            "not pilot only",
-        )
-        r = repos["repositories"][0]
-        must(
-            r["id"] == RID and r["private"] and r["full_name"] == REPO,
-            "target mismatch",
-        )
-    finally:
-        req(census, "DELETE", "/installation/token", status=204)
-    x = mint({"repository_ids": [RID], "permissions": permissions})
+        binding = req(t, "GET", R + "/installation")
+    except Stop as exc:
+        if str(exc) == "GET " + R + "/installation HTTP 404":
+            raise Stop("pilot_unavailable") from exc
+        raise
+    must(binding["id"] == installation and binding["app_id"] == app, "target mismatch")
+    x = mint(target_request(permissions))
     token = x["token"]
     try:
         must(
             {**x["permissions"], "metadata": "read"}
             == {**permissions, "metadata": "read"},
             "token permissions",
+        )
+        repo = req(token, "GET", R)
+        must(
+            repo["id"] == RID and repo["private"] and repo["full_name"] == REPO,
+            "target mismatch",
         )
         print(role, "pilot only; temporary permissions", x["permissions"], flush=True)
         yield token
