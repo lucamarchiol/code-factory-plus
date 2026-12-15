@@ -205,6 +205,24 @@ def invoke(root, pipe, fd, op, slug, *args):
             parents=k.parent_ids(db, tid),
         )
 
+    if op == "project-view":
+        from lab.attest import attest
+        from lab.projection import project
+
+        s = state()
+        proof = None
+        if s["status"] == "done":
+            proof, _ = attest(db, repo, s, case, issue_key)
+        view = project(root, issue_key, s, proof)
+        if proof:
+            import tempfile
+
+            with tempfile.NamedTemporaryFile(
+                mode="w", dir=root / "evidence", delete=False
+            ) as tmp:
+                json.dump(view, tmp)
+            os.replace(tmp.name, root / "evidence" / (s["head"] + ".json"))
+        return view
     if op in ("attest", "simulate"):
         from lab.attest import attest, simulate
 

@@ -28,6 +28,10 @@ def main():
         return invoke(ROOT, pipe, fd, op, *args)
     with (ROOT / "guard.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if op == "answer":
+            from lab.projection import answer
+
+            return answer(ROOT, pipe, *args)
         if op == "probe":
             return worker.turn(pipe, args[0], "", ROOT / "homes", probe=True)
         return invoke(ROOT, pipe, fd, op, *args)
