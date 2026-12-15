@@ -16,7 +16,13 @@ assert d["model"]["default"] == "gpt-6.3-astra" and set(d.get("mcp_servers") or 
 allow = (
     ["status", "procedure"]
     + ([] if role == "orchestrator-assistant" else ["tasks"])
-    + (["submit_feature", "await_feature"] if role == "orchestrator" else [])
+    + (
+        ["submit_feature", "await_feature", "read_design", "plan_tasks"]
+        if role == "orchestrator"
+        else ["read_design", "save_design"]
+        if role == "software-architect"
+        else []
+    )
 )
 d["mcp_servers"] = {
     "factory": dict(
@@ -36,7 +42,7 @@ d["mcp_servers"] = {
                     )
                     .hexdigest()[:12]
                 ]
-                if role == "orchestrator"
+                if role in ("orchestrator", "software-architect")
                 else []
             ),
         ],

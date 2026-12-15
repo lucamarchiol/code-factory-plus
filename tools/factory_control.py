@@ -352,6 +352,12 @@ def serve(role):
     if role == "orchestrator":
         server.tool()(submit_feature)
         server.tool()(await_feature)
+    if role in ("software-architect", "orchestrator"):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from project_plan import register
+
+        # The planning lane never inherits the pilot delivery permissions.
+        register(server, role, board, status)
     server.run()
 
 
