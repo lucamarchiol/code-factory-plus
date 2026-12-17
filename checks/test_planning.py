@@ -16,7 +16,7 @@ class Surface(unittest.TestCase):
         common = {"status", "procedure", "inspect_project", "read_design"}
         for role, extra in [
             (ARCH, {"save_design", "publish_design", "approve_design"}),
-            (ORCH, {"plan_tasks", "read_plan"}),
+            (ORCH, {"plan_tasks", "read_plan", "preview_issues"}),
         ]:
             tools = {f.__name__: f for f in control.tools(role)}
             self.assertEqual(set(tools), common | extra)
@@ -26,6 +26,56 @@ class Surface(unittest.TestCase):
                 self.assertEqual(call.call_args.args[0], "read_design")
         with self.assertRaises(ValueError):
             control.tools("coder")
+
+    def test_publisher_registration_is_profile_local(self):
+        import sys
+
+        from live import factory_issues as plugin
+
+        for role in (ARCH, ORCH, "coder"):
+            ctx = Mock()
+            constants = SimpleNamespace(
+                get_hermes_home=lambda role=role: Path("/profiles") / role
+            )
+            with patch.dict(sys.modules, {"hermes_constants": constants}):
+                plugin.register(ctx)
+            if role != ORCH:
+                ctx.register_tool.assert_not_called()
+                continue
+            ctx.register_tool.assert_called_once()
+            registration = ctx.register_tool.call_args.kwargs
+            self.assertIs(registration["handler"], plugin.publish)
+            self.assertEqual(registration["toolset"], "factory-issues")
+            schema = registration["schema"]["parameters"]
+            self.assertEqual(
+                set(schema["properties"]), {"repository", "revision", "plan_id"}
+            )
+            self.assertFalse(schema["additionalProperties"])
+
+    def test_publisher_takes_identity_only_from_runtime(self):
+        import json
+
+        from live import factory_issues as plugin
+
+        args = {"repository": REPO, "revision": "a" * 64, "plan_id": "b" * 64}
+        with patch.object(
+            plugin, "request", return_value={"state": "published"}
+        ) as send:
+            for params, caller in [
+                (args, None),
+                (args, ""),
+                ({**args, "session_id": "A"}, "B"),
+                ({}, "A"),
+            ]:
+                self.assertEqual(
+                    json.loads(plugin.publish(params, session_id=caller))["state"],
+                    "rejected",
+                )
+            send.assert_not_called()
+            self.assertEqual(
+                json.loads(plugin.publish(args, session_id="B"))["state"], "published"
+            )
+            send.assert_called_once_with("publish_issues", {**args, "session_id": "B"})
 
     def test_no_execution_dependency(self):
         import ast
@@ -392,6 +442,13 @@ class Roles(unittest.TestCase):
             }
             fresh = planning_profile.configure(role, previous, "/opt/python", "a" * 40)
             self.assertEqual(previous["mcp_servers"]["factory"], {})
+            self.assertEqual(
+                "factory-issues" in fresh.get("plugins", {}).get("enabled", []),
+                role == ORCH,
+            )
+            self.assertEqual(
+                "factory-issues" in fresh["platform_toolsets"]["cli"], role == ORCH
+            )
             conf = fresh["mcp_servers"]["factory"]
             self.assertEqual(
                 conf["tools"]["include"], [f.__name__ for f in control.tools(role)]

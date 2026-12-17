@@ -1,4 +1,4 @@
-"""GitHub App boundary for project documents. No checkout or ambient Git auth."""
+"""GitHub App boundary for documents and issues. No checkout or ambient Git auth."""
 
 import base64
 import hashlib
@@ -7,10 +7,11 @@ import os
 import re
 import time
 import unicodedata
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from functools import wraps
-from http.client import HTTPException, HTTPSConnection
+from http.client import HTTPException, HTTPSConnection, IncompleteRead
 from pathlib import Path
+from ssl import SSLEOFError
 from urllib.parse import quote
 
 OWNER = "lucamarchiol"
@@ -19,6 +20,10 @@ OWNER = "lucamarchiol"
 def _check(ok):
     if not ok:
         raise ValueError("GitHub verification failed")
+
+
+class IssueInterrupted(ValueError):
+    """Issue transport interrupted; reconcile uncertain writes by reading, not replaying."""
 
 
 class _RepositoryUnavailable(ValueError):
@@ -30,6 +35,8 @@ def _verified(func):
     def call(*args, **kwargs):
         try:
             return func(*args, **kwargs)
+        except IssueInterrupted:
+            raise
         except _RepositoryUnavailable:
             raise ValueError("repository_unavailable") from None
         except (
@@ -89,9 +96,20 @@ def _sign(app):
     )
 
 
+_TRANSPORT_ERRORS = (
+    TimeoutError,
+    ConnectionError,
+    IncompleteRead,
+    SSLEOFError,
+    json.JSONDecodeError,
+    UnicodeDecodeError,
+)
+
+
 def _request(token, method, path, body=None, status=200):
     # Fixed origin, no redirects, no retries after ambiguous writes.
     conn = HTTPSConnection("api.github.com", timeout=12)
+    response = None
     try:
         headers = {
             "Authorization": "Bearer " + token,
@@ -104,6 +122,8 @@ def _request(token, method, path, body=None, status=200):
             method, path, None if body is None else json.dumps(body).encode(), headers
         )
         response = conn.getresponse()
+        if response.status in (502, 503, 504):
+            raise ConnectionError("GitHub gateway unavailable")
         if (
             method == "GET"
             and response.status == 404
@@ -120,12 +140,50 @@ def _request(token, method, path, body=None, status=200):
         if status != 204:
             raw = response.read(8_000_001)
             _check(len(raw) <= 8_000_000)
+            # A bounded read can return short without raising IncompleteRead.
+            length = response.getheader("Content-Length")
+            if length is not None and int(length) > len(raw):
+                raise IncompleteRead(raw)
             data = json.loads(raw)
             if isinstance(data, list):
                 return data, 'rel="next"' in response.getheader("Link", "")
             return data
+    except _TRANSPORT_ERRORS:
+        if response is not None:
+            _check(response.getheader("Retry-After") is None)
+            _check(response.getheader("X-RateLimit-Remaining") != "0")
+        raise
     finally:
         conn.close()
+
+
+def _interrupted(exc):
+    # Retry a missing JSON suffix, not invalid syntax or a malformed issue.
+    if isinstance(exc, UnicodeDecodeError):
+        return exc.reason == "unexpected end of data"
+    if not isinstance(exc, json.JSONDecodeError):
+        return True
+    if exc.pos == len(exc.doc) or exc.msg.startswith("Unterminated string"):
+        return True
+    tail = exc.doc[exc.pos :]
+    if exc.msg == "Expecting value":
+        return any(word.startswith(tail) for word in ("true", "false", "null", "-"))
+    return exc.msg == r"Invalid \uXXXX escape" and bool(
+        re.fullmatch(r"u[0-9a-fA-F]{0,3}", tail)
+    )
+
+
+def _issue_request(token, method, path, *args):
+    # Retry a single read, never the enclosing page sequence, grant or write.
+    for delay in (0.1, 0.2, None):
+        try:
+            return _request(token, method, path, *args)
+        except _TRANSPORT_ERRORS as exc:
+            if not _interrupted(exc):
+                raise
+            if method != "GET" or delay is None:
+                raise IssueInterrupted("GitHub verification failed") from None
+            time.sleep(delay)
 
 
 def _identity(row, repo, account_id, rid=None, private=None):
@@ -140,13 +198,14 @@ def _identity(row, repo, account_id, rid=None, private=None):
 
 
 @contextmanager
-def _grant(repo, permissions, rid=None):
+def _grant(repo, permissions, rid=None, *, request=None):
+    request = request or _request
     name = _name(repo)
     app = _positive(int(os.environ["CF_APP_ID"]))
     inst = _positive(int(os.environ["CF_INSTALLATION_ID"]))
     signed = _sign(app)
     path = f"/app/installations/{inst}"
-    installation = _request(signed, "GET", path)
+    installation = request(signed, "GET", path)
     _check(
         _positive(installation["id"]) == inst
         and _positive(installation["app_id"]) == app
@@ -178,26 +237,41 @@ def _grant(repo, permissions, rid=None):
             return
         repos = grant.get("repositories")
         if repos is None:
-            scope = _request(token, "GET", "/installation/repositories?per_page=2")
-            _check(scope["total_count"] == 1)
+            scope = request(token, "GET", "/installation/repositories?per_page=2")
+            _check(_positive(scope["total_count"]) == 1)
             repos = scope["repositories"]
         _check(len(repos) == 1)
         rid = _identity(repos[0], repo, account, rid)
-        yield _Repository(token, repo, account, rid, repos[0]["private"])
+        yield _Repository(
+            token,
+            repo,
+            account,
+            rid,
+            repos[0]["private"],
+            app,
+            installation.get("app_slug"),
+            request=request,
+        )
     finally:
         _request(token, "DELETE", "/installation/token", status=204)
 
 
 class _Repository:
-    def __init__(self, token, repo, account, rid, private):
+    def __init__(
+        self, token, repo, account, rid, private, app_id, app_slug, *, request=None
+    ):
+        self._request = request or _request
+        self.app_id, self.app_slug = app_id, app_slug
         self.token, self.repo, self.account = token, repo, account
         self.rid, self.private = rid, private
 
     def post(self, suffix, body):
-        return _request(self.token, "POST", "/repos/" + self.repo + suffix, body, 201)
+        return self._request(
+            self.token, "POST", "/repos/" + self.repo + suffix, body, 201
+        )
 
     def get(self, suffix):
-        return _request(self.token, "GET", "/repos/" + self.repo + suffix)
+        return self._request(self.token, "GET", "/repos/" + self.repo + suffix)
 
     def identity(self):
         row = self.get("")
@@ -238,6 +312,136 @@ class _Repository:
         raw = base64.b64decode("".join(data["content"].split()), validate=True)
         _check(len(raw) == data["size"] and _blob_id(raw) == oid)
         return raw
+
+
+class _IssueSession:
+    def __init__(self, repo, branch, head, write):
+        self._repo, self._branch, self._head, self._write = repo, branch, head, write
+
+    @_verified
+    def check(self):
+        row = self._repo.identity()
+        _check(
+            row["has_issues"] is True
+            and row["archived"] is False
+            and row["disabled"] is False
+        )
+        _check(self._repo.tip(self._branch) == self._head)
+
+    def authored_by_app(self, row):
+        # A visible nonce is not proof of authorship. Missing GitHub attribution
+        # must leave an ambiguous create unresolved, never trigger another POST.
+        slug = self._repo.app_slug
+        via = row.get("performed_via_github_app")
+        user = row.get("user")
+        return (
+            isinstance(slug, str)
+            and bool(slug)
+            and isinstance(via, dict)
+            and type(via.get("id")) is int
+            and via["id"] == self._repo.app_id
+            and via.get("slug") == slug
+            and isinstance(user, dict)
+            and user.get("type") == "Bot"
+            and user.get("login") == slug + "[bot]"
+        )
+
+    def _issue(self, row):
+        _check(isinstance(row, dict) and "pull_request" not in row)
+        _positive(row["id"])
+        number = _positive(row["number"])
+        repo = self._repo.repo
+        _check(row["repository_url"] == "https://api.github.com/repos/" + repo)
+        if "url" in row:
+            _check(row["url"] == f"{row['repository_url']}/issues/{number}")
+        if "html_url" in row:
+            _check(row["html_url"] == f"https://github.com/{repo}/issues/{number}")
+        _check(row["state"] in ("open", "closed") and isinstance(row["title"], str))
+        _check(row["body"] is None or isinstance(row["body"], str))
+        return row
+
+    @_verified
+    def _page(self, path, skip_pulls):
+        result = self._repo.get(path)
+        _check(isinstance(result, tuple))
+        rows, more = result
+        _check(isinstance(rows, list) and len(rows) <= 100)
+        _check(type(more) is bool and (not more or rows))
+        if not skip_pulls:
+            # Let the ledger record each verified blocker before checking the next.
+            return map(_verified(self._issue), rows), more
+        issues = []
+        for row in rows:
+            if "pull_request" in row:
+                _check(isinstance(row["pull_request"], dict))
+                continue
+            issues.append(self._issue(row))
+        return issues, more
+
+    def _pages(self, prefix, *, skip_pulls=False):
+        page = 1
+        while True:
+            rows, more = self._page(f"{prefix}per_page=100&page={page}", skip_pulls)
+            yield from rows
+            if not more:
+                return
+            page += 1
+
+    def issues(self):
+        return self._pages(
+            "/issues?state=all&sort=created&direction=asc&", skip_pulls=True
+        )
+
+    @_verified
+    def get_issue(self, number):
+        row = self._issue(self._repo.get(f"/issues/{_positive(number)}"))
+        _check(row["number"] == number)
+        return row
+
+    def blockers(self, number):
+        return self._pages(f"/issues/{_positive(number)}/dependencies/blocked_by?")
+
+    @_verified
+    def create_issue(self, title, body):
+        _check(self._write and isinstance(title, str) and isinstance(body, str))
+        return self._issue(self._repo.post("/issues", {"title": title, "body": body}))
+
+    @_verified
+    def block(self, number, blocker_id):
+        _check(self._write)
+        path = f"/issues/{_positive(number)}/dependencies/blocked_by"
+        self._issue(self._repo.post(path, {"issue_id": _positive(blocker_id)}))
+
+
+@_verified
+def _open_issues(stack, publication, head, write):
+    rid = _positive(publication["repository_id"])
+    branch = _branch(publication["branch"])
+    _sha(head)
+    _check(type(write) is bool and type(publication["private"]) is bool)
+    permissions = {"contents": "read", "issues": "write" if write else "read"}
+    repo = stack.enter_context(
+        _grant(publication["repository"], permissions, rid, request=_issue_request)
+    )
+    _check(repo.private is publication["private"])
+    session = _IssueSession(repo, branch, head, write)
+    session.check()
+    return session
+
+
+@contextmanager
+def issue_session(publication, head, *, write=False):
+    """Verify on entry; the caller rechecks immediately before each write."""
+    stack = ExitStack()
+    try:
+        session = _open_issues(stack, publication, head, write)
+        try:
+            yield session
+        finally:
+            session._repo = None
+    finally:
+        # Sanitize grant errors, not exceptions raised by the caller.
+        _verified(stack.close)()
 
 
 def _blob_id(raw):

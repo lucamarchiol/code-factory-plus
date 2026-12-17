@@ -1,6 +1,6 @@
 # Progettazione multiprogetto e piano non eseguibile
 
-Questo ingresso termina alla **Technical-Engineering Breakdown e Task Decomposition**. L’agente ragiona sul progetto, il servizio controlla identità, revisioni, consenso e coerenza dei riferimenti. Nessun programma decide lo stack o scompone il progetto per parole chiave. Nessuna issue di sviluppo, card, assegnazione, offerta di avvio, worker, CI o merge. L'apertura di una PR documentale o un push può naturalmente attivare i workflow già configurati dal titolare su GitHub.
+La pianificazione termina alla **Technical-Engineering Breakdown e Task Decomposition**. L’agente ragiona sul progetto, il servizio controlla identità, revisioni, consenso e coerenza dei riferimenti. Nessun programma decide lo stack o scompone il progetto per parole chiave. [Pubblicare le issue](27-issue-da-piano.md) richiede una richiesta e una conferma separate. Nessuna card, assegnazione, offerta di avvio, worker o merge. Gli eventi GitHub possono attivare i workflow già configurati dal titolare.
 
 ## Percorso
 

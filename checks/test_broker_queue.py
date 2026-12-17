@@ -89,6 +89,50 @@ class BrokerQueue(unittest.TestCase):
                 service.handle("writer", io.BytesIO(request), factory)
                 getattr(factory, op).assert_called_once_with()
 
+    def test_preview_retries_transient_reads_only(self):
+        from unittest.mock import patch
+
+        from live import control
+
+        args = ("lucamarchiol/sample", "a" * 64, "b" * 64)
+        unavailable = {"state": "unavailable", "reason": "broker_unavailable"}
+        pending = {
+            "state": "reconcile_required",
+            "reason": "issue_pending",
+            "retry": "preview_issues",
+        }
+        complete = {"state": "published"}
+        with (
+            patch("time.sleep"),
+            patch.object(
+                control, "request", side_effect=[unavailable, pending, complete]
+            ) as request,
+        ):
+            self.assertEqual(control.preview_issues(*args), complete)
+            self.assertEqual(
+                [x.args[0] for x in request.call_args_list], ["preview_issues"] * 3
+            )
+            self.assertTrue(
+                all(
+                    x.args[1]
+                    == dict(
+                        zip(("repository", "revision", "plan_id"), args, strict=True)
+                    )
+                    for x in request.call_args_list
+                )
+            )
+        for response, attempts in [
+            (unavailable, 3),
+            ({"state": "rejected", "reason": "stale project"}, 1),
+            ({"state": "reconcile_required", "reason": "dependency_missing"}, 1),
+        ]:
+            with (
+                patch("time.sleep"),
+                patch.object(control, "request", return_value=response) as request,
+            ):
+                self.assertEqual(control.preview_issues(*args), response)
+                self.assertEqual(request.call_count, attempts)
+
     def test_no_replay_after_lost_reply(self):
         from unittest.mock import MagicMock, patch
 
@@ -97,6 +141,8 @@ class BrokerQueue(unittest.TestCase):
         for op, reason in (
             ("read_plan", "broker_unavailable"),
             ("publish_design", "outcome_unknown"),
+            ("publish_issues", "outcome_unknown"),
+            ("preview_issues", "broker_unavailable"),
         ):
             sock = MagicMock()
             sock.makefile.return_value.__enter__.return_value.readline.return_value = (

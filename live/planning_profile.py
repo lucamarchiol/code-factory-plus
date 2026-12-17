@@ -56,8 +56,21 @@ def configure(role, previous, python, release):
     ):
         if key not in disabled:
             disabled.append(key)
+    extra = []
+    if role == "orchestrator":
+        plugins = config.setdefault("plugins", {})
+        enabled = plugins.setdefault("enabled", [])
+        if (
+            not isinstance(enabled, list)
+            or "factory-issues" in plugins.get("disabled", [])
+            or "factory-issues" in disabled
+        ):
+            raise ValueError("check issue plugin policy")
+        if "factory-issues" not in enabled:
+            enabled.append("factory-issues")
+        extra.append("factory-issues")
     config["platform_toolsets"] = {
-        platform: ["mcp-factory", "clarify", "search"]
+        platform: ["mcp-factory", "clarify", "search", *extra]
         for platform in ("cli", "acp", "api_server")
     }
     return config
@@ -77,6 +90,8 @@ def main(role, apply):
         raise SystemExit("wrong profile or release")
     desired = configure(role, load_config(), sys.executable, current.name)
     enabled = set(_resolve_toolsets({}, desired, "gui", False))
+    if role == "orchestrator":
+        enabled.discard("factory-issues")  # actual discovery checked after restart
     if "factory" not in enabled or enabled - {
         "factory",
         "desktop_ui",
@@ -88,7 +103,10 @@ def main(role, apply):
     if apply:
         save_config(desired)
         actual = load_config()
-        for k in ("mcp_servers", "agent", "kanban", "platform_toolsets"):
+        keys = ["mcp_servers", "agent", "kanban", "platform_toolsets"]
+        if role == "orchestrator":
+            keys.append("plugins")
+        for k in keys:
             if actual[k] != desired[k]:
                 raise SystemExit("profile readback mismatch")
 
