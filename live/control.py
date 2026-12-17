@@ -1,10 +1,12 @@
 """Read and plan. No execution imports or ambient project selection."""
 
-import json
 import os
 import socket
 import sys
+import time
 from pathlib import Path
+
+from live.factory_issues import request
 
 CATALOG = Path("/srv/code-factory-plus/catalog")
 ARCH = "software-architect"
@@ -70,31 +72,6 @@ def catalog(role):
         return allowed[name].read_text()[:24000]
 
     return procedure
-
-
-def request(operation, params):
-    data = json.dumps([operation, params], ensure_ascii=False).encode() + b"\n"
-    if len(data) > 1000000:
-        raise ValueError("request too large; keep documents separate")
-    try:
-        with socket.socket(socket.AF_UNIX) as s:
-            s.settimeout(150)
-            s.connect("/run/cf-create.sock")
-            s.sendall(data)
-            with s.makefile("rb") as stream:
-                raw = stream.readline(4000000)
-        if raw.endswith(b"\n"):
-            result = json.loads(raw)
-            if isinstance(result, dict) or (
-                operation in ("read_plan", "read_design") and isinstance(result, list)
-            ):
-                return result
-    except (OSError, ValueError):
-        pass
-    if operation in ("read_plan", "read_design", "inspect_project"):
-        return {"state": "unavailable", "reason": "broker_unavailable"}
-    # Failure may follow an effective write. Never reconnect and replay.
-    return {"state": "reconcile_required", "reason": "outcome_unknown"}
 
 
 def status():
@@ -165,6 +142,25 @@ def read_plan(repository: str, revision: str, plan_id: str = ""):
     return result
 
 
+def preview_issues(repository: str, revision: str, plan_id: str):
+    """Anteprima senza scritture su GitHub di issue e dipendenze del piano. Mostra la frase esatta solo su richiesta di pubblicazione."""
+    params = locals()
+    # Keep one full 150 s socket budget inside the 165 s MCP timeout.
+    deadline = time.monotonic() + 10
+    result = request("preview_issues", params)
+    for delay in (0.25, 1):
+        if (
+            result.get("reason") not in ("broker_unavailable", "broker_busy")
+            and result.get("retry") != "preview_issues"
+        ):
+            break
+        if time.monotonic() + delay > deadline:
+            break
+        time.sleep(delay)
+        result = request("preview_issues", params)
+    return result
+
+
 def tools(role):
     if role not in SKILLS:
         raise ValueError("role")
@@ -172,7 +168,7 @@ def tools(role):
     return common + (
         [save_design, publish_design, approve_design]
         if role == ARCH
-        else [plan_tasks, read_plan]
+        else [plan_tasks, read_plan, preview_issues]
     )
 
 

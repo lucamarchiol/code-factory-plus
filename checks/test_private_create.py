@@ -238,6 +238,160 @@ class Consent(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "^confirmation_service_error$"):
                 m.ask_reader("approve_design", self.line)
 
+    def issue_offer(self):
+        self.db.execute("update sessions set id='desktop-A'")
+        self.db.execute("update messages set session_id='desktop-A'")
+        payload = json.dumps({"state": "preview", "confirmation": self.line})
+        self.desktop("preview_issues", payload)
+
+    def test_issue_confirmation_requires_caller_session(self):
+        from unittest.mock import patch
+
+        self.issue_offer()
+        self.db.execute("update sessions set profile_name='orchestrator'")
+        self.assertIs(self.check_line("preview_issues"), False)
+        with patch.object(m.socket, "socket") as sock:
+            self.assertIs(m.ask_reader("preview_issues", self.line), False)
+            sock.assert_not_called()
+        for sid in (None, "", " ", True, 1, [], "x" * 257, "desktop-a", "desktop-A "):
+            with self.subTest(sid=sid):
+                self.assertIs(
+                    m.consent(self.db, "preview_issues", self.line, 101, sid), False
+                )
+
+    def test_issue_writer_requires_session_and_serializes_preview(self):
+        import io
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        with TemporaryDirectory() as d, patch("live.plan_issues.sync") as sync:
+            factory = m.Factory(Path(d).resolve(), None, None)
+            self.addCleanup(factory.db.close)
+            args = {
+                "repository": "lucamarchiol/sample",
+                "revision": "rev",
+                "plan_id": "plan",
+            }
+
+            def invoke(op, **extra):
+                raw = m.encode([op, dict(args, **extra)]) + "\n"
+                return m.handle("writer", io.BytesIO(raw.encode()), factory)
+
+            with self.assertRaisesRegex(TypeError, "session_id"):
+                invoke("publish_issues")
+            for sid in (None, "", " ", "x\x00", "x\n", True, 1, [], "x" * 257):
+                with self.subTest(sid=sid), self.assertRaises(ValueError):
+                    invoke("publish_issues", session_id=sid)
+            sync.assert_not_called()
+            invoke("publish_issues", session_id="desktop-A")
+            sync.assert_called_once_with(
+                factory, *args.values(), publish=True, session_id="desktop-A"
+            )
+            with patch.object(m.fcntl, "flock", wraps=m.fcntl.flock) as lock:
+                invoke("preview_issues")
+                lock.assert_called_once()
+                self.assertEqual(
+                    lock.call_args.args[1], m.fcntl.LOCK_EX | m.fcntl.LOCK_NB
+                )
+
+    def test_issue_confirmation_uses_latest_user_in_calling_session(self):
+        self.issue_offer()
+        self.db.executescript("""
+            update sessions set profile_name='orchestrator';
+            insert into sessions values('desktop-B','local','desktop','orchestrator');
+            insert into messages select id+3,'desktop-B',role,content,101,tool_name
+                from messages where session_id='desktop-A';
+        """)
+
+        def check(sid):
+            return m.consent(self.db, "preview_issues", self.line, 102, session_id=sid)
+
+        self.assertEqual(check("desktop-A"), 3)
+        self.assertEqual(check("desktop-B"), 6)
+        self.db.execute(
+            "insert into messages values(7,'desktop-A','user','no',102,null)"
+        )
+        self.assertIs(check("desktop-A"), False)
+        self.assertEqual(check("desktop-B"), 6)
+
+    def test_issue_reader_wire(self):
+        import io
+        import socket
+        from concurrent.futures import ThreadPoolExecutor
+        from contextlib import closing
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        self.issue_offer()
+        self.db.execute("update sessions set profile_name='orchestrator'")
+        self.db.commit()
+        with TemporaryDirectory() as d:
+            path = Path(d) / "orchestrator/state.db"
+            path.parent.mkdir()
+            with closing(sqlite3.connect(path)) as db:
+                self.db.backup(db)
+
+            def serve(sock):
+                with sock, sock.makefile("rb") as stream:
+                    result = m.handle("reader", stream)
+                    sock.sendall((m.encode(result) + "\n").encode())
+
+            with (
+                patch.object(m, "DB", Path(d) / "software-architect/state.db"),
+                patch.object(m.time, "time", return_value=101),
+                ThreadPoolExecutor(1) as pool,
+            ):
+                legacy = m.encode(["preview_issues", self.line]) + "\n"
+                self.assertEqual(
+                    m.handle("reader", io.BytesIO(legacy.encode())), {"id": False}
+                )
+                for sid, expected in (("desktop-A", 3), ("desktop-B", False)):
+                    client, server = socket.socketpair()
+                    server.settimeout(3)
+                    with (
+                        client,
+                        patch.object(socket.socket, "connect"),
+                        patch.object(socket, "socket", return_value=client),
+                    ):
+                        worker = pool.submit(serve, server)
+                        result = m.ask_reader(
+                            "preview_issues", self.line, session_id=sid
+                        )
+                    worker.result()
+                    self.assertEqual(result, expected)
+
+    def test_issue_confirmation_is_bound_to_desktop_orchestrator(self):
+        line = self.line
+        self.issue_offer()
+
+        def check(now=101):
+            return m.consent(
+                self.db, "preview_issues", line, now, session_id="desktop-A"
+            )
+
+        self.assertFalse(check())
+        self.db.execute("update sessions set profile_name='orchestrator'")
+        self.assertEqual(check(), 3)
+        self.assertFalse(self.check_line("save_design"))
+        with self.assertRaisesRegex(ValueError, "confirmation_expired"):
+            check(1001)
+        for sql in [
+            "update sessions set created_source='cron'",
+            "update messages set session_id='desktop-B' where id=1",
+            "update messages set content='no' where id=2",
+            "update messages set content='other' where id=3",
+        ]:
+            self.db.execute("savepoint guard")
+            self.db.execute(sql)
+            self.assertFalse(check())
+            self.db.execute("rollback to guard")
+        for bad in [{}, {"state": "rejected"}]:
+            self.desktop("preview_issues", json.dumps(dict(bad, confirmation=line)))
+            with self.assertRaisesRegex(ValueError, "receipt_unreadable"):
+                check()
+
     def test_binding(self):
         self.assertEqual(self.check_line(), 3)
         self.assertFalse(self.check_line("approve_design"))

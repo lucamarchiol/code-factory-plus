@@ -2,16 +2,28 @@
 
 import base64
 import hashlib
+import json
 import os
 import sys
 import unittest
+from http.client import IncompleteRead, RemoteDisconnected
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from live import project_github as gh
 
 REPO = "lucamarchiol/Example"
 URL = "/repos/" + REPO
+ISSUES = URL + "/issues?state=all&sort=created&direction=asc&per_page=100&page="
+BLOCKED_BY = "/issues/9/dependencies/blocked_by"
+ISSUE = {
+    "repository_url": "https://api.github.com" + URL,
+    "id": 81,
+    "number": 9,
+    "title": "Attività",
+    "body": "Corpo",
+    "state": "open",
+}
 ACCOUNT = {"login": "lucamarchiol", "id": 41}
 BASE = "1" * 40
 
@@ -68,6 +80,9 @@ class GitHub(unittest.TestCase):
             "owner": ACCOUNT,
             "default_branch": "main",
             "description": "Progetto",
+            "has_issues": True,
+            "archived": False,
+            "disabled": False,
         }
         self.install = {
             "id": 19,
@@ -90,6 +105,8 @@ class GitHub(unittest.TestCase):
     def request(self, token, method, path, body=None, status=200):
         self.requests.append((method, path, body))
         if (method, path) in self.routes:
+            if method == "POST" and path.startswith(URL + "/issues"):
+                self.assertEqual((token, status), ("scoped", 201))
             reply = self.routes[method, path]
             return reply(body) if callable(reply) else reply
         if path.startswith("/app/"):
@@ -118,6 +135,265 @@ class GitHub(unittest.TestCase):
                 "object": {"type": "commit", "sha": self.refs[branch]},
             }
         self.fail((method, path, status))
+
+    def test_issue_session_checks_on_entry_and_rechecks_live_target(self):
+        with self.assertRaises(ValueError), gh.issue_session(RECEIPT, HEAD):
+            self.fail("stale head")
+        self.assertEqual(self.requests[-1], ("DELETE", "/installation/token", None))
+        with gh.issue_session(RECEIPT, BASE) as session:
+            self.assertEqual(
+                self.grants[-1],
+                {
+                    "repository_ids": [22],
+                    "permissions": {"contents": "read", "issues": "read"},
+                },
+            )
+            for change in (
+                {"id": 23},
+                {"full_name": REPO.lower()},
+                {"private": True},
+                {"has_issues": 1},
+                {"archived": True},
+                {"disabled": None},
+            ):
+                with (
+                    self.subTest(change=change),
+                    patch.dict(self.repo, change),
+                    self.assertRaises(ValueError),
+                ):
+                    session.check()
+            self.refs["main"] = HEAD
+            with self.assertRaises(ValueError):
+                session.check()
+        self.assertEqual(self.requests[-1], ("DELETE", "/installation/token", None))
+        with self.assertRaises(ValueError):
+            session.check()
+        self.assertEqual(self.requests[-1], ("DELETE", "/installation/token", None))
+
+    def test_unknown_issue_needs_proven_app_authorship(self):
+        app = {"id": 27, "slug": "factory-test"}
+        user = {"type": "Bot", "login": "factory-test[bot]"}
+        row = dict(ISSUE, user=user, performed_via_github_app=app)
+        self.install["app_slug"] = "factory-test"
+        with gh.issue_session(RECEIPT, BASE) as session:
+            self.assertTrue(session.authored_by_app(row))
+            for change in (
+                {"user": None},
+                {"user": []},
+                {"user": dict(user, type="User")},
+                {"user": dict(user, login="other[bot]")},
+                {"performed_via_github_app": None},
+                {"performed_via_github_app": {}},
+                {"performed_via_github_app": dict(app, id=27.0)},
+                {"performed_via_github_app": dict(app, id=28)},
+                {
+                    "performed_via_github_app": dict(app, slug="other"),
+                    "user": dict(user, login="other[bot]"),
+                },
+            ):
+                with self.subTest(change=change):
+                    self.assertIs(session.authored_by_app(row | change), False)
+            self.assertIs(session.authored_by_app(ISSUE), False)
+        del self.install["app_slug"]
+        with gh.issue_session(RECEIPT, BASE) as session:
+            self.assertIs(session.authored_by_app(row), False)
+        self.assertFalse(self.writes())
+
+    def test_issue_pages_keep_closed_and_raw_content_but_not_pulls(self):
+        closed = dict(ISSUE, id=82, number=10, state="closed", body=None)
+        self.routes["GET", ISSUES + "1"] = ([ISSUE, dict(ISSUE, pull_request={})], True)
+        self.routes["GET", ISSUES + "2"] = ([closed], False)
+        with gh.issue_session(RECEIPT, BASE) as session:
+            self.assertEqual(list(session.issues()), [ISSUE, closed])
+            for bad in (
+                ([None], False),
+                ([dict(ISSUE, id=True)], False),
+                ([ISSUE] * 101, False),
+                ([], 0),
+                ([], True),
+                {},
+            ):
+                self.routes["GET", ISSUES + "1"] = bad
+                with self.assertRaises(ValueError):
+                    list(session.issues())
+
+    def test_issue_lookup_requires_exact_scope_number_and_type(self):
+        path = URL + "/issues/9"
+        self.routes["GET", path] = ISSUE
+        with gh.issue_session(RECEIPT, BASE) as session:
+            self.assertEqual(session.get_issue(9), ISSUE)
+            for change in (
+                {"repository_url": ISSUE["repository_url"] + "2"},
+                {"url": ISSUE["repository_url"] + "/issues/10"},
+                {"html_url": "https://github.com/other/Example/issues/9"},
+                {"number": 10},
+                {"number": True},
+                {"id": 0},
+                {"pull_request": {}},
+                {"body": False},
+                {"state": "unknown"},
+                {"title": None},
+            ):
+                reply = Mock(return_value=ISSUE | change)
+                self.routes["GET", path] = reply
+                with (
+                    self.subTest(change=change),
+                    self.assertRaises(ValueError) as error,
+                ):
+                    session.get_issue(9)
+                self.assertIs(type(error.exception), ValueError)
+                reply.assert_called_once()
+            for bad in (True, 0, -1, "9"):
+                with self.assertRaises(ValueError):
+                    session.get_issue(bad)
+
+    def test_paginated_native_blockers_are_local_issues(self):
+        path = URL + BLOCKED_BY + "?per_page=100&page="
+        first = dict(ISSUE, id=43, number=1)
+        last = dict(ISSUE, id=48, number=2)
+        self.routes["GET", path + "1"] = ([first], True)
+        self.routes["GET", path + "2"] = ([last], False)
+        with gh.issue_session(RECEIPT, BASE) as session:
+            self.assertEqual(list(session.blockers(9)), [first, last])
+            # A local match on page 1 must not hide an unverifiable cross-repo edge.
+            for change in (
+                {"repository_url": "https://api.github.com/repos/other/project"},
+                {"pull_request": {}},
+            ):
+                self.routes["GET", path + "2"] = ([last | change], False)
+                with self.assertRaises(ValueError):
+                    list(session.blockers(9))
+            with self.assertRaises(ValueError):
+                list(session.blockers(True))
+
+    def test_blockers_yield_verified_row_before_invalid_row_on_same_page(self):
+        path = URL + BLOCKED_BY + "?per_page=100&page=1"
+        first = dict(ISSUE, id=43, number=1)
+        external = dict(
+            ISSUE, repository_url="https://api.github.com/repos/other/project"
+        )
+        with gh.issue_session(RECEIPT, BASE) as session:
+            for invalid in (external, {}):
+                with self.subTest(invalid=invalid):
+                    reply = Mock(return_value=([first, invalid], False))
+                    self.routes["GET", path] = reply
+                    blockers = session.blockers(9)
+                    self.assertEqual(next(blockers), first)
+                    with self.assertRaisesRegex(
+                        ValueError, "^GitHub verification failed$"
+                    ):
+                        next(blockers)
+                    reply.assert_called_once()
+
+    def test_create_issue_only_in_write_scope_with_title_and_body(self):
+        self.routes["POST", URL + "/issues"] = ISSUE
+        with gh.issue_session(RECEIPT, BASE) as session, self.assertRaises(ValueError):
+            session.create_issue("Attività", "Corpo")
+        with gh.issue_session(RECEIPT, BASE, write=True) as session:
+            self.assertEqual(
+                self.grants[-1],
+                {
+                    "repository_ids": [22],
+                    "permissions": {"contents": "read", "issues": "write"},
+                },
+            )
+            self.assertEqual(session.create_issue("Attività", "Corpo"), ISSUE)
+        with self.assertRaises(ValueError):
+            session.create_issue("Attività", "Corpo")
+        self.assertEqual(
+            self.writes(), [("POST", "/issues", {"title": "Attività", "body": "Corpo"})]
+        )
+
+    def test_native_block_posts_only_positive_issue_id_in_write_scope(self):
+        self.routes["POST", URL + BLOCKED_BY] = ISSUE
+        with gh.issue_session(RECEIPT, BASE) as session, self.assertRaises(ValueError):
+            session.block(9, 43)
+        with gh.issue_session(RECEIPT, BASE, write=True) as session:
+            for bad in (True, 0, -1, "9"):
+                with self.assertRaises(ValueError):
+                    session.block(bad, 43)
+                with self.assertRaises(ValueError):
+                    session.block(9, bad)
+            session.block(9, 43)
+        self.assertEqual(self.writes(), [("POST", BLOCKED_BY, {"issue_id": 43})])
+
+    def test_issue_grant_rejects_malformed_scope_before_use(self):
+        for change, head, write in (
+            ({"repository_id": True}, BASE, False),
+            ({"private": 0}, BASE, False),
+            ({"branch": "../main"}, BASE, False),
+            ({}, "short", False),
+            ({}, BASE, 1),
+        ):
+            with (
+                self.assertRaises(ValueError),
+                gh.issue_session(RECEIPT | change, head, write=write),
+            ):
+                self.fail("invalid arguments")
+        self.assertFalse(self.requests)
+        for change in ({"repository_id": 23}, {"private": True}):
+            with (
+                self.assertRaises(ValueError),
+                gh.issue_session(RECEIPT | change, BASE),
+            ):
+                self.fail("wrong scope")
+            self.assertEqual(self.requests[-1][:2], ("DELETE", "/installation/token"))
+
+    @patch.object(gh.time, "sleep")
+    def test_issue_retries_only_the_interrupted_get(self, sleep):
+        def replies(path, *values):
+            self.routes["GET", path] = Mock(side_effect=values)
+
+        ref = {"ref": "refs/heads/main", "object": {"type": "commit", "sha": BASE}}
+        blocker = URL + BLOCKED_BY + "?per_page=100&page=1"
+        replies("/app/installations/19", TimeoutError, self.install)
+        replies(URL + "/git/ref/heads/main", ref, RemoteDisconnected("lost"), ref)
+        replies(ISSUES + "1", ([ISSUE], True))
+        replies(ISSUES + "2", IncompleteRead(b"["), ([], False))
+        replies(URL + "/issues/9", TimeoutError, ConnectionResetError, ISSUE)
+        replies(blocker, json.JSONDecodeError("Expecting value", "[", 1), ([], False))
+        with gh.issue_session(RECEIPT, BASE) as session:
+            session.check()
+            self.assertEqual(list(session.issues()), [ISSUE])
+            self.assertEqual(session.get_issue(9), ISSUE)
+            self.assertEqual(list(session.blockers(9)), [])
+        self.assertEqual(self.requests.count(("GET", URL, None)), 2)
+        self.assertEqual(self.requests.count(("GET", ISSUES + "1", None)), 1)
+        self.assertEqual(len(self.grants), 1)
+        self.assertEqual(sleep.call_count, 6)
+
+    @patch.object(gh.time, "sleep")
+    def test_issue_entry_exhaustion_preserves_interruption_and_revokes(self, sleep):
+        self.routes["GET", URL] = fail = Mock(side_effect=TimeoutError("untrusted"))
+        with (
+            self.assertRaisesRegex(gh.IssueInterrupted, "^GitHub verification failed$"),
+            gh.issue_session(RECEIPT, BASE),
+        ):
+            self.fail("unverified target")
+        self.assertEqual((fail.call_count, sleep.call_count), (3, 2))
+        self.assertEqual(self.requests[-1][:2], ("DELETE", "/installation/token"))
+        with self.assertRaises(ValueError) as error:
+            gh.inspect_project(REPO, view="issues")
+        self.assertIs(type(error.exception), ValueError)
+        self.assertEqual(fail.call_count, 4)
+
+    def test_issue_write_failure_is_not_retried_and_revokes_grant(self):
+        for path in ("/issues", BLOCKED_BY):
+            self.requests.clear()
+            lost = TimeoutError("untrusted response")
+            self.routes["POST", URL + path] = Mock(side_effect=lost)
+            with (
+                self.assertRaisesRegex(
+                    gh.IssueInterrupted, "^GitHub verification failed$"
+                ),
+                gh.issue_session(RECEIPT, BASE, write=True) as session,
+            ):
+                if path == BLOCKED_BY:
+                    session.block(9, 43)
+                else:
+                    session.create_issue("Attività", "Corpo")
+            self.assertEqual(len(self.writes()), 1)
+            self.assertEqual(self.requests[-1][:2], ("DELETE", "/installation/token"))
 
     def test_scoped_inspection(self):
         result = gh.inspect_project(REPO, commit=BASE)
@@ -649,10 +925,11 @@ class GitHub(unittest.TestCase):
         scope = {"total_count": 1, "repositories": [self.repo]}
         self.routes["GET", "/installation/repositories?per_page=2"] = scope
         self.assertEqual(gh.inspect_project(REPO)["repository_id"], 22)
-        scope["total_count"] = 2
-        with self.assertRaises(ValueError):
-            gh.inspect_project(REPO)
-        self.assertEqual(self.requests[-1][:2], ("DELETE", "/installation/token"))
+        for count in (2, True):
+            scope["total_count"] = count
+            with self.assertRaises(ValueError):
+                gh.inspect_project(REPO)
+            self.assertEqual(self.requests[-1][:2], ("DELETE", "/installation/token"))
 
     def test_nested_and_sensitive_paths(self):
         self.routes["GET", URL + "/git/commits/" + BASE] = commit(BASE, ROOT)
@@ -667,9 +944,53 @@ class GitHub(unittest.TestCase):
 
 
 class Transport(unittest.TestCase):
-    def test_unavailable_repository_not_permission_to_create(self):
-        import json
+    @patch.object(gh.time, "sleep")
+    @patch.object(gh, "HTTPSConnection")
+    def test_issue_transport_retries_only_safe_interrupted_gets(self, connect, sleep):
+        conn = connect.return_value
+        response = conn.getresponse.return_value
+        for status, raw, headers, interrupted in (
+            (502, b"", {}, True),
+            (503, b"", {}, True),
+            (504, b"", {}, True),
+            (503, b"", {"Retry-After": "5"}, False),
+            (502, b"", {"X-RateLimit-Remaining": "0"}, False),
+            (401, b"", {}, False),
+            (403, b"", {}, False),
+            (429, b"", {}, False),
+            (422, b"", {}, False),
+            (None, b'{"id":', {}, True),
+            (None, b'{"title":"lost', {}, True),
+            (None, b'{"body":nu', {}, True),
+            (None, b'{"title":"\xc3', {}, True),
+            (None, b'{"title":"\\u00', {}, True),
+            (None, b'{"title":"\\ux', {}, False),
+            (None, b"{}", {"Content-Length": "10"}, True),
+            (None, b"[", {"X-RateLimit-Remaining": "0"}, False),
+            (None, b'{"id":}', {}, False),
+            (None, b"not JSON", {}, False),
+            (None, b"[]!", {}, False),
+        ):
+            for method, code in (("GET", 200), ("POST", 201)):
+                with self.subTest(
+                    status=status, raw=raw, headers=headers, method=method
+                ):
+                    conn.reset_mock()
+                    response.status = status or code
+                    response.read.return_value = raw
+                    response.getheader.side_effect = headers.get
+                    with self.assertRaises(ValueError) as error:
+                        gh._issue_request(
+                            "placeholder", method, URL + "/issues", None, code
+                        )
+                    self.assertEqual(
+                        isinstance(error.exception, gh.IssueInterrupted), interrupted
+                    )
+                    attempts = 3 if interrupted and method == "GET" else 1
+                    self.assertEqual(conn.request.call_count, attempts)
+                    self.assertEqual(conn.close.call_count, attempts)
 
+    def test_unavailable_repository_not_permission_to_create(self):
         install = {"id": 19, "app_id": 27, "account": ACCOUNT, "suspended_at": None}
         with (
             patch.dict(os.environ, CF_APP_ID="27", CF_INSTALLATION_ID="19"),
@@ -681,7 +1002,9 @@ class Transport(unittest.TestCase):
                 conn.reset_mock()
                 conn.getresponse.side_effect = [
                     SimpleNamespace(
-                        status=200, read=lambda _: json.dumps(install).encode()
+                        status=200,
+                        read=lambda _: json.dumps(install).encode(),
+                        getheader={}.get,
                     ),
                     SimpleNamespace(status=code),
                 ]
@@ -716,7 +1039,9 @@ class Transport(unittest.TestCase):
             conn = connect.return_value
             response = conn.getresponse.return_value
             response.status = 200
-            response.getheader.return_value = '<https://invalid.invalid/>; rel="next"'
+            response.getheader.side_effect = {
+                "Link": '<https://invalid.invalid/>; rel="next"'
+            }.get
             response.read.return_value = b"[]"
             self.assertEqual(gh._request("placeholder", "GET", URL), ([], True))
             connect.assert_called_once_with("api.github.com", timeout=12)

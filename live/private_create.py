@@ -91,6 +91,14 @@ class Factory:
             publication TEXT, approved_commit TEXT, consent_id INTEGER, previous_revision TEXT)""")
         self.db.execute("""CREATE TABLE IF NOT EXISTS approval_history(
             revision TEXT NOT NULL, approved_commit TEXT NOT NULL, consent_id INTEGER PRIMARY KEY)""")
+        self.db.execute("""CREATE TABLE IF NOT EXISTS issue_consents(
+            message INTEGER PRIMARY KEY, offer TEXT NOT NULL)""")
+        self.db.execute("""CREATE TABLE IF NOT EXISTS issue_effects(
+            scope TEXT, effect TEXT, nonce TEXT NOT NULL, receipt TEXT,
+            message INTEGER NOT NULL, PRIMARY KEY(scope,effect))""")
+        # Issue IDs are global on GitHub. Boolean edge receipts have no ID.
+        self.db.execute("""CREATE UNIQUE INDEX IF NOT EXISTS one_task_per_github_issue
+            ON issue_effects(json_extract(receipt, '$.id'))""")
         self.db.execute("""CREATE TABLE IF NOT EXISTS renewal_offers(
             revision TEXT PRIMARY KEY, prior_consent INTEGER NOT NULL, tip TEXT NOT NULL)""")
 
@@ -344,6 +352,19 @@ class Factory:
             self.root / "plans", repository, revision, commit, breakdown, tasks
         )
 
+    def preview_issues(self, repository, revision, plan_id):
+        from live.plan_issues import sync
+
+        return sync(self, repository, revision, plan_id, publish=False)
+
+    def publish_issues(self, repository, revision, plan_id, session_id):
+        require(_valid_session_id(session_id), "invalid session")
+        from live.plan_issues import sync
+
+        return sync(
+            self, repository, revision, plan_id, publish=True, session_id=session_id
+        )
+
     def read_plan(self, repository, revision, plan_id=""):
         row = self._row(repository, revision)
         require(row["state"] in ("approved", "superseded"), "no approved design")
@@ -404,7 +425,9 @@ def _receipt(content, name):
         not re.search(r"</?untrusted_tool_result\b", encode(result), re.IGNORECASE),
         "receipt_unreadable",
     )
-    if "state" in result:
+    if name == "mcp__factory__preview_issues":
+        require(result.get("state") == "preview", "receipt_unreadable")
+    elif "state" in result:
         offer_states = {
             "mcp__factory__save_design": ("draft",),
             "mcp__factory__approve_design": ("published", "approved"),
@@ -413,13 +436,33 @@ def _receipt(content, name):
     return result
 
 
-def consent(db, op, line, now):
-    if op not in ("save_design", "approve_design"):
+def _valid_session_id(value):
+    return (
+        type(value) is str
+        and 0 < len(value) <= 256
+        and value.isprintable()
+        and " " not in value
+    )
+
+
+def consent(db, op, line, now, session_id=None):
+    if op not in ("save_design", "approve_design", "preview_issues"):
         return False
-    msg = db.execute("""SELECT m.id,m.session_id,m.content,m.timestamp FROM messages m
+    if op == "preview_issues":
+        if not _valid_session_id(session_id):
+            return False
+        profile = "orchestrator"
+    else:
+        profile = "software-architect"
+        session_id = None
+    msg = db.execute(
+        """SELECT m.id,m.session_id,m.content,m.timestamp FROM messages m
         JOIN sessions s ON m.session_id=s.id WHERE m.role='user' AND s.source='local'
-        AND s.created_source='desktop' AND s.profile_name='software-architect'
-        ORDER BY m.id DESC LIMIT 1""").fetchone()
+        AND s.created_source='desktop' AND s.profile_name=?
+        AND (? IS NULL OR m.session_id=? COLLATE BINARY)
+        ORDER BY m.id DESC LIMIT 1""",
+        (profile, session_id, session_id),
+    ).fetchone()
     if not msg or msg[2].strip() != line or now < msg[3]:
         return False
     require(now - msg[3] <= 900, "confirmation_expired")
@@ -452,6 +495,7 @@ def consent(db, op, line, now):
         elif role == "tool" and name in (
             "mcp__factory__save_design",
             "mcp__factory__approve_design",
+            "mcp__factory__preview_issues",
         ):
             if found_tool or name != "mcp__factory__" + op or ts > msg[3]:
                 return False
@@ -473,15 +517,22 @@ ACTIONS = {
     "approve_design",
     "plan_tasks",
     "read_plan",
+    "preview_issues",
+    "publish_issues",
 }
 
 
-def ask_reader(op, line):
+def ask_reader(op, line, session_id=None):
+    request = [op, line]
+    if op == "preview_issues":
+        if not _valid_session_id(session_id):
+            return False
+        request.append(session_id)
     try:
         with socket.socket(socket.AF_UNIX) as s:
             s.settimeout(10)
             s.connect("/run/cf-spec.sock")
-            s.sendall(encode([op, line]).encode() + b"\n")
+            s.sendall(encode(request).encode() + b"\n")
             with s.makefile("rb") as stream:
                 raw = stream.readline(2048)
                 require(raw.endswith(b"\n"), "reader")
@@ -506,10 +557,21 @@ def ask_reader(op, line):
 def handle(mode, stream, factory=None):
     raw = stream.readline(1000001 if mode == "writer" else 4096)
     require(raw.endswith(b"\n"), "invalid request")
-    op, args = json.loads(raw)
+    request = json.loads(raw)
+    require(isinstance(request, list), "invalid request")
     if mode == "reader":
-        with closing(sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)) as db:
-            return {"id": consent(db, op, args, time.time())}
+        op, line, *extra = request
+        source, session_id = DB, None
+        if op == "preview_issues":
+            if len(extra) != 1 or not _valid_session_id(extra[0]):
+                return {"id": False}
+            session_id = extra[0]
+            source = DB.parent.parent / "orchestrator/state.db"
+        else:
+            require(not extra, "invalid request")
+        with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as db:
+            return {"id": consent(db, op, line, time.time(), session_id=session_id)}
+    op, args = request
     require(mode == "writer" and op in ACTIONS and isinstance(args, dict), "operation")
     # Readers may overlap. Only one mutation across all socket instances can
     # validate state, check consent and commit an effect at a time.
