@@ -2,7 +2,7 @@
 
 Adapted from `mattpocock/skills` · `skills/engineering/triage/AGENT-BRIEF.md` · Copyright (c) 2026 Matt Pocock · MIT (see enclosing LICENSE).
 
-Use the brief as the GitHub issue body. The approved specification is authoritative. Record the approved revision, stable feature key, source criteria, exclusions, true blockers, required checks and feature documentation. Never use a label to bypass admission. For a correction keep the same issue and PR, describe the gap against the current diff and link the failed revision. Examples are writing examples, not permissions to act.
+Use this as a writing example for a self-contained task in the saved plan. Do not create or update issues, post comments or start work. Reuse an existing issue identity if applicable. Bind the requirements, boundaries and proof to the approved revision. The current schema is in to-tickets.
 
 ## Principles
 

@@ -13,6 +13,9 @@ if __name__ == "__main__":
     ):
         raise SystemExit("release")
     sys.path.insert(0, str(p))
-    from live.control import main
+    if sys.argv[1] in ("software-architect", "orchestrator"):
+        from live.control import main
+    else:
+        from live.execution_control import main
 
     main()

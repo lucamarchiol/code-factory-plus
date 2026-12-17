@@ -6,6 +6,6 @@ SocketUser=root
 SocketGroup=codefactory
 SocketMode=0660
 Accept=yes
-MaxConnections=1
+MaxConnections=16
 [Install]
 WantedBy=sockets.target

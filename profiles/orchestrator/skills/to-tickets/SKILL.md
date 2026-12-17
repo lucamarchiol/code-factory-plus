@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: "Scomponi una specifica approvata in issue integrabili."
+description: "Analizza il delta e salva un piano di task non eseguibile."
 license: MIT
 metadata:
   hermes:
@@ -11,17 +11,16 @@ metadata:
 
 # To Tickets · Code Factory +
 
-Plan one approved scope at a time. Use the project's language. Do not use this skill to implement features, operate a worker, or re-plan every time a check finishes. An existing issue being resumed belongs to `cf-flow`.
+Plan one approved scope at a time in the project language. Stop after the verified plan. No issue, card, code, PR, dispatch or development offer. A request for status is read-only.
 
-### 1. Gather context
+### 1. Technical-Engineering Breakdown
 
-Read the Architect handoff and the source specification at its **approved commit**, not a mutable branch tip. Verify the repository, approval for production, boundaries, unresolved items, acceptance criteria, checks and decisions. A conversation, a Wayfinder question or a draft is not an executable mandate. If the user asked only for a plan, stop before remote writes. Never create an issue just to hold the full specification.
+1. `read_design(repository)` lists revisions. Require an unambiguous exact revision with `approved_for_plan=true`; use `publication.repository_id`, `publication.branch` and `approved_commit`, never an assumed branch. `read_design(repository, revision, path)` reads one changed document. Consult `previous_revision`, the relevant prior text and `read_plan` when present. A missing file in a change set does not mean deletion.
+2. Use `inspect_project` on the same repository/branch/commit for summary, tree, files, issues and pulls; exhaust relevant pages, distinguish closed from integrated, check code, tests and human work. Report partial evidence (including inaccessible external boards), do not assume no work. Stop on identity or HEAD drift. Git differences guide inspection, they are not a backlog. Respect existing document paths. Use stable IDs where available, including changed parameters; distinguish replaced behavior from entirely new behavior. Do not revive superseded ADRs. For new projects, verify the starting tree too.
+3. Describe technical impact, affected components, interfaces, migration, compatibility, regression risks and proof. Include only relevant documents. Reuse existing issue IDs. For each requirement assign a state: `add`, `modify`, `remove` (only explicit removal), `covered`, `in_progress`, `out_of_scope` or `uncertain`, and give evidence/reason. No task for the last four. Missing prior work outside this change is not an implicit mandate. Return architectural gaps to Architect, scope changes to the owner. Never guess a shared decision.
 
-### 2. Explore the codebase selectively
+### 2. Task Decomposition
 
-Use the project glossary, relevant ADRs, interfaces and test conventions. Check only what affects the split. Compare existing issues (including closed ones), branches, PRs and cards with the desired behavior. Preserve existing issue identity when revising a plan. Never overwrite work in progress from a newer spec without reconciling its scope first.
-
-### 3. Draft vertical slices
 
 Break the work into **tracer bullet** tickets.
 
@@ -38,78 +37,16 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. If no batch can land green independently, revisit the boundary with the Architect. Do not invent a shared integration branch or waive checks.
 
-#### 3.5. Draft shared contracts
+### 3. Shared contracts and cut review
 
-A decision that spans more than one slice cannot belong to a single slice. Version it in `contracts.md` alongside the spec. Every slice that touches the contract must use it and cite its ID, never redefine it. Start from [templates/contracts.md](templates/contracts.md):
+Extract only binding cross-slice decisions from approved sources, not new technical choices. Use `procedure(name="to-tickets/templates/contracts.md")` for names and `procedure(name="to-tickets/templates/cut.md")` for the self-check. Store both inside the plan, not as writes to the project. Each affected task references contracts by ID. If two compliant implementations could disagree on a shared contract, refer that decision back to Architect.
 
-```markdown
-# Contratti — <progetto>
+Check every ordered pair: will the later task have to rework the earlier one? If yes, revise the split, merge tasks or make the contract explicit. Require zero expected rework before presenting the final plan. Explain merges, conflicts and cardinality; many slices warrant review, not an arbitrary limit. A real dependency is different from a scheduling conflict. Each task must have observable value or an independent demonstration. Verify coverage, avoid duplicate work and validate the dependency graph.
 
-## C-<NOME>
-<Una sola frase normativa che tutte le issue devono rispettare.>
-Nessuna issue ridefinisce questo contratto. Chi lo tocca lo cita per ID.
-```
+### 4. Persist and stop
 
-Examples, not requirements: a shared data schema (common fields, versioning, soft delete), a save/concurrency protocol (409, diff, reapply), a refresh protocol (polling, interval, focus, dirty forms), access and sessions, cross-cutting permissions, or the stack and architectural boundaries.
+Use `plan_tasks(repository, revision, commit, breakdown, tasks)` with the approved commit. All fields below are required. No run commands are executed. `verification` describes how to prove a result, not fabricated evidence.
 
-A feature, acceptance criterion or task is not a contract. If it has an acceptance criterion of its own, it belongs in an issue. Admit a contract only if it rules out alternative solutions to the shared decision: if two compliant issues could implement that point differently, it is not yet a contract.
-
-If the spec leaves a cross-slice decision open, ask the Architect one question before writing the issues. Do not open an issue for the question or decide it yourself.
-
-### 4. Validate the plan without an extra approval round
-
-For each candidate record title, what it delivers, acceptance IDs, true blockers, shared surfaces and a demonstration. Test the split:
-
-- Would the result be useful or verifiable in isolation on `dev`? If not, combine it with its consumer or design a compatible intermediate state.
-- If A landed tomorrow instead, could B still be implemented and tested today? If yes, do not impose an A → B dependency. Record a scheduling conflict separately if both touch a fragile shared contract.
-- Is every in-scope acceptance criterion accounted for? Assign a primary owner; list cross-feature regression checks explicitly. Identify any missing or unsourced behavior. No cycles, unresolved dependency identifiers or unapproved additions.
-- Can a new Coder session start from the issue and the referenced versioned documents? If not, improve the brief. If the task is too broad, split by behavior rather than by layer.
-
-Resolve granularity and ordering yourself. Auto/Full determines the Architect's interview style, not the Orchestrator's autonomy. A changed product goal goes to the person; an invalid technical premise goes to the Architect. Hold only the affected scope. Do not ask the user to confirm routine batches.
-
-#### 4.5. Cut review
-
-This section is a filter applied before §4 during execution.
-§4.5 runs before publishing; §4 runs during implementation.
-When both could apply, §4.5 wins. In particular:
-- a 'scheduling conflict over a shared fragile contract' (§4)
-  is superseded by writing the contract in §3.5;
-- an 'intermediate compatible state' (§4) is allowed only if
-  the interface it relies on is itself a contract in §3.5.
-
-Before publishing issues, write the cut review in `cut.md` alongside the spec, using [templates/cut.md](templates/cut.md). This is the Orchestrator's self-check, not client approval. If the review finds **any rework (> 0)**, do not publish or hand off the plan. Return to §3 and redo the split. If the spec cannot be split vertically, return it to the Architect.
-
-Rework means that slice N cannot be implemented without modifying code created by slice M. Merely depending on M is normal. If N has to change M's code, the split is horizontal even if it looks vertical.
-
-```markdown
-# Cut review — <progetto>
-
-## Forward-dependency
-Per ogni coppia (M, N) con M < N:
-«Implementare N richiede di modificare codice creato in M?» Sì/No.
-Se sì, fondi N con M oppure fai assorbire a M il contratto che N avrebbe ridefinito.
-In entrambi i casi N sparisce come issue separata.
-Rework atteso: X/N. Se > 0, il taglio è sbagliato.
-
-## Cardinalità
-Numero di issue: K.
-- Se K > 7: stai tagliando per strati o per settimane? Rifai il taglio.
-- Se K = 1: dichiara esplicitamente «il progetto è una sessione».
-
-## Fusioni
-<Coppie fuse e motivo di ogni fusione.>
-
-## Issue risultanti
-1. <Frase che un utente capisce>
-2. ...
-```
-
-### 5. Publish only authorized GitHub issues
-
-Before publishing, load `skill_view(name="cf-flow", file_path="references/intake.md")` for duplicate prevention and read-back. Use the adapted [agent brief](references/AGENT-BRIEF.md) via `skill_view(name="to-tickets", file_path="references/AGENT-BRIEF.md")` to write the issue body. The body is the operational brief; do not also post an identical comment. Do not duplicate the original spec.
-
-Publish in dependency order, using actual issue URLs for blockers. Prefer native dependencies when available; otherwise keep explicit links in the issue. If there is a parent product issue, link it without closing or repurposing it. Do not set automatic dispatch labels. Creating an issue never grants permission to start a worker.
-
-### 6. Handoff to `cf-flow`
-
-Return the approved revision, durable feature IDs, verified issue URLs, blockers and reasons, scheduling conflicts, uncovered criteria and the next eligible set. Record sequencing in the project's existing roadmap, if authorized. It is not a second board. If publication stopped midway, leave the verified subset and the remaining IDs so a fresh session can continue without duplicates. Do not dispatch from this skill.
+- `breakdown`: `scope` (text, including impacts and boundaries), `evidence` (nonempty list of source references), `changes` (list of `{id,state,reason}`), `contracts` (map of ID to rule; can be empty), `cut_review` (text with the actual pairwise check, conflicts, residual gaps and coverage).
+- `tasks`: list of `{id,title,delivers,requirements,contracts,depends_on,acceptance,verification,context}`. `id`, `title`, `delivers` and `verification` are text. The other fields are lists of strings: actionable change IDs, contract IDs, blocking task IDs, observable criteria and minimal context references respectively. Empty dependency and contract lists are fine. Do not force work when everything is covered. Preserve stable IDs across revisions without treating old plans as implementation evidence.
+- Reread `read_plan(repository, revision, plan_id)`; match the commit, evidence, scope, task IDs and dependencies. Report the plan ID, verified results and blockers. Never imply that a stored plan ran or ask for execution permission.

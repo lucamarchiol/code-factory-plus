@@ -5,10 +5,10 @@
 Rework atteso: <X>/<N>. Se > 0, il taglio è sbagliato.
 
 ## Cardinalità
-Numero di issue: <K>
+Numero di task: <K>
 
 ## Fusioni
 <Coppia> — <motivo>
 
-## Issue risultanti
+## Task risultanti
 1. <Frase che un utente capisce>

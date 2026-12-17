@@ -1,5 +1,5 @@
 [Unit]
-Description=Factory isolated private repository reader
+Description=Factory read-only Desktop confirmation check
 [Service]
 User=codefactory
 ProtectHome=read-only
@@ -14,7 +14,7 @@ PrivateDevices=yes
 PrivateTmp=yes
 NoNewPrivileges=yes
 CapabilityBoundingSet=
-RuntimeMaxSec=90
+RuntimeMaxSec=145
 TasksMax=8
 MemoryMax=160M
 UMask=0077

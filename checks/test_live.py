@@ -63,7 +63,7 @@ class NewIntake(unittest.TestCase):
     def test_control_replaces_pilot_not_a_fallback(self):
         from unittest.mock import patch
 
-        from live import control
+        from live import execution_control as control
 
         with (
             patch.object(a, "WORK", self.p),

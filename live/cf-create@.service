@@ -1,5 +1,5 @@
 [Unit]
-Description=Factory isolated private repository writer
+Description=Factory isolated project document and planning broker
 [Service]
 DynamicUser=yes
 User=cf-create
@@ -7,7 +7,8 @@ SupplementaryGroups=codefactory
 ProtectHome=yes
 StateDirectory=cf-create
 StateDirectoryMode=0700
-LoadCredential=delivery.pem:/srv/code-factory-plus/admin/github-pilot/keys/delivery.pem
+EnvironmentFile=/etc/code-factory/project-app.env
+LoadCredential=delivery.pem:/etc/code-factory/delivery.pem
 RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
 StandardInput=socket
 StandardOutput=socket
@@ -18,7 +19,7 @@ PrivateDevices=yes
 PrivateTmp=yes
 NoNewPrivileges=yes
 CapabilityBoundingSet=
-RuntimeMaxSec=90
+RuntimeMaxSec=145
 TasksMax=8
 MemoryMax=160M
 UMask=0077
