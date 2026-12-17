@@ -667,6 +667,40 @@ class GitHub(unittest.TestCase):
 
 
 class Transport(unittest.TestCase):
+    def test_unavailable_repository_not_permission_to_create(self):
+        import json
+
+        install = {"id": 19, "app_id": 27, "account": ACCOUNT, "suspended_at": None}
+        with (
+            patch.dict(os.environ, CF_APP_ID="27", CF_INSTALLATION_ID="19"),
+            patch.object(gh, "_sign", return_value="signed"),
+            patch.object(gh, "HTTPSConnection") as connect,
+        ):
+            conn = connect.return_value
+            for code in (404, 422):
+                conn.reset_mock()
+                conn.getresponse.side_effect = [
+                    SimpleNamespace(
+                        status=200, read=lambda _: json.dumps(install).encode()
+                    ),
+                    SimpleNamespace(status=code),
+                ]
+                with self.assertRaisesRegex(ValueError, "^repository_unavailable$"):
+                    gh.inspect_project(REPO)
+                self.assertEqual(
+                    [x.args[1] for x in conn.request.call_args_list],
+                    ["/app/installations/19", "/app/installations/19/access_tokens"],
+                )
+            conn.getresponse.side_effect = [SimpleNamespace(status=404)]
+            with self.assertRaisesRegex(ValueError, "^GitHub verification failed$"):
+                gh.inspect_project(REPO)
+            conn.getresponse.side_effect = [SimpleNamespace(status=404)]
+            with self.assertRaisesRegex(ValueError, "^repository_unavailable$"):
+                gh._request("placeholder", "GET", URL)
+            conn.getresponse.side_effect = [SimpleNamespace(status=404)]
+            with self.assertRaisesRegex(ValueError, "^GitHub verification failed$"):
+                gh._request("placeholder", "GET", URL + "/git/ref/heads/main")
+
     def test_credential_confined_to_systemd(self):
         with (
             patch.dict(os.environ, CREDENTIALS_DIRECTORY="/other/service"),

@@ -403,6 +403,25 @@ class Roles(unittest.TestCase):
             with self.assertRaises(ValueError):
                 planning_profile.configure(role, {}, "/opt/python", "a" * 40)
 
+    def test_stop_after_rejection(self):
+        root = Path(__file__).resolve().parents[1]
+        spec = (
+            root / "profiles/software-architect/skills/to-spec/SKILL.md"
+        ).read_text()
+        for reason in (
+            "confirmation_expired",
+            "confirmation_service_error",
+            "receipt_unreadable",
+            "repository_unavailable",
+        ):
+            self.assertIn(reason, spec)
+        for operation in (control.publish_design, control.approve_design):
+            self.assertIn("non ripetere", operation.__doc__.lower())
+        self.assertIn(
+            "non ripetere",
+            (root / "profiles/software-architect/SOUL.md").read_text().lower(),
+        )
+
     def test_policy(self):
         root = Path(__file__).resolve().parents[1]
         for path in [

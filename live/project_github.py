@@ -21,11 +21,17 @@ def _check(ok):
         raise ValueError("GitHub verification failed")
 
 
+class _RepositoryUnavailable(ValueError):
+    """The selected name cannot be looked up; absence is not established."""
+
+
 def _verified(func):
     @wraps(func)
     def call(*args, **kwargs):
         try:
             return func(*args, **kwargs)
+        except _RepositoryUnavailable:
+            raise ValueError("repository_unavailable") from None
         except (
             KeyError,
             TypeError,
@@ -98,6 +104,18 @@ def _request(token, method, path, body=None, status=200):
             method, path, None if body is None else json.dumps(body).encode(), headers
         )
         response = conn.getresponse()
+        if (
+            method == "GET"
+            and response.status == 404
+            and re.fullmatch(r"/repos/[^/]+/[^/]+", path)
+        ) or (
+            method == "POST"
+            and response.status in (404, 422)
+            and re.fullmatch(r"/app/installations/\d+/access_tokens", path)
+            and isinstance(body, dict)
+            and "repositories" in body
+        ):
+            raise _RepositoryUnavailable("repository_unavailable")
         _check(response.status == status)
         if status != 204:
             raw = response.read(8_000_001)

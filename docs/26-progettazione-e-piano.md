@@ -12,6 +12,10 @@ Questo ingresso termina alla **Technical-Engineering Breakdown e Task Decomposit
 
 Esempio: se `USR-04` passa da 30 a 120 minuti, `NOT-01` è nuovo e l’esportazione è già in una PR umana, verificare il parametro nel codice, i test e la PR. Pianificare soltanto la modifica e la novità se realmente mancanti, non il rifacimento degli utenti né un doppione dell’esportazione. Una lacuna estranea al mandato è una segnalazione.
 
+## Ricevute Desktop
+
+Il verificatore legge solo l’offerta del tool previsto nel turno corrispondente. Accetta JSON diretto o un solo blocco di protezione Hermes con origine e preambolo verificati, senza ricercare frammenti nel testo. Gli errori di formato e servizio sono distinti da risposta mancante o scaduta. Non ritentare automaticamente. Per una bozza non pubblicata si può ripresentare lo stesso materiale con `save_design` e chiedere una nuova conferma; mai riusare quella precedente. Il risultato `repository_unavailable` non è una prova di inesistenza, né un’autorizzazione alla creazione.
+
 ## Attivazione separata dal merge
 
 - Usare una release immutabile e verificata. `live/mcp_entry.py` separa i due profili dagli altri consumatori. `live/control.py` espone liste chiuse di operazioni; `live/planning_profile.py ROLE` simula la configurazione sul profilo Hermes corretto e `--apply` la applica soltanto in un intervento autorizzato. Non è un installatore. Non usare generatori storici per questi profili. Verificare che il dispatcher sia disabilitato. Gli altri processi già in esecuzione non vengono fermati da questo codice.
