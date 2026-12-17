@@ -490,6 +490,67 @@ class Roles(unittest.TestCase):
 
 
 class MCP(unittest.IsolatedAsyncioTestCase):
+    async def test_list_envelopes(self):
+        import json
+        import sys
+
+        try:
+            from mcp import ClientSession, StdioServerParameters
+            from mcp.client.stdio import stdio_client
+        except ImportError:
+            self.skipTest("MCP SDK not installed")
+        program = """
+import sys
+sys.path.insert(0,sys.argv[1])
+from live import control as c
+def call(op,args):
+    if args['repository']=='denied':return {'state':'rejected','reason':'repository'}
+    if args.get('plan_id'):return {'plan_id':args['plan_id']}
+    return [{'index':i} for i in range(int(args['repository']))]
+c.request=call
+c.serve(c.ORCH)
+"""
+        args = ["-I", "-B", "-c", program, str(Path(__file__).resolve().parents[1])]
+        async with (
+            stdio_client(
+                StdioServerParameters(command=sys.executable, args=args)
+            ) as channels,
+            ClientSession(*channels) as client,
+        ):
+            await client.initialize()
+
+            def content(response):
+                self.assertFalse(response.is_error)
+                self.assertEqual(len(response.content), 1)
+                item = response.content[0]
+                assert item.type == "text"
+                return json.loads(item.text)
+
+            for count in (0, 1, 3):
+                result = await client.call_tool(
+                    "read_plan", {"repository": str(count), "revision": "a" * 64}
+                )
+                self.assertEqual(
+                    content(result),
+                    {"plans": [{"index": i} for i in range(count)], "total": count},
+                )
+                designs = await client.call_tool(
+                    "read_design", {"repository": str(count)}
+                )
+                self.assertEqual(
+                    content(designs),
+                    {"revisions": [{"index": i} for i in range(count)], "total": count},
+                )
+            args = {"repository": "1", "revision": "a" * 64, "plan_id": "b" * 64}
+            detail = await client.call_tool("read_plan", args)
+            self.assertEqual(content(detail), {"plan_id": args["plan_id"]})
+            denied = await client.call_tool(
+                "read_plan", {"repository": "denied", "revision": "a" * 64}
+            )
+            self.assertEqual(
+                content(denied), {"state": "rejected", "reason": "repository"}
+            )
+
     async def test_real_clients(self):
         import json
         import sys

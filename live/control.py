@@ -76,12 +76,25 @@ def request(operation, params):
     data = json.dumps([operation, params], ensure_ascii=False).encode() + b"\n"
     if len(data) > 1000000:
         raise ValueError("request too large; keep documents separate")
-    with socket.socket(socket.AF_UNIX) as s:
-        s.settimeout(150)
-        s.connect("/run/cf-create.sock")
-        s.sendall(data)
-        with s.makefile("rb") as stream:
-            return json.loads(stream.readline(4000000))
+    try:
+        with socket.socket(socket.AF_UNIX) as s:
+            s.settimeout(150)
+            s.connect("/run/cf-create.sock")
+            s.sendall(data)
+            with s.makefile("rb") as stream:
+                raw = stream.readline(4000000)
+        if raw.endswith(b"\n"):
+            result = json.loads(raw)
+            if isinstance(result, dict) or (
+                operation in ("read_plan", "read_design") and isinstance(result, list)
+            ):
+                return result
+    except (OSError, ValueError):
+        pass
+    if operation in ("read_plan", "read_design", "inspect_project"):
+        return {"state": "unavailable", "reason": "broker_unavailable"}
+    # Failure may follow an effective write. Never reconnect and replay.
+    return {"state": "reconcile_required", "reason": "outcome_unknown"}
 
 
 def status():
@@ -107,8 +120,11 @@ def inspect_project(
 
 
 def read_design(repository: str, revision: str = "", path: str = ""):
-    """Indice revisioni; con revisione restituisce indice documenti e stato, con path un solo testo."""
-    return request("read_design", locals())
+    """Senza revisione: {revisions, total}. Con revisione: documenti e stato, con path un solo testo."""
+    result = request("read_design", locals())
+    if isinstance(result, list):
+        return {"revisions": result, "total": len(result)}
+    return result
 
 
 def save_design(
@@ -142,8 +158,11 @@ def plan_tasks(
 
 
 def read_plan(repository: str, revision: str, plan_id: str = ""):
-    """Rileggi piani della revisione o il piano esatto. Non esegue nulla."""
-    return request("read_plan", locals())
+    """Senza ID: {plans, total} anche per zero piani. Con ID: piano esatto. Non esegue nulla."""
+    result = request("read_plan", locals())
+    if isinstance(result, list):
+        return {"plans": result, "total": len(result)}
+    return result
 
 
 def tools(role):

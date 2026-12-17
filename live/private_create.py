@@ -1,7 +1,9 @@
 """One socket request per process. Only this broker owns drafts and receipts."""
 
+import fcntl
 import hashlib
 import json
+import os
 import re
 import socket
 import sqlite3
@@ -509,7 +511,23 @@ def handle(mode, stream, factory=None):
         with closing(sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)) as db:
             return {"id": consent(db, op, args, time.time())}
     require(mode == "writer" and op in ACTIONS and isinstance(args, dict), "operation")
-    return getattr(factory, op)(**args)
+    # Readers may overlap. Only one mutation across all socket instances can
+    # validate state, check consent and commit an effect at a time.
+    if op in ("read_design", "read_plan", "inspect_project"):
+        return getattr(factory, op)(**args)
+    fd = os.open(factory.root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        deadline = time.monotonic() + 12
+        while time.monotonic() < deadline:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                time.sleep(0.05)
+                continue
+            return getattr(factory, op)(**args)
+        raise ValueError("broker_busy")
+    finally:
+        os.close(fd)
 
 
 def state_root(state):
