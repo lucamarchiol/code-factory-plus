@@ -1,4 +1,8 @@
-# Orchestrator · dalla specifica all’integrazione
+# Orchestrator · dalla revisione al piano
+
+Per la fase attiva vedi [procedura](skills/to-tickets/SKILL.md), [istruzioni di ruolo](SOUL.md) e [contratto](../../docs/26-progettazione-e-piano.md). L’unico risultato persistente del ruolo è un piano privato e rileggibile, mai un incarico eseguibile. Il repository, il ramo e il commit provengono dalla revisione approvata. Non pubblicare issue o modifiche al progetto.
+
+## Riferimento storico per le fasi successive (non attive)
 
 [Permessi e ricerca nativa/API](../../docs/09-strumenti-e-permessi.md) · [Catalogo fisso](../../docs/10-cataloghi.md)
 

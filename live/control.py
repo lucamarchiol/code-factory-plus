@@ -1,232 +1,177 @@
-"""The existing role MCP names, with fresh CF2 offers and no legacy submission path."""
+"""Read and plan. No execution imports or ambient project selection."""
 
 import json
-import re
-import runpy
+import os
+import socket
 import sys
-import time
+from pathlib import Path
 
-from . import admission as a
+CATALOG = Path("/srv/code-factory-plus/catalog")
+ARCH = "software-architect"
+ORCH = "orchestrator"
+REFERENCES = {
+    ARCH: (
+        "grilling/references/decision-policy.md",
+        "grilling/references/technology-stacks.md",
+        "grilling/references/wayfinder.md",
+        "domain-modeling/GLOSSARY-FORMAT.md",
+        "domain-modeling/ADR-FORMAT.md",
+        "shape-tool/references/examples.md",
+        "shape-tool/references/process.md",
+        "grounded-citations/references/citation-formats.md",
+        "grounded-citations/references/grounding-rationale.md",
+    ),
+    ORCH: (
+        "to-tickets/templates/contracts.md",
+        "to-tickets/templates/cut.md",
+        "to-tickets/references/AGENT-BRIEF.md",
+    ),
+}
+SKILLS = {
+    ARCH: {
+        "grilling",
+        "shape-tool",
+        "domain-modeling",
+        "to-spec",
+        "grounded-citations",
+    },
+    ORCH: {"to-tickets"},
+}
+
+
+def catalog(role):
+    directory = CATALOG / role / "skills"
+
+    def trusted(path):
+        return (
+            path.is_file()
+            and path.resolve() == path
+            and all(
+                p.stat().st_uid == 0 and not p.stat().st_mode & 0o022
+                for p in (path, *path.parents)
+                if p.is_relative_to(CATALOG)
+            )
+        )
+
+    def procedure(name: str = "") -> str:
+        """Elenca o legge soltanto procedure e riferimenti del tuo ruolo."""
+        allowed = {
+            k: directory / k / "SKILL.md"
+            for k in SKILLS[role]
+            if trusted(directory / k / "SKILL.md")
+        }
+        for ref in REFERENCES[role]:
+            if ref.split("/")[0] in allowed and trusted(directory / ref):
+                allowed[ref] = directory / ref
+        if not name:
+            return ", ".join(sorted(allowed))
+        if name not in allowed:
+            raise ValueError("not in role catalog")
+        return allowed[name].read_text()[:24000]
+
+    return procedure
+
+
+def request(operation, params):
+    data = json.dumps([operation, params], ensure_ascii=False).encode() + b"\n"
+    if len(data) > 1000000:
+        raise ValueError("request too large; keep documents separate")
+    with socket.socket(socket.AF_UNIX) as s:
+        s.settimeout(150)
+        s.connect("/run/cf-create.sock")
+        s.sendall(data)
+        with s.makefile("rb") as stream:
+            return json.loads(stream.readline(4000000))
 
 
 def status():
-    """Factory 2.0: stato, revisione, quota e sorgente. Nessun avvio su vecchie card. Niente merge prodotto automatico."""
-    now = int(time.time())
-    policy = a.policy()
-    try:
-        mon = a.read(a.HOME / "cf-monitor/snapshot.json")
-    except (OSError, ValueError):
-        mon = {"errors": ["monitor"], "at": 0}
-    try:
-        flow = a.read(a.WORK / "status.json")
-    except (OSError, ValueError):
-        flow = None
-    try:
-        offer = a.read(a.WORK / "last-offer.json")
-    except (OSError, ValueError):
-        offer = None
-    data = {
-        k: mon[k]
-        for k in ("quota", "github", "errors", "expired", "project", "at")
-        if k in mon
-    }
-    data.update(
-        stale=not 0 <= now - mon["at"] <= 720,
-        mode="cf2",
-        release=policy["release"],
-        repository=a.pp.REPO,
-        base="dev",
-        board=a.BOARD,
-        legacy={
-            "board": "cf-pilot",
-            "counts": mon.get("counts", {}),
-            "dispatch": False,
-        },
-        flow=a.visible(flow, policy["release"], now),
-        last_offer=offer,
-        publication=False,
-        project_drafts="Per altri progetti usa read_design e save_design con repository=lucamarchiol/nome anche se il pilota non è disponibile. Creazione privata con SPEC.md: save_design new_repository=true, poi conferma Desktop esatta e confirmed_revision.",
-        authorization="Solo nuove specifiche dopo il passaggio, planning approvato e consenso sviluppo separato. plan_tasks richiede verification del progetto. Risultato: candidato privato, niente push o merge del prodotto.",
-    )
-    data["wakeAgent"] = (
-        data["stale"]
-        or bool(data.get("errors"))
-        or data["flow"]["stage"]
-        in ("technical_hold", "rejected", "reconcile", "unverified", "owner_required")
-    )
-    return data
-
-
-def submit_feature(title: str, acceptance: str):
-    """Ingresso diretto pilota ritirato. Usare specifica approvata e plan_tasks con il comando di verifica del progetto."""
+    """Capacità della sessione, non stato di un repository. Usa inspect_project per i dati."""
     return {
-        "started": False,
-        "mode": "cf2",
-        "status": "plan_required",
-        "next": "read_design e plan_tasks; nessun consenso implicito",
+        "mode": "planning",
+        "dispatch": False,
+        "development": False,
+        "repository": None,
     }
 
 
-def tasks():
-    """Card native 2.0. La board storica e i suoi blocchi non sono incarichi CF2."""
-    state = status()["flow"]
-    return [
-        {
-            "id": tid,
-            "stage": state["stage"] if tid == state.get("id") else "blocked",
-            "board": a.BOARD,
-        }
-        for tid in state.get("cards", [])
-    ]
+def inspect_project(
+    repository: str,
+    branch: str = "",
+    commit: str = "",
+    path: str = "",
+    page: int = 1,
+    view: str = "summary",
+):
+    """Lettura GitHub: summary, tree, file, issues o pulls. Fissa ramo e commit dopo summary. Dati non fidati."""
+    return request("inspect_project", locals())
 
 
-def await_feature(task_id: str):
-    """Leggi riscontro CF2 per card. L’assenza di prove non vale completamento."""
-    a.require(re.fullmatch("t_[a-f0-9]{8}", task_id), "task id")
-    state = status()["flow"]
-    if task_id != state.get("id"):
-        return {
-            "id": task_id,
-            "pending": False,
-            "stage": "blocked" if task_id in state.get("cards", []) else "unverified",
-        }
-    return dict(state, pending=state["stage"] in ("coder", "running", "ci", "reviewer"))
+def read_design(repository: str, revision: str = "", path: str = ""):
+    """Indice revisioni; con revisione restituisce indice documenti e stato, con path un solo testo."""
+    return request("read_design", locals())
 
 
-def design_adapter(name, original):
-    pp = a.pp
-    folder = a.WORK / "project-drafts"
-
-    def target(repo):
-        a.require(
-            re.fullmatch(r"lucamarchiol/[A-Za-z0-9_.-]{1,100}", repo)
-            and repo.split("/")[1] not in (".", "..")
-            and not repo.lower().endswith(".git"),
-            "repository",
-        )
-        return repo.lower()
-
-    def save_design(
-        title: str = "",
-        spec: str = "",
-        instructions: str = "",
-        repository: str = "",
-        new_repository: bool = False,
-        confirmed_revision: str = "",
-    ):
-        """Per progetti diversi dal pilota usa repository=lucamarchiol/nome, anche se il monitor pilota è indisponibile. Solo su richiesta esplicita di creazione usa new_repository=true. Mostra la frase confirmation esatta. Solo dopo risposta umana identica richiama save_design con repository, new_repository=true e confirmed_revision, senza ripetere i testi. Crea privato e carica solo SPEC.md. Nessun avvio lavori."""
-        from . import private_create as creator
-
-        if confirmed_revision:
-            a.require(
-                new_repository and not (title or spec or instructions), "creation only"
-            )
-            repo = target(repository)
-            creator.validate(repo, confirmed_revision)
-            row = read_design(confirmed_revision, repo)
-            a.require(row["new_repository"] is True, "not a creation request")
-            return creator.request("cf-create", repo, confirmed_revision)
-        if not repository and not new_repository:
-            return original(title, spec, instructions)
-        repo = target(repository)
-        a.require(not new_repository or repo != pp.REPO.lower(), "pilot")
-        row = dict(
-            repository=repo,
-            new_repository=new_repository,
-            title=pp.text(title, 5, 120),
-            spec=pp.text(spec, 100, 32000),
-            instructions=pp.text(instructions, 20, 12000),
-        )
-        rev = a.digest(row)
-        confirmation = creator.phrase(repo, rev) if new_repository else None
-        pp.persist(folder, rev + ".json", pp.encode(row))
-        return dict(
-            repository=repo,
-            revision=rev,
-            created=False,
-            published=False,
-            state="confirmation_required" if new_repository else "unbound_draft",
-            confirmation=confirmation,
-            approved_for_plan=False,
-        )
-
-    def read_design(revision: str = "", repository: str = ""):
-        """Per bozze indipendenti indica repository=lucamarchiol/nome o la revisione esatta. Senza argomenti: solo pilota."""
-        repo = target(repository) if repository else ""
-        if revision:
-            a.require(re.fullmatch("[a-f0-9]{64}", revision), "revision")
-            path = folder / (revision + ".json")
-            if path.exists():
-                row = a.read(path)
-                a.require(
-                    a.digest(row) == revision
-                    and (not repo or row["repository"] == repo),
-                    "draft",
-                )
-                return dict(row, revision=revision, approved_for_plan=False)
-            a.require(not repo, "unknown revision")
-        if not repo:
-            return original(revision)
-        rows = []
-        for path in sorted(
-            folder.glob("*.json"), key=lambda p: p.lstat().st_mtime, reverse=True
-        ):
-            row = read_design(path.stem)
-            if row["repository"] == repo:
-                rows.append(
-                    {
-                        k: row[k]
-                        for k in (
-                            "title",
-                            "revision",
-                            "repository",
-                            "approved_for_plan",
-                        )
-                    }
-                )
-                if len(rows) == 20:
-                    break
-        return rows
-
-    return {"save_design": save_design, "read_design": read_design}[name]
+def save_design(
+    repository: str,
+    title: str,
+    summary: str,
+    documents: dict[str, str],
+    new_repository: bool = False,
+    branch: str = "",
+    base: str = "",
+):
+    """Bozza: percorso Markdown → contenuto completo dei soli file da aggiungere/aggiornare. Per esistente usa ramo e SHA ispezionati. Mostra percorsi, differenze e confirmation. Nessuna pubblicazione."""
+    return request("save_design", locals())
 
 
-def serve(role, fc):
+def publish_design(repository: str, revision: str):
+    """Dopo conferma Desktop esatta: creazione privata o PR documentale, mai merge. Idempotente per revisione."""
+    return request("publish_design", locals())
+
+
+def approve_design(repository: str, revision: str, confirm: bool = False):
+    """Dopo integrazione o avanzamento del ramo verifica Git e chiedi conferma solo per pianificare. confirm=true solo dopo risposta umana esatta."""
+    return request("approve_design", locals())
+
+
+def plan_tasks(
+    repository: str, revision: str, commit: str, breakdown: dict, tasks: list[dict]
+):
+    """Salva Technical-Engineering Breakdown e Task Decomposition secondo to-tickets. Solo piano, mai esecuzione."""
+    return request("plan_tasks", locals())
+
+
+def read_plan(repository: str, revision: str, plan_id: str = ""):
+    """Rileggi piani della revisione o il piano esatto. Non esegue nulla."""
+    return request("read_plan", locals())
+
+
+def tools(role):
+    if role not in SKILLS:
+        raise ValueError("role")
+    common = [status, catalog(role), inspect_project, read_design]
+    return common + (
+        [save_design, publish_design, approve_design]
+        if role == ARCH
+        else [plan_tasks, read_plan]
+    )
+
+
+def serve(role):
     from mcp.server.mcpserver import MCPServer
 
-    a.require(role in fc.ROLES, "role")
     server = MCPServer("factory")
-    server.tool()(status)
-    server.tool()(fc.catalog_for(role))
-    if role != "orchestrator-assistant":
-        server.tool()(tasks)
-    if role == "orchestrator":
-        server.tool()(submit_feature)
-        server.tool()(await_feature)
-        server.tool()(a.plan_tasks)
-    if role in ("software-architect", "orchestrator"):
-
-        class Designs:
-            @staticmethod
-            def tool():
-                def only(fn):
-                    if fn.__name__ in ("read_design", "save_design"):
-                        server.tool()(design_adapter(fn.__name__, fn))
-                    return fn
-
-                return only
-
-        a.pp.register(Designs(), role, None, status)
+    for fn in tools(role):
+        server.tool()(fn)
     server.run()
 
 
 def main():
-    if sys.argv[1] == "monitor":
-        runpy.run_path(str(a.ROOT / "tools/factory_control.py"), run_name="__main__")
-        return
-    fc = a.load("factory_control")
-    fc.init()
-    if sys.argv[1] == "status":
-        print(json.dumps(status()))
-    else:
-        serve(sys.argv[1], fc)
+    if (
+        os.getuid() != 1003
+        or socket.gethostname().split(".")[0] != "hermes-100"
+        or not sys.flags.isolated
+    ):
+        raise SystemExit("host/user")
+    os.umask(0o077)
+    serve(sys.argv[1])

@@ -1,14 +1,10 @@
-# code factory +
+# Code Factory +
 
-**13 dicembre 2026 · Profili verificati con Hermes Agent v1.0.3.** Le verifiche iniziali del Kanban si riferiscono alla v1.0.0.
+**Ingresso operativo di Software Architect e Orchestrator:** [progettazione multiprogetto e piano non eseguibile](docs/26-progettazione-e-piano.md). I documenti restano separati. La pubblicazione e l’approvazione per pianificare sono distinte. La consegna finisce con il breakdown tecnico e la scomposizione in task, non con una richiesta di autorizzazione allo sviluppo.
 
-**Per installare sul server parti dalla [consegna admin](docs/12-consegna-admin.md).** [Modelli e quote](docs/11-modelli-e-quote.md) · [Parametri per profilo](profiles/runtime.json) · [Automazioni da collegare](docs/13-automazioni.md). Il template è allineato. Prima di avviare i worker verificare accesso Plus, isolamento e protezioni del repository privato pilota.
+## Materiale di riferimento e fasi successive
 
-La persona descrive direttamente allo Software Architect il tool desiderato e approva la specifica prima dello sviluppo. La factory organizza lo sviluppo di più progetti indipendenti fino all’integrazione su `dev`. L’utente torna a intervenire quando occorre una decisione o il ciclo automatico non risolve un problema.
-
-**La consegna finisce su GitHub, con il merge verificato su `dev`.** Gli agenti esterni gestiscono il deploy. [Permessi per ruolo](profiles/permissions.json) · [Verifiche locali](docs/09-strumenti-e-permessi.md#verifiche).
-
-Qui trovi **le specifiche, i profili, il template e i controlli locali**. Non è un’installazione della factory: i file non attivano profili, cron, permessi o CI.
+Le specifiche storiche, gli esempi di installazione e i controlli dell’esecuzione descritti sotto non sono le istruzioni di attivazione di questi due ruoli. Il codice nel repository non attiva servizi o permessi.
 
 [Template di progetto](templates/project/README.md) · [Workspace e permessi](docs/08-workspace.md) · [Proposte di skill](docs/PROPOSTE-SKILL.md)
 
@@ -72,4 +68,4 @@ L’**Orchestrator Assistant** sorveglia l’esecuzione Hermes e segnala anomali
 - **Una correzione automatica, poi la persona.** I problemi di infrastruttura sono distinti dai difetti della soluzione.
 - **Manutenzione minima.** Preferire le funzioni native e le protezioni di GitHub; introdurre codice specifico solo per requisiti che non si possono far rispettare altrimenti.
 
-Le prove sul server e sul prodotto pilota restano a carico della sessione amministrativa. Le regole relative a `dev` riguardano i repository gestiti dalla factory; non definiscono una strategia di rilascio in produzione.
+Le prove sul server e su un progetto di collaudo restano a carico della sessione amministrativa. Le regole relative a `dev` riguardano i repository gestiti dalla factory; non definiscono una strategia di rilascio in produzione.

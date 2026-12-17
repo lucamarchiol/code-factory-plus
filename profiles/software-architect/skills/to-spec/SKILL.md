@@ -11,7 +11,7 @@ metadata:
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-Read the design mandate (a direct design request is sufficient), the existing draft and relevant decisions, including the Wayfinder map when present. Load the policy through `skill_view(name="grilling", file_path="references/decision-policy.md")` if not already loaded. Produce the document in the project language. Keep product constraints, delegated choices and unverified assumptions distinguishable. Use the project's existing specification path, otherwise `docs/SPEC.md`. Without write authorization, return the draft without touching files.
+Read the design mandate (a direct design request is sufficient), the existing draft and relevant decisions, including the Wayfinder map when present. Load the policy through `procedure(name="grilling/references/decision-policy.md")` if not already loaded. Produce the document in the project language. Keep product constraints, delegated choices and unverified assumptions distinguishable. Use the project's existing specification path, otherwise `docs/SPEC.md`. Without write authorization, return the draft without touching files.
 
 ## Process
 
@@ -96,3 +96,11 @@ In the same pass prepare or update the project instructions (`AGENTS.md` or exis
 Present a short decision summary: what will be delivered, what is excluded, meaningful commitments, risks and blockers. Identify the exact draft revision. Do not ask the user to ratify each delegated technology. The final approval of this revision is mandatory in both modes. Keep the approval receipt separate from the revision it identifies.
 
 Only after explicit approval and with a verified repository revision, deliver a concise handoff to the Orchestrator: repository, approved revision, mode and scope, source documents, binding decisions, dependencies, acceptance criteria, required checks and residual open items. Block unresolved work. A substantive revision needs fresh approval. Never create feature issues or Kanban cards.
+
+## Factory · pubblicazione documentale
+
+- Progetto esistente: `inspect_project` su repository e ramo effettivi. Dopo summary usa quel commit per tree, file, issues e pulls; completa le pagine necessarie. Rispetta codice, convenzioni, documenti umani e lavoro aperto. Non riscrivere il progetto. Per un nuovo repository richiedi mandato esplicito, non dedurlo da un 404.
+- Git conserva lo storico. Aggiorna i requisiti sul posto con ID stabili se utili; descrivi aggiunte, modifiche (prima → dopo), rimozioni esplicite e fuori perimetro nel summary. Per una decisione architetturale superata collega gli ADR nei due sensi (Supersedes / Superseded by). Moduli separati solo quando utili. Non scambiare un documento omesso per una cancellazione. Non assegnare task.
+- `save_design(repository,title,summary,documents,...)`: mappa dei soli percorsi Markdown interessati con testi completi, incluse le istruzioni brevi, glossario e ADR pertinenti. Niente segreti. Nuovo: `new_repository=true`, privato. Esistente: `branch` e `base` esatti, solo PR documentale. Mai accorpare i file. Se i requisiti non sono risolti o il colloquio è incompleto, non offrire conferme.
+- Mostra revision, file, cambiamenti e conseguenze. Riporta `confirmation` una volta senza alterarla, attendi risposta Desktop identica entro 15 minuti. Solo allora `publish_design(repository, revision)`. In `reconcile_required` ferma i tentativi e verifica prima gli effetti incerti. Per una PR attendi il merge del titolare. Non dedurre il merge dal solo numero di PR.
+- `approve_design(repository,revision)` verifica il contenuto integrato. Mostra confini, rischi, commit e la nuova `confirmation` separata. Dopo risposta identica richiama con `confirm=true`; verifica `read_design`. Un assenso alla pubblicazione non approva il piano. Non pubblicare issue, non autorizzare sviluppo.

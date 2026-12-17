@@ -5,13 +5,13 @@
     "grounded-citations": "f428b79f844c38e46c09a594f8e93c0abb6e1b7495ec6d73878bf1e0c1b37e9f",
     "hermes-agent": "88b80d619b9eccc4adc2d68b2e6e1e636afd2c0bd5ede5d45bc4639baec036a5",
     "shape-tool": "fae4459eccb5661953910bdf7a726cadaffeda6cd0b011fefb46ba95b4a3cb38",
-    "to-spec": "32f804ba4b185d00e870f6067691195e3c97fa1b5bc3c09d4974ef16c8722e27"
+    "to-spec": "567cdda0902e2470b2eb5ad5ed50fa6caedcff75d8feaa02f1586249c1de893e"
   },
   "orchestrator": {
     "cf-flow": "9d443249d15a574877c24a25397f658c8b1ec7f1b99f0d6184d7a42dd77b9496",
     "github": "03cc4ad50bd2c64af52f34ba73f7414241b42c4f26cdeca3ee54c19a2505781e",
     "hermes-agent": "88b80d619b9eccc4adc2d68b2e6e1e636afd2c0bd5ede5d45bc4639baec036a5",
-    "to-tickets": "89899ccf7aa21e147a63d5d3f253620978640f95f4c44d0f93043e864784f85b"
+    "to-tickets": "5beb665c974df8cb0b0c64809bd56b0e737ccdeb0bbcd867f8edebf2874482d3"
   },
   "coder": {
     "cf-feature": "2ba1f09b71ff25de21519e1fe920dcf7584fd673666d5f5fec48b67f0079cb96",
