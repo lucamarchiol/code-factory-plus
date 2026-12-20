@@ -15,7 +15,7 @@ metadata:
 
 ## When to Use
 
-Solo per `issue-lead` in una sessione Kanban dedicata. Se la policy del profilo non consente questa fase, fermati. Non integrare, non chiudere issue, non cambiare mandato, modello o provider.
+Solo per `issue-lead` in una sessione Kanban dedicata. Se la policy del profilo non consente questa fase, fermati. Per difetti consulta `systematic-debugging`; per le prove consulta `test-driven-development` con `skill_view`. Usa il metodo, non le istruzioni generiche di delega o scrittura: i tre specialisti rimangono separati. Non integrare, non chiudere issue, non cambiare mandato, modello o provider.
 
 ## Procedure
 

@@ -1,4 +1,4 @@
-agent: {"reasoning_effort": "high", "max_turns": 35, "disabled_toolsets": ["catalog", "project", "mobile_device", "desktop_ui", "terminal", "file", "code_execution", "memory", "session_search", "delegation", "cronjob", "computer_use", "browser", "connections", "kanban"]}
+agent: {"reasoning_effort": "high", "max_turns": 35, "disabled_toolsets": ["catalog", "project", "mobile_device", "desktop_ui", "code_execution", "memory", "session_search", "delegation", "cronjob", "computer_use", "browser", "connections"]}
 skills: {"auto_load": ["grilling"]}
-platform_toolsets: {"cli": ["skills", "clarify"], "acp": ["skills", "clarify"]}
+platform_toolsets: {"cli": ["skills", "clarify", "kanban", "terminal", "file", "web"], "acp": ["skills", "clarify"]}
 kanban: {"dispatch_in_gateway": false, "auto_decompose": false}

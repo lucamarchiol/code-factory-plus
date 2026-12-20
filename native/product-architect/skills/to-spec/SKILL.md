@@ -94,7 +94,7 @@ Any further notes about the feature.
 
 ## Approval and transfer
 
-In the same pass prepare or update the project instructions (`AGENTS.md` or existing equivalent) and a short document index for the Technical Lead. Include scope, prerequisites, verification commands or clearly marked unverified checks, dependencies and links to the criteria. For a small project the index can be a section in the spec. Add glossary and ADRs only when useful. Without write permission return these drafts in chat. Do not mark the index approved or send it yet.
+Prepare a short document index for the Technical Lead in the specification. Never create or edit automatically loaded agent instruction files. Use `grounded-citations` as guidance on source quality for external evidence, not for running local scripts. Include scope, prerequisites, verification commands or clearly marked unverified checks, dependencies and links to the criteria. For a small project the index can be a section in the spec. Add glossary and ADRs only when useful. Without write permission return these drafts in chat. Do not mark the index approved or send it yet.
 
 Present a short decision summary: what will be delivered, what is excluded, meaningful commitments, risks and blockers. Identify the exact draft revision. Do not ask the user to ratify each delegated technology. The final approval of this revision is mandatory in both modes. Keep the approval receipt separate from the revision it identifies.
 
