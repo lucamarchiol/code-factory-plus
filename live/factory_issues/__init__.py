@@ -1,7 +1,9 @@
-"""Standalone Hermes plugin for Orchestrator; socket client shared with MCP."""
+"""Session-bound issue publisher for the planning role; socket client shared with MCP."""
 
 import json
+import os
 import socket
+from pathlib import Path
 
 FIELDS = ("repository", "revision", "plan_id")
 
@@ -13,7 +15,11 @@ def request(operation, params):
     try:
         with socket.socket(socket.AF_UNIX) as s:
             s.settimeout(150)
-            s.connect("/run/cf-create.sock")
+            s.connect(
+                "/run/cf-planning.sock"
+                if os.getuid() == 1004
+                else "/run/cf-create.sock"
+            )
             s.sendall(data)
             with s.makefile("rb") as stream:
                 raw = stream.readline(4000000)
@@ -25,7 +31,13 @@ def request(operation, params):
                 return result
     except (OSError, ValueError):
         pass
-    if operation in ("read_plan", "read_design", "inspect_project", "preview_issues"):
+    if operation in (
+        "status",
+        "read_plan",
+        "read_design",
+        "inspect_project",
+        "preview_issues",
+    ):
         return {"state": "unavailable", "reason": "broker_unavailable"}
     # Failure may follow an effective write. Never reconnect and replay.
     return {"state": "reconcile_required", "reason": "outcome_unknown"}
@@ -52,7 +64,10 @@ def register(ctx):
     from hermes_constants import get_hermes_home
 
     home = get_hermes_home().resolve()
-    if home.name != "orchestrator" or home.parent.name != "profiles":
+    if os.getuid() == 1004:
+        if home != Path("/home/cf/.hermes/profiles/technical-lead"):
+            return
+    elif home.name != "orchestrator" or home.parent.name != "profiles":
         return
     ctx.register_tool(
         name="publish_issues",

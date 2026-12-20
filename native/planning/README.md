@@ -1,0 +1,16 @@
+# CF — collaudo pianificazione, non esecuzione
+
+Solo `hermes-100`, utente `cf` (1004), laboratori privati `lucamarchiol/cf-lab-a` e `lucamarchiol/cf-lab-b`. Non è il percorso di produzione per progetti arbitrari. I profili sono una separazione degli strumenti, **non** utenti Unix diversi. Il proprietario dell’account di servizio e delle basi Desktop fa parte del confine di fiducia. Non esporre shell, codice di prodotto, file scrivibili di sistema o socket del broker a worker non fidati. Non abilitare l’esecuzione con questo overlay.
+
+## Installazione controllata
+
+1. Verificare che il commit sia la punta esaminata della PR, che i profili non abbiano attività in corso e che non esistano già socket, stato o sovrapposizioni omonime. Conservare copie private verificate delle configurazioni e registrare percorsi, modalità e destinazioni iniziali.
+2. Sotto `/opt/cf/releases/<sha>` non scrivibile da `cf`, distribuire `native/` e soltanto `live/{__init__,native_entry,control,planning_profile,private_create,breakdown,plan_issues,project_github}.py` e `live/factory_issues/`. Il puntatore separato `/opt/cf/planning` e `build-<sha>` devono concordare. Non sostituire i servizi precedenti. Nessun timer.
+3. Verificare le quattro unità con `systemd-analyze verify`. Attivare i due socket per la prova senza persistenza al riavvio. Solo il servizio isolato riceve la chiave Delivery via `LoadCredential`. Il lettore non ha rete esterna; la conferma non si deduce dal progetto, dalla CLI o da una card. Non distribuire credenziali ai profili.
+4. Prima provare `status`, `inspect_project` sui due laboratori e il rifiuto di un nome fuori elenco; verificare il blocco delle pubblicazioni. Con `CF_PLANNING_WRITES=0` sono possibili bozze locali ma non conferme di approvazione né scritture GitHub. Il valore `1` nell’unità è un’attivazione separata e solo nel laboratorio verificato; non sostituisce le conferme Desktop. Non modificare il file comune dell’App.
+5. Applicare `live.planning_profile.native_config` alla configurazione grezza di ciascuno dei due ruoli con la sua home e il Python Hermes verificato. Usare il salvataggio Hermes e rileggere la configurazione risolta. Installare il plugin `factory-issues` solo per `technical-lead`. Controllare le skill effettivamente lette nel gateway e i nomi degli strumenti in una nuova sessione, senza alterare `issue-lead` e `default`.
+6. Il titolare conferma separatamente PR documentale, revisione integrata per pianificazione e pubblicazione dell’anteprima delle issue. Dopo conferma verificare issue e dipendenze su GitHub e rileggere l’anteprima. Nessuna di queste operazioni costituisce un mandato di sviluppo. Le fixture offline non sono autorizzazioni né evidenza Desktop.
+
+## Rientro
+
+Bloccare nuove connessioni ai soli socket di prova, accertare che le richieste in corso siano finite, ripristinare i file dei due profili dalle copie verificate e togliere il solo collegamento al plugin introdotto con questa modifica. Rimuovere soltanto le unità e il puntatore temporanei creati; ricaricare systemd e riverificare profili, cataloghi e stato dei servizi. Conservare lo stato per riconciliazione se ci sono bozze o effetti; il ripristino locale non annulla PR o issue. Nessun riavvio del gateway condiviso se vi sono sessioni al lavoro.

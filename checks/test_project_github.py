@@ -136,6 +136,31 @@ class GitHub(unittest.TestCase):
             }
         self.fail((method, path, status))
 
+    def test_lab_grant_precedes_repository_access(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from live import private_create as service
+
+        with TemporaryDirectory() as tmp, patch.dict(service.NATIVE_REPOS, {REPO: 22}):
+            factory = service.NativeFactory(Path(tmp), gh, None)
+            self.addCleanup(factory.db.close)
+            for rid, private in ((44, True), (22, False)):
+                self.requests.clear()
+                self.repo.update(id=rid, private=private)
+                with self.assertRaises(ValueError):
+                    factory.inspect_project(REPO, view="issues")
+                self.assertEqual(self.grants[-1].get("repository_ids"), [22])
+                self.assertFalse(
+                    any(path.startswith("/repos/") for _, path, _ in self.requests)
+                )
+                self.assertEqual(
+                    self.requests[-1], ("DELETE", "/installation/token", None)
+                )
+            self.repo.update(id=22, private=True)
+            self.assertEqual(factory.inspect_project(REPO)["commit"], BASE)
+            self.assertEqual(self.grants[-1].get("repository_ids"), [22])
+
     def test_issue_session_checks_on_entry_and_rechecks_live_target(self):
         with self.assertRaises(ValueError), gh.issue_session(RECEIPT, HEAD):
             self.fail("stale head")

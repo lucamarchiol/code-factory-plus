@@ -76,6 +76,8 @@ def catalog(role):
 
 def status():
     """Capacità della sessione, non stato di un repository. Usa inspect_project per i dati."""
+    if os.getuid() == 1004:
+        return request("status", {})
     return {
         "mode": "planning",
         "dispatch": False,
@@ -162,12 +164,15 @@ def preview_issues(repository: str, revision: str, plan_id: str):
 
 
 def tools(role):
-    if role not in SKILLS:
+    if role in ("product-architect", "technical-lead"):
+        common = [status, inspect_project, read_design]  # Hermes loads native skills.
+    elif role in SKILLS:
+        common = [status, catalog(role), inspect_project, read_design]
+    else:
         raise ValueError("role")
-    common = [status, catalog(role), inspect_project, read_design]
     return common + (
         [save_design, publish_design, approve_design]
-        if role == ARCH
+        if role in (ARCH, "product-architect")
         else [plan_tasks, read_plan, preview_issues]
     )
 

@@ -1,0 +1,11 @@
+[Unit]
+Description=CF lab reader local socket
+[Socket]
+ListenStream=/run/cf-consent.sock
+SocketUser=root
+SocketGroup=cf
+SocketMode=0660
+Accept=yes
+MaxConnections=2
+[Install]
+WantedBy=sockets.target

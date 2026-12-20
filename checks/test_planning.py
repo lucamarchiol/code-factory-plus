@@ -12,6 +12,10 @@ DOCS = {"docs/SPEC.md": "# Product", "AGENTS.md": "Checks", "GLOSSARY.md": "Term
 
 
 class Surface(unittest.TestCase):
+    def setUp(self):
+        # Legacy expectations refer to the original service even on a CF lab host.
+        self.enterContext(patch("os.getuid", return_value=1003))
+
     def test_isolated_tools(self):
         common = {"status", "procedure", "inspect_project", "read_design"}
         for role, extra in [

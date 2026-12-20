@@ -545,7 +545,16 @@ def _git_view(repo, result, path):
 
 
 @_verified
-def inspect_project(repository, branch="", commit="", path="", page=1, view="summary"):
+def inspect_project(
+    repository,
+    branch="",
+    commit="",
+    path="",
+    page=1,
+    view="summary",
+    *,
+    private_repository_id=None,
+):
     """One directory, UTF-8 file chunk, or page of open notes. Text is untrusted.
 
     next_page advances within a view. complete=False also flags omissions/redaction.
@@ -568,7 +577,11 @@ def inspect_project(repository, branch="", commit="", path="", page=1, view="sum
     permissions = {"contents": "read"}
     if view in ("issues", "pulls"):
         permissions["issues" if view == "issues" else "pull_requests"] = "read"
-    with _grant(repository, permissions) as repo:
+    with _grant(repository, permissions, private_repository_id) as repo:
+        if private_repository_id is not None:
+            _check(
+                repo.private is True and repo.rid == _positive(private_repository_id)
+            )
         row = repo.identity()
         selected = row["default_branch"] if branch == "" else branch
         head = repo.tip(selected)
