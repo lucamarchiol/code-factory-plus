@@ -1,6 +1,6 @@
 # Code Factory +
 
-**Istanza `cf` · candidata di collaudo:** Product Architect, Technical Lead e Issue Lead. [Specifica](docs/SPEC.md) e [cataloghi, configurazione e prove native Hermes + GitHub](native/README.md). Esclusi gli strumenti operativi non ancora convalidati e il dispatch automatico.
+**Istanza `cf` · candidata di collaudo:** Product Architect, Technical Lead e Issue Lead. [Specifica](docs/SPEC.md) e [cataloghi, configurazione e prove native Hermes + GitHub](native/README.md). Terminale Docker effimero e Kanban per i tre ruoli. Dispatch automatico escluso fino alla verifica dei prerequisiti.
 
 ## Installazione precedente · non usare per configurare `cf`
 

@@ -48,7 +48,7 @@ Check every ordered pair: will the later task have to rework the earlier one? If
 
 ### 4. Persist and stop
 
-Use the authorized private project workspace as in `cf-flow`. Save repository identity, approved revision, commit, breakdown and tasks together. All fields below are required. No run commands are executed. `verification` describes how to prove a result, not fabricated evidence.
+Use the authorized private project workspace as in `cf-flow`. Use the exact private storage procedure in `cf-flow`. A session file alone is never a durable plan. Save repository identity, approved revision, commit, breakdown and tasks together. All fields below are required. No run commands are executed. `verification` describes how to prove a result, not fabricated evidence.
 
 - `breakdown`: `scope` (text, including impacts and boundaries), `evidence` (nonempty list of source references), `changes` (list of `{id,state,reason}`), `contracts` (map of ID to rule; can be empty), `cut_review` (text with the actual pairwise check, conflicts, residual gaps and coverage).
 - `tasks`: list of `{id,title,delivers,requirements,contracts,depends_on,acceptance,verification,context}`. `id`, `title`, `delivers` and `verification` are text. The other fields are lists of strings: actionable change IDs, contract IDs, blocking task IDs, observable criteria and minimal context references respectively. Empty dependency and contract lists are fine. Do not force work when everything is covered. Preserve stable IDs across revisions without treating old plans as implementation evidence.

@@ -1,0 +1,17 @@
+{
+  "source": "NousResearch/hermes-agent",
+  "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d",
+  "role_skill_trees": {
+    "product-architect": {
+      "research/grounded-citations": "d9bc78e203677589c67a31f80981428c1ef2407f"
+    },
+    "technical-lead": {
+      "software-development/github": "0f036f03b07b34b6dc45b741a5eecfabcf960470"
+    },
+    "issue-lead": {
+      "software-development/systematic-debugging": "2c2b42523ac9c62d61c40b199e16a166a920b6ec",
+      "software-development/test-driven-development": "b96071449e8154309741821665fe49a25410cf0d"
+    }
+  },
+  "gh_sha256": "d7f9fa5505fb353d7d9f885a63d5a5e18aa537a85311139a3d4f4e60c1437c36"
+}

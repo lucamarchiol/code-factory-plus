@@ -1,0 +1,15 @@
+# Frammento dei tre ruoli; applicare prima di esporre terminal e file.
+terminal:
+  backend: "docker"
+  cwd: "/workspace"
+  docker_image: "docker.io/library/buildpack-deps@sha256:7061692da8a54199dd3470d625b140c4d43fe231c69bdfd605a1e6bf2e89cde0"
+  container_persistent: false
+  docker_mount_cwd_to_workspace: false
+  docker_forward_env: []
+  docker_env: {"GH_PROMPT_DISABLED": "1", "GIT_TERMINAL_PROMPT": "0"}
+  docker_volumes: ["/usr/bin/gh:/usr/local/bin/gh:ro"]
+  docker_network: true
+  docker_extra_args: []
+  docker_snap_compat: false
+  container_cpu: 1
+  container_memory: 2048
