@@ -8,6 +8,15 @@ Candidata di collaudo separata. Il gateway `cf` conserva l’ID `default`, non �
 | `technical-lead` | cf-flow, to-tickets, cf-delivery | Piano, issue, mandato e integrazione |
 | `issue-lead` | cf-issue | Una issue per sessione; Test Engineer, Developer e Code Reviewer in tre sessioni Codex CLI isolate |
 
+## Progettazione e piano · solo laboratorio
+
+Contratto di collaudo, non prova di attivazione o di autorità sul servizio. Limitare le operazioni ai repository privati esistenti `lucamarchiol/cf-lab-a` e `lucamarchiol/cf-lab-b`, verificando anche gli ID. Nessuna creazione di repository. Non importare il server del pilota: verificare gli strumenti nativi del server MCP `factory` (`mcp__factory__…`) per ruolo. `status` descrive la sessione; `inspect_project` e `read_design` sono le letture comuni. Nessuno strumento di questo flusso per `default` o `issue-lead`.
+
+- **Product Architect**: `save_design` salva i documenti distinti. `publish_design` apre la PR documentale confermata, senza merge. Dopo integrazione, `approve_design` prima senza confermare, poi con consenso separato per la pianificazione. Rileggere la revisione e il commit approvato.
+- **Technical Lead**: `plan_tasks` salva il piano; `read_plan` deve restituire lo stesso piano per ID anche da una nuova sessione. Fermarsi qui per la sola scomposizione. Su richiesta separata `preview_issues` mostra le issue e dipendenze residue senza scrivere su GitHub. Solo il Technical Lead nella stessa sessione Desktop verificata, dopo conferma distinta dell’anteprima, può usare il plugin `publish_issues` (non MCP). Rileggere l’anteprima per verificare numeri, URL e dipendenze, anche dopo un esito incerto.
+
+Per ogni conferma mostrare la `confirmation` originale una volta e attendere la risposta umana identica entro 15 minuti nella stessa sessione Desktop verificata. Mai simulare o riutilizzare consensi. Se mancano strumenti, prove o autorizzazioni, fermarsi: niente sostituzioni con shell o file locali. Piano e pubblicazione non autorizzano sviluppo, card o dispatch. Le prove offline non certificano la disponibilità in Desktop né gli effetti su GitHub.
+
 ## Verifica dei ruoli
 
 Conservare la configurazione precedente e le identità; usare la CLI Hermes per rinominare i profili a gateway fermo, non spostare a mano le home. Allineare il nome visibile, la descrizione, `SOUL.md`, `skills.external_dirs` a una sola directory assoluta della release immutabile per ruolo e le impostazioni del rispettivo `role.yaml` via `hermes -p ID config set` per chiave puntata. Applicare `common.yaml` ai ruoli e `dispatcher.yaml` al solo gateway. I frammenti non si caricano da soli. Conservare il dispatch spento sino al collaudo di sicurezza. Il catalogo in Git è fissato dal commit; confrontare ciascun blob, incluse licenze e risorse, e rifiutare extra. Il catalogo storico non descrive questi profili.

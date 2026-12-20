@@ -10,7 +10,67 @@ if __name__ == "__main__":
 from live.control import tools
 
 
+def native_config(role, previous, python, release):
+    """Render only the lab overlay. Never enable terminal, dispatch or unattended work."""
+    blocked = {
+        "kanban",
+        "terminal",
+        "file",
+        "code_execution",
+        "delegation",
+        "connections",
+    }
+    if (
+        role not in ("product-architect", "technical-lead")
+        or not re.fullmatch("[0-9a-f]{40}", release)
+        or not Path(python).is_absolute()
+        or previous.get("kanban", {}).get("dispatch_in_gateway") is not False
+        or not blocked.issubset(previous.get("agent", {}).get("disabled_toolsets", []))
+        or previous.get("mcp_servers")
+        or previous.get("platform_toolsets")
+        != {key: ["skills", "clarify"] for key in ("cli", "acp")}
+    ):
+        raise ValueError("unexpected planning profile")
+    config = copy.deepcopy(previous)
+    config["mcp_servers"] = {
+        "factory": {
+            "command": python,
+            "args": [
+                "-I",
+                "-B",
+                "/opt/cf/planning/live/native_entry.py",
+                role,
+                "build-" + release,
+            ],
+            "tools": {"include": [fn.__name__ for fn in tools(role)]},
+            "sampling": {"enabled": False},
+            "timeout": 165,
+        }
+    }
+    config["skills"] = {
+        **config.get("skills", {}),
+        "external_dirs": [f"/opt/cf/releases/{release}/native/{role}/skills"],
+    }
+    for key in ("cli", "acp"):
+        config["platform_toolsets"][key] = ["skills", "clarify", "mcp-factory"]
+    if role == "technical-lead":
+        plugins = config.setdefault("plugins", {})
+        if (
+            "factory-issues" in plugins.get("disabled", [])
+            or "factory-issues" in config["agent"]["disabled_toolsets"]
+        ):
+            raise ValueError("publisher disabled")
+        enabled = plugins.setdefault("enabled", [])
+        if "factory-issues" not in enabled:
+            enabled.append("factory-issues")
+        # GUI uses the CLI toolset; only Desktop history can prove consent.
+        config["platform_toolsets"]["cli"].append("factory-issues")
+    return config
+
+
 def configure(role, previous, python, release):
+    if role not in ("software-architect", "orchestrator"):
+        raise ValueError("legacy profile required")
     allow = [fn.__name__ for fn in tools(role)]
     config = copy.deepcopy(previous)
     if (

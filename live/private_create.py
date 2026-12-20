@@ -463,12 +463,32 @@ def consent(db, op, line, now, session_id=None):
         ORDER BY m.id DESC LIMIT 1""",
         (profile, session_id, session_id),
     ).fetchone()
+    return _verify_offer(db, op, line, now, msg)
+
+
+def _native_consent(db, op, line, now, profile, session_id):
+    msg = db.execute(
+        """SELECT m.id,m.session_id,m.content,m.timestamp FROM messages m
+        JOIN sessions s ON m.session_id=s.id COLLATE BINARY
+        WHERE m.role='user' COLLATE BINARY AND s.source COLLATE BINARY IN ('local','gui')
+        AND s.created_source='desktop' COLLATE BINARY AND s.profile_name=? COLLATE BINARY
+        AND (? IS NULL OR m.session_id=? COLLATE BINARY)
+        ORDER BY m.id DESC LIMIT 1""",
+        (profile, session_id, session_id),
+    ).fetchone()
+    return _verify_offer(db, op, line, now, msg, exact_session=True)
+
+
+def _verify_offer(db, op, line, now, msg, *, exact_session=False):
     if not msg or msg[2].strip() != line or now < msg[3]:
         return False
     require(now - msg[3] <= 900, "confirmation_expired")
     mid, sid = msg[:2]
     rows = db.execute(
         """SELECT role,content,tool_name,timestamp FROM messages
+        WHERE session_id=? COLLATE BINARY AND id<? ORDER BY id DESC"""
+        if exact_session
+        else """SELECT role,content,tool_name,timestamp FROM messages
         WHERE session_id=? AND id<? ORDER BY id DESC""",
         (sid, mid),
     )
@@ -509,6 +529,25 @@ def consent(db, op, line, now, session_id=None):
 
 DB = Path("/home/codefactory/.hermes/profiles/software-architect/state.db")
 ROOT = Path("/var/lib/cf-create")
+NATIVE_PROFILES = Path("/home/cf/.hermes/profiles")
+NATIVE_ROOT = Path("/var/lib/cf-planning")
+NATIVE_REPOS = {
+    "lucamarchiol/cf-lab-a": 1504492553,
+    "lucamarchiol/cf-lab-b": 1504492635,
+}
+# Explicit wire fields, independent of future extensions to the legacy API.
+_NATIVE_FIELDS = {
+    "inspect_project": {"repository", "branch", "commit", "path", "page", "view"},
+    "read_design": {"repository", "revision", "path"},
+    "save_design": {"repository", "title", "summary", "documents", "branch", "base"},
+    "publish_design": {"repository", "revision"},
+    "approve_design": {"repository", "revision", "confirm"},
+    "plan_tasks": {"repository", "revision", "commit", "breakdown", "tasks"},
+    "read_plan": {"repository", "revision", "plan_id"},
+    "preview_issues": {"repository", "revision", "plan_id"},
+    # The plugin adds session_id after checking the three model-supplied IDs.
+    "publish_issues": {"repository", "revision", "plan_id", "session_id"},
+}
 ACTIONS = {
     "inspect_project",
     "read_design",
@@ -523,6 +562,14 @@ ACTIONS = {
 
 
 def ask_reader(op, line, session_id=None):
+    return _ask_reader("/run/cf-spec.sock", op, line, session_id)
+
+
+def ask_native_reader(op, line, session_id=None):
+    return _ask_reader("/run/cf-consent.sock", op, line, session_id)
+
+
+def _ask_reader(address, op, line, session_id):
     request = [op, line]
     if op == "preview_issues":
         if not _valid_session_id(session_id):
@@ -531,7 +578,7 @@ def ask_reader(op, line, session_id=None):
     try:
         with socket.socket(socket.AF_UNIX) as s:
             s.settimeout(10)
-            s.connect("/run/cf-spec.sock")
+            s.connect(address)
             s.sendall(encode(request).encode() + b"\n")
             with s.makefile("rb") as stream:
                 raw = stream.readline(2048)
@@ -554,11 +601,84 @@ def ask_reader(op, line, session_id=None):
     return mid
 
 
+def _native_identity(repository, record):
+    require(
+        record.get("repository") == repository
+        and type(record.get("repository_id")) is int
+        and record["repository_id"] == NATIVE_REPOS[repository]
+        and record.get("private") is True,
+        "repository identity",
+    )
+
+
+class NativeFactory(Factory):
+    def _row(self, repository, revision):
+        # Never let a restored draft request creation, or a stale receipt
+        # supply a different identity to integrated() or issue_session().
+        row = super()._row(repository, revision)
+        design = _object(row["draft"])
+        require(design.get("new_repository") is False, "repository creation disabled")
+        _native_identity(repository, design)
+        if row["publication"] is not None:
+            _native_identity(repository, _object(row["publication"]))
+        return row
+
+    def inspect_project(self, repository, *args, **kwargs):
+        require(target(repository) in NATIVE_REPOS, "repository")
+        info = self.api.inspect_project(
+            repository, *args, private_repository_id=NATIVE_REPOS[repository], **kwargs
+        )
+        _native_identity(repository, info)
+        return info
+
+
+def _native_request(op, args):
+    require(isinstance(op, str) and op in _NATIVE_FIELDS, "operation")
+    require(isinstance(args, dict), "invalid request")
+    if op == "save_design":
+        # The shared client serializes its default. Never forward a creation flag.
+        require(
+            args.pop("new_repository", False) is False, "repository creation disabled"
+        )
+    require(args.keys() <= _NATIVE_FIELDS[op], "invalid request")
+    require(
+        isinstance(args.get("repository"), str) and args["repository"] in NATIVE_REPOS,
+        "repository",
+    )
+    confirm = args.get("confirm", False)
+    require(type(confirm) is bool, "invalid request")
+    if confirm or op in ("publish_design", "publish_issues"):
+        require(os.environ.get("CF_PLANNING_WRITES") == "1", "writes_disabled")
+    if op == "publish_issues":
+        require(_valid_session_id(args.get("session_id")), "invalid session")
+
+
 def handle(mode, stream, factory=None):
-    raw = stream.readline(1000001 if mode == "writer" else 4096)
+    raw = stream.readline(1000001 if mode in ("writer", "native-writer") else 4096)
     require(raw.endswith(b"\n"), "invalid request")
-    request = json.loads(raw)
+    if mode in ("native-writer", "native-reader"):
+        request = json.loads(
+            raw, object_pairs_hook=_unique, parse_constant=_invalid_constant
+        )
+    else:
+        request = json.loads(raw)
     require(isinstance(request, list), "invalid request")
+    if mode == "native-reader":
+        op, line, *extra = request
+        require(valid_text(line), "invalid request")
+        if op == "preview_issues":
+            if len(extra) != 1 or not _valid_session_id(extra[0]):
+                return {"id": False}
+            profile, session_id = "technical-lead", extra[0]
+        else:
+            require(
+                op in ("save_design", "approve_design") and not extra, "invalid request"
+            )
+            profile, session_id = "product-architect", None
+        source = NATIVE_PROFILES / profile / "state.db"
+        with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as db:
+            mid = _native_consent(db, op, line, time.time(), profile, session_id)
+            return {"id": mid}
     if mode == "reader":
         op, line, *extra = request
         source, session_id = DB, None
@@ -572,7 +692,22 @@ def handle(mode, stream, factory=None):
         with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as db:
             return {"id": consent(db, op, line, time.time(), session_id=session_id)}
     op, args = request
-    require(mode == "writer" and op in ACTIONS and isinstance(args, dict), "operation")
+    if mode == "native-writer":
+        if op == "status":
+            require(args == {}, "invalid request")
+            return {
+                "mode": "planning",
+                "dispatch": False,
+                "development": False,
+                "repository": None,
+                "writes": os.environ.get("CF_PLANNING_WRITES") == "1",
+            }
+        _native_request(op, args)
+        require(isinstance(factory, NativeFactory), "native factory required")
+    else:
+        require(
+            mode == "writer" and op in ACTIONS and isinstance(args, dict), "operation"
+        )
     # Readers may overlap. Only one mutation across all socket instances can
     # validate state, check consent and commit an effect at a time.
     if op in ("read_design", "read_plan", "inspect_project"):
@@ -604,14 +739,35 @@ def state_root(state):
     return root
 
 
+def native_release():
+    release = Path("/opt/cf/planning").resolve(strict=True)
+    script = Path(__file__).resolve(strict=True)
+    require(
+        release.parent == Path("/opt/cf/releases")
+        and re.fullmatch("[0-9a-f]{40}", release.name)
+        and script == release / "live/private_create.py",
+        "invalid release",
+    )
+    return release
+
+
 def main(mode):
-    if mode == "reader":
+    if mode in ("native-reader", "native-writer"):
+        release = native_release()
+    if mode in ("reader", "native-reader"):
         return handle(mode, sys.stdin.buffer)
-    require(mode == "writer", "mode")
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    require(mode in ("writer", "native-writer"), "mode")
+    if mode == "writer":
+        release = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(release))
     from live import project_github
 
-    factory = Factory(state_root(ROOT), project_github, ask_reader)
+    if mode == "native-writer":
+        factory = NativeFactory(
+            state_root(NATIVE_ROOT), project_github, ask_native_reader
+        )
+    else:
+        factory = Factory(state_root(ROOT), project_github, ask_reader)
     with closing(factory.db):
         return handle(mode, sys.stdin.buffer, factory)
 

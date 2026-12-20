@@ -1,5 +1,5 @@
 name: factory-issues
 version: "1.0.0"
-description: Pubblicazione confermata nella sessione Desktop di Orchestrator.
+description: Pubblicazione confermata nella sessione Desktop del responsabile del piano.
 provides_tools:
   - publish_issues

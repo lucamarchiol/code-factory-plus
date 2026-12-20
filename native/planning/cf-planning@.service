@@ -1,0 +1,26 @@
+[Unit]
+Description=CF lab isolated project document and planning broker
+[Service]
+DynamicUser=yes
+User=cf-planning
+SupplementaryGroups=cf
+ProtectHome=yes
+StateDirectory=cf-planning
+StateDirectoryMode=0700
+EnvironmentFile=/etc/code-factory/project-app.env
+Environment=CF_PLANNING_WRITES=0
+LoadCredential=delivery.pem:/etc/code-factory/delivery.pem
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+ExecStart=/usr/bin/python3 -I -B /opt/cf/planning/live/private_create.py native-writer
+ProtectSystem=strict
+PrivateDevices=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RuntimeMaxSec=145
+TasksMax=8
+MemoryMax=160M
+UMask=0077

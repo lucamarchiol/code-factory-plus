@@ -1,0 +1,11 @@
+[Unit]
+Description=CF lab writer local socket
+[Socket]
+ListenStream=/run/cf-planning.sock
+SocketUser=root
+SocketGroup=cf
+SocketMode=0660
+Accept=yes
+MaxConnections=16
+[Install]
+WantedBy=sockets.target

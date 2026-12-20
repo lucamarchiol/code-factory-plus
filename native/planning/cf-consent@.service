@@ -1,0 +1,20 @@
+[Unit]
+Description=CF lab read-only Desktop confirmation check
+[Service]
+User=cf
+ProtectHome=read-only
+RestrictAddressFamilies=AF_UNIX
+PrivateNetwork=yes
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+ExecStart=/usr/bin/python3 -I -B /opt/cf/planning/live/private_create.py native-reader
+ProtectSystem=strict
+PrivateDevices=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RuntimeMaxSec=145
+TasksMax=8
+MemoryMax=160M
+UMask=0077
