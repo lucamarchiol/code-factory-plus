@@ -1,5 +1,7 @@
 # Code Factory +
 
+**Fase 3 · candidata non attiva:** [specifica](docs/SPEC.md) e [skill, configurazione e prove native Hermes + GitHub](native/README.md). Non cambia i permessi dei profili in servizio.
+
 **Ingresso operativo di Software Architect e Orchestrator:** [progettazione multiprogetto e piano non eseguibile](docs/26-progettazione-e-piano.md). I documenti restano separati. La pubblicazione e l’approvazione per pianificare sono distinte. Dopo la scomposizione in task, [pubblicare le issue GitHub e le dipendenze](docs/27-issue-da-piano.md) richiede una conferma separata. Non si autorizza né si avvia lo sviluppo.
 
 ## Materiale di riferimento e fasi successive

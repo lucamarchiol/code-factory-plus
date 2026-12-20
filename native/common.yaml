@@ -1,0 +1,10 @@
+approvals:
+  unattended_mode: deny
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+curator:
+  enabled: false
+skills:
+  project_discovery: false
+  inline_shell: false
