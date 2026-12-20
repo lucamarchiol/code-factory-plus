@@ -1,0 +1,4 @@
+agent: {"reasoning_effort": "high", "max_turns": 35, "disabled_toolsets": ["catalog", "project", "terminal", "file", "code_execution", "memory", "session_search", "delegation", "cronjob", "computer_use", "browser", "connections", "kanban"]}
+skills: {"auto_load": ["grilling"]}
+platform_toolsets: {"cli": ["skills", "clarify"], "acp": ["skills", "clarify"]}
+kanban: {"dispatch_in_gateway": false, "auto_decompose": false}

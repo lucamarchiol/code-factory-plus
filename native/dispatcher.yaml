@@ -1,7 +1,7 @@
 kanban:
   dispatch_in_gateway: false
-  dispatch_profiles: [coder]
-  orchestrator_profile: orchestrator
+  dispatch_profiles: [issue-lead]
+  orchestrator_profile: technical-lead
   max_in_progress: 2
   max_in_progress_per_profile: 2
   review_dispatch: false

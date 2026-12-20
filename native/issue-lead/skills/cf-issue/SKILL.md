@@ -1,13 +1,13 @@
 ---
 name: cf-issue
 description: "Segui una issue autorizzata fino alla PR verificata."
-version: 0.1.0
+version: 0.2.0
 author: lucamarchiol, Hermes Agent
 license: UNLICENSED
 platforms: [linux, macos]
 metadata:
   hermes:
-    tags: [code-factory, coder, github]
+    tags: [code-factory, issue-lead, github]
     related_skills: []
 ---
 
@@ -15,7 +15,7 @@ metadata:
 
 ## When to Use
 
-Solo per `coder` in una sessione Kanban dedicata. Se la policy del profilo non consente questa fase, fermati. Non integrare, non chiudere issue, non cambiare mandato, modello o provider.
+Solo per `issue-lead` in una sessione Kanban dedicata. Se la policy del profilo non consente questa fase, fermati. Non integrare, non chiudere issue, non cambiare mandato, modello o provider.
 
 ## Procedure
 
@@ -31,7 +31,7 @@ Solo per `coder` in una sessione Kanban dedicata. Se la policy del profilo non c
 | Code Reviewer | Dal candidato pulito, confrontare diff completo con la base e requisiti; cercare un controesempio e verificare la riproducibilità. | Verdetto esplicito su base e SHA esatti, con rilievi e prove. Nessuna modifica della candidata. |
 
 5. Trasferisci solo modifiche consentite fra copie pulite tramite Git locale; mai importare la home o la configurazione Git dello specialista. Dopo ogni uscita verifica arresto del writer, file non tracciati, diff completo, percorsi protetti e commit. Ripeti i controlli in un ambiente pulito indipendente con output temporanei separati. Non fidarti di resoconti, exit code isolati o diari Markdown. Mantieni `kanban_heartbeat` durante l'incarico; se perdi la proprietà, non proseguire né pubblicare.
-6. Test contestato: torna al Test Engineer. Difetto: Developer. Ambiguità o drift pregresso: segnala atteso, osservato, prova e impatto all'Orchestrator. Dopo la prima review negativa sono consentite al massimo due correzioni, stesso incarico, stessa PR, nuove prove e review per ogni SHA; conserva il conteggio negli eventi della card anche dopo riavvio. Mai ripetere una review negativa invariata. Quota e guasti non contano: attendi il reset noto con `kanban_schedule` solo se autorizzato a ripartire, altrimenti blocca. Se il writer è certamente terminato, recupera il diff comprensibile nello stesso harness o riparti dall'ultimo commit verificato senza distruggere lavoro estraneo.
+6. Test contestato: torna al Test Engineer. Difetto: Developer. Ambiguità o drift pregresso: segnala atteso, osservato, prova e impatto al Technical Lead. Dopo la prima review negativa sono consentite al massimo due correzioni, stesso incarico, stessa PR, nuove prove e review per ogni SHA; conserva il conteggio negli eventi della card anche dopo riavvio. Alla terza negativa o prima se non c’è progresso, blocca e segnala al Technical Lead. Mai ripetere una review negativa invariata. Quota e guasti non contano: attendi il reset noto con `kanban_schedule` solo se autorizzato a ripartire, altrimenti blocca. Se il writer è certamente terminato, recupera il diff comprensibile nello stesso harness o riparti dall'ultimo commit verificato senza distruggere lavoro estraneo.
 
 ## Consegna
 
@@ -39,7 +39,7 @@ Solo dopo verdetto positivo e prove indipendenti, pubblica la punta verificata e
 
 Corpo As Built: area, prima/dopo, requisiti, issue, componenti, base e candidata, prove riproducibili, limiti e deroghe motivate con condizione di rimozione. Chiudi con:
 
-- **Scritto da: HERMES Agent `coder`** — LLM, effort richiesto.
+- **Scritto da: HERMES Agent `issue-lead`** — LLM, effort richiesto.
 - **Contributi** — Test Engineer, Developer, Code Reviewer: per ciascuno harness, modello effettivo, effort richiesto e revisione. Dati non osservati: «non rilevato».
 
 ## Pitfalls
