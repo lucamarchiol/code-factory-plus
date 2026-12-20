@@ -1,0 +1,6 @@
+# Applicare dopo la pianificazione, solo al profilo technical-lead di cf.
+# Sostituire esclusivamente le due liste indicate, mai le sezioni intere.
+agent:
+  disabled_toolsets: [catalog, project, mobile_device, desktop_ui, terminal, file, code_execution, memory, session_search, delegation, cronjob, computer_use, browser, connections]
+platform_toolsets:
+  cli: [skills, clarify, mcp-factory, factory-issues, kanban]

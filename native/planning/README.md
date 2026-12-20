@@ -11,6 +11,14 @@ Solo `hermes-100`, utente `cf` (1004), laboratori privati `lucamarchiol/cf-lab-a
 5. Applicare `live.planning_profile.native_config` alla configurazione grezza di ciascuno dei due ruoli con la sua home e il Python Hermes verificato. Usare il salvataggio Hermes e rileggere la configurazione risolta. Installare il plugin `factory-issues` solo per `technical-lead`. Controllare le skill effettivamente lette nel gateway e i nomi degli strumenti in una nuova sessione, senza alterare `issue-lead` e `default`.
 6. Il titolare conferma separatamente PR documentale, revisione integrata per pianificazione e pubblicazione dell’anteprima delle issue. Dopo conferma verificare issue e dipendenze su GitHub e rileggere l’anteprima. Nessuna di queste operazioni costituisce un mandato di sviluppo. Le fixture offline non sono autorizzazioni né evidenza Desktop.
 
+## Bacheca del Technical Lead · laboratorio
+
+Applicare `technical-lead-kanban.yaml` **dopo** il punto 5, soltanto al Technical Lead. Il canale GUI usa la selezione `cli`. Non cambiare `acp`, gli altri profili, il server MCP, i plugin, le approvazioni o il dispatcher. Il toolset nativo Kanban comprende anche operazioni di modifica della bacheca, non è un permesso di sola lettura. Non attivarlo per progetti esterni al laboratorio. Non abilita da solo lo sviluppo.
+
+- Prima del cambio controllare assenza di attività, coda e dispatcher; salvare la configurazione corrente con hash e permessi. Procedere solo se la differenza nelle due liste è esclusivamente la rimozione di `kanban` dai disabilitati e la sua aggiunta a `cli`. Applicare le sole chiavi puntate con `hermes -p technical-lead config set`, senza copiare il frammento al posto di `config.yaml`.
+- Sul VPS confrontare in una nuova sessione la risposta alla medesima richiesta di consultazione con `hermes -p technical-lead kanban --board default list --json`. Verificare che il profilo abbia effettivamente chiamato `kanban_list`; non dedurlo dal testo della risposta o dalla disponibilità della CLI. Verificare inoltre gli strumenti di pianificazione e la mancata attivazione del dispatch. Non introdurre card di prova nella coda condivisa.
+- In caso di errore ripristinare la copia del solo Technical Lead precedente a questo passaggio e verificarne l’hash. Questa operazione non rimuove il planner del punto 5.
+
 ## Rientro
 
 Bloccare nuove connessioni ai soli socket di prova, accertare che le richieste in corso siano finite, ripristinare i file dei due profili dalle copie verificate e togliere il solo collegamento al plugin introdotto con questa modifica. Rimuovere soltanto le unità e il puntatore temporanei creati; ricaricare systemd e riverificare profili, cataloghi e stato dei servizi. Conservare lo stato per riconciliazione se ci sono bozze o effetti; il ripristino locale non annulla PR o issue. Nessun riavvio del gateway condiviso se vi sono sessioni al lavoro.
