@@ -1,0 +1,4 @@
+agent: {"reasoning_effort": "medium", "max_turns": 65, "disabled_toolsets": ["catalog", "project", "mobile_device", "desktop_ui", "terminal", "file", "code_execution", "memory", "session_search", "delegation", "cronjob", "computer_use", "browser", "connections", "kanban"]}
+skills: {"auto_load": ["cf-issue"]}
+platform_toolsets: {"cli": ["skills", "clarify"], "acp": ["skills", "clarify"]}
+kanban: {"dispatch_in_gateway": false, "auto_decompose": false}
