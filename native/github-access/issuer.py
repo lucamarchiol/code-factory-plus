@@ -29,7 +29,7 @@ def issue(session, policy):
     data = target.json()
     if data['id'] != installation or data['app_id'] != app or data.get('suspended_at'):
         raise ValueError('installation mismatch')
-    permissions = {'contents': 'read', 'metadata': 'read'}
+    permissions = {'contents': 'read', 'metadata': 'read', 'issues': 'read', 'pull_requests': 'read'}
     rsp = session.post(f'{API}/app/installations/{installation}/access_tokens', headers=headers,
                        json={'repository_ids': [rid], 'permissions': permissions}, **common)
     if rsp.status_code != 201:
