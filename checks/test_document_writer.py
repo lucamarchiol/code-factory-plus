@@ -396,6 +396,23 @@ class WriterTests(unittest.TestCase):
             self.run_writer()
         self.assertEqual(self.api.posts, ["branch", "commit", "pr"])
 
+    def test_merged_pr_on_advanced_base_checks_result_without_writing(self):
+        self.run_writer()
+        self.api.pr.update(
+            merged=True, state="closed", merge_commit_sha=self.api.commit
+        )
+        self.api.pr["base"]["sha"] = "4" * 40
+        self.api.head = None
+        self.api.gets.clear()
+        with self.assertRaisesRegex(
+            Stopped,
+            "already merged; base changed; resulting documents verified at "
+            + self.api.commit,
+        ):
+            self.run_writer()
+        self.assertIn("/git/commits/" + self.api.commit, self.api.gets)
+        self.assertEqual(self.api.posts, ["branch", "commit", "pr"])
+
     def test_merged_pr_does_not_certify_an_unreviewed_head(self):
         self.run_writer()
         self.api.pr.update(
@@ -428,6 +445,14 @@ class WriterTests(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(Stopped):
                 self.run_writer(documents=((path, b"template"),))
             self.assertEqual(self.api.gets, [])
+
+    def test_commit_body_over_budget_never_creates_branch(self):
+        with (
+            patch("live.document_writer.MAX_COMMIT_JSON_BYTES", 1, create=True),
+            self.assertRaisesRegex(Stopped, "commit payload exceeds"),
+        ):
+            self.run_writer()
+        self.assertEqual(self.api.posts, [])
 
     def test_unverifiable_delta_never_creates_branch(self):
         with (

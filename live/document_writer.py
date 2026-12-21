@@ -430,11 +430,12 @@ def _verify_head(api, head):
     _verify_documents(api, p.t1)
 
 
-def _verify_pr(api, n, head, changes, *, merge_oid=None):
+def _verify_pr(api, n, head, changes, *, merge_oid=None, merged_base=None):
     p = api.p
     row = api.get(f"/pulls/{n}")
     require(_positive(row["number"]) == n)
-    for side, ref, sha in [("base", "dev", p.base), ("head", api.branch, head)]:
+    expected_base = merged_base if merge_oid else p.base
+    for side, ref, sha in [("base", "dev", expected_base), ("head", api.branch, head)]:
         end = row[side]
         require(
             _positive(end["repo"]["id"]) == p.repository_id
@@ -474,11 +475,41 @@ def _verify_pr(api, n, head, changes, *, merge_oid=None):
 _MUTATION = """mutation($i: CreateCommitOnBranchInput!) { createCommitOnBranch(input:$i) { commit { oid tree { oid } } } }"""
 
 
+MAX_COMMIT_JSON_BYTES = (
+    4 * 1024 * 1024
+)  # Local publication budget, not a GitHub guarantee.
+
+
+def _commit_payload(api, changes):
+    p = api.p
+    reason = "commit payload exceeds publication budget"
+    require(
+        sum(len(raw) for _, _, raw in changes.values()) <= MAX_COMMIT_JSON_BYTES, reason
+    )
+    additions = [
+        {"path": path, "contents": base64.b64encode(raw).decode("ascii")}
+        for path, (_, _, raw) in changes.items()
+    ]
+    data = {
+        "branch": {
+            "repositoryNameWithOwner": p.repository,
+            "branchName": api.branch,
+        },
+        "expectedHeadOid": p.base,
+        "message": {"headline": p.title},
+        "fileChanges": {"additions": additions},
+    }
+    payload = {"query": _MUTATION, "variables": {"i": data}}
+    require(len(json.dumps(payload).encode()) <= MAX_COMMIT_JSON_BYTES, reason)
+    return payload
+
+
 def _apply(p, api, a):
     _validate(p)
     require(a.proposal is None or a.proposal == p, "different attempt")
     a.proposal = p
     changes = None
+    payload = None
     # Loop only after a positively acknowledged write. Each iteration starts with GETs.
     for _ in range(4):
         api.identity()
@@ -503,9 +534,25 @@ def _apply(p, api, a):
                 changes = _verify_delta(p, api)
                 require(0 < len(changes) <= 3000)
                 _verify_head(api, historical_head)
-                _verify_pr(api, n, historical_head, changes, merge_oid=oid)
-                _verify_documents(api, api.commit(oid)["tree"]["sha"])
-                raise Stopped("already merged; resulting documents verified at " + oid)
+                observed_base = _sha(row["base"]["sha"])
+                status = "already merged; "
+                if observed_base != p.base:
+                    status += "base changed; "
+                try:
+                    _verify_documents(api, api.commit(oid)["tree"]["sha"])
+                except (Stopped, KeyError, ValueError):
+                    raise Stopped(
+                        status + "resulting documents not verified at " + oid
+                    ) from None
+                _verify_pr(
+                    api,
+                    n,
+                    historical_head,
+                    changes,
+                    merge_oid=oid,
+                    merged_base=observed_base,
+                )
+                raise Stopped(status + "resulting documents verified at " + oid)
             require(row["state"] == "open", "closed PR")
         require(
             api.tip("dev") == p.base and api.commit(p.base)["tree"]["sha"] == p.t0,
@@ -548,6 +595,8 @@ def _apply(p, api, a):
             _inventory(api) is None and api.tip("dev") == p.base and api.head() == head,
             "state changed",
         )
+        if head in (None, p.base) and payload is None:
+            payload = _commit_payload(api, changes)
         if head is None:
             require(not a.created and a.commit is None, "branch disappeared")
             ref = "refs/heads/" + api.branch
@@ -563,23 +612,8 @@ def _apply(p, api, a):
             a.created = True
         elif head == p.base:
             require(a.created and not a.commit, "unattributed or rewound branch")
-            additions = [
-                {"path": path, "contents": base64.b64encode(raw).decode("ascii")}
-                for path, (_, _, raw) in changes.items()
-            ]
-            data = {
-                "branch": {
-                    "repositoryNameWithOwner": p.repository,
-                    "branchName": api.branch,
-                },
-                "expectedHeadOid": p.base,
-                "message": {"headline": p.title},
-                "fileChanges": {"additions": additions},
-            }
             a.pending = "commit"
-            response = api.request(
-                "POST", "/graphql", {"query": _MUTATION, "variables": {"i": data}}, 200
-            )
+            response = api.request("POST", "/graphql", payload, 200)
             require("errors" not in response)
             commit = response["data"]["createCommitOnBranch"]["commit"]
             require(commit["tree"]["oid"] == p.t1)
