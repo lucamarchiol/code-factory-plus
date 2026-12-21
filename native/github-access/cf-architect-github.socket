@@ -1,0 +1,11 @@
+[Unit]
+Description=Code Factory lab: private GitHub capability for Product Architect
+[Socket]
+ListenStream=/opt/cf/github-access/architect.sock
+SocketUser=cf
+SocketMode=0600
+Accept=yes
+MaxConnections=4
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target
