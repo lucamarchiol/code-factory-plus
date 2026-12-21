@@ -51,6 +51,10 @@ env -i HOME="$lab_home" TMPDIR="$lab_home" PATH=/usr/bin:/bin \
 
 Il test usa oggetti Git locali come riferimento indipendente per alberi e byte. Il trasporto di prova intercetta REST e GraphQL in memoria e controlla mutazioni, rientri e letture finali. Non installare il modulo, non concedere grant e non usare un repository di prodotto per questa prova. Un esito positivo attesta il percorso interno sul trasporto di prova, **non** il consenso Desktop né una pubblicazione GitHub.
 
+## Ricezione della bozza dal Desktop (server, non consenso)
+
+`live.pa_document_intake.prepare_review` verifica gli allegati integrali della chat Product Architect, l'identità privata del repository, il commit di `dev`, gli alberi e la concorrenza con sole letture. Sessione, messaggio e mappa allegato→destinazione sono input del chiamante fidato, non poteri concessi al modello. Se il formato degli allegati non conserva i byte o manca un riscontro la proposta si ferma. Non è un archivio condiviso e non estende l'accesso del worker alla home. Una `Review` non è un'autorizzazione. `receive_proposal` richiede anche un riscontro di consegna nella stessa sessione; la registrazione volatile non attiva alcuna pubblicazione. Il collaudo di questo componente non dimostra l'avvio dal Desktop o la creazione della PR.
+
 ## Diagnostica isolata sul VPS senza avviare agenti
 
 Usare solo una home Hermes usa e getta, senza gateway, chiavi o credenziali ereditate. Isolare anche HOME e HERMES_KANBAN_HOME; verificare `hermes config path` e percorso DB prima delle prove. Niente login necessario. Non applicare questi comandi a un profilo attivo.
