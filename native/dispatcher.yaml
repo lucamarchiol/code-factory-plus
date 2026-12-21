@@ -1,0 +1,12 @@
+kanban:
+  dispatch_in_gateway: false
+  dispatch_profiles: [issue-lead]
+  orchestrator_profile: technical-lead
+  max_in_progress: 2
+  max_in_progress_per_profile: 2
+  review_dispatch: false
+  auto_decompose: false
+  failure_limit: 1
+  reconcile_orphans: true
+  notify_in_gateway: true
+  auto_subscribe_on_create: true

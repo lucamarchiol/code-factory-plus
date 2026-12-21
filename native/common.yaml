@@ -1,0 +1,19 @@
+approvals:
+  unattended_mode: deny
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+curator:
+  enabled: false
+skills:
+  project_discovery: false
+  inline_shell: false
+  write_approval: true
+  trusted_project_dirs: []
+model:
+  provider: openai-codex
+  default: gpt-6.3-astra
+fallback_providers: []
+auxiliary:
+  background_review:
+    enabled: false

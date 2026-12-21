@@ -1,6 +1,16 @@
 # Code Factory +
 
-**Ingresso operativo di Software Architect e Orchestrator:** [progettazione multiprogetto e piano non eseguibile](docs/26-progettazione-e-piano.md). I documenti restano separati. La pubblicazione e l’approvazione per pianificare sono distinte. Dopo la scomposizione in task, [pubblicare le issue GitHub e le dipendenze](docs/27-issue-da-piano.md) richiede una conferma separata. Non si autorizza né si avvia lo sviluppo.
+## Sviluppo · fase 3 nativa
+
+**[Progetto, decisioni e stato delle prove](docs/Code-Factory.md)** · [Criteri di accettazione](docs/SPEC.md) · [Profili, cataloghi e configurazione](native/README.md)
+
+Il Product Architect definisce il prodotto. Il Technical Lead conserva il piano, pubblica le issue su conferma e coordina la consegna. Kanban avvia l’Issue Lead, che invoca direttamente i tre specialisti Codex e ne riceve i risultati. La directory [native](native/) contiene le procedure e le configurazioni della candidata, non un servizio di orchestrazione aggiuntivo.
+
+**Stato al 21 dicembre 2026: sviluppo, non rilascio.** Restano da verificare la continuità del piano tra sessioni, l’accesso GitHub dei ruoli, il passaggio del mandato, l’avvio isolato degli specialisti dal worker e il ciclo autonomo fino all’integrazione. Il dispatch automatico rimane disabilitato. Integrare i sorgenti non attiva il servizio.
+
+## Installazione precedente · non usare per configurare `cf`
+
+**Ingresso storico di Software Architect e Orchestrator:** [progettazione multiprogetto e piano non eseguibile](docs/26-progettazione-e-piano.md). I documenti restano separati. La pubblicazione e l’approvazione per pianificare sono distinte. Dopo la scomposizione in task, [pubblicare le issue GitHub e le dipendenze](docs/27-issue-da-piano.md) richiede una conferma separata. Non si autorizza né si avvia lo sviluppo.
 
 ## Materiale di riferimento e fasi successive
 
