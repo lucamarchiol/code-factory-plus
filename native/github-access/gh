@@ -1,0 +1,15 @@
+#!/bin/sh
+# Private capability for this role; there is no fallback to a host login.
+set +x
+set -eu
+GH_TOKEN=$(/usr/bin/curl -q --noproxy '*' --unix-socket /run/cf-architect-github.sock --fail --silent --show-error --max-time 25 http://localhost/token)
+test -n "$GH_TOKEN" || exit 4
+export GH_TOKEN
+# Never let cli host selection route this credential to another service.
+export GH_HOST=github.com GH_PROMPT_DISABLED=1
+/usr/local/libexec/cf-gh "$@" && rc=0 || rc=$?
+if ! /usr/local/libexec/cf-gh api --hostname github.com --method DELETE /installation/token >/dev/null 2>&1; then
+    printf '%s\n' 'GitHub operation ended; grant revocation unconfirmed. Reconcile before retry.' >&2
+    exit 1
+fi
+exit "$rc"

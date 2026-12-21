@@ -1,5 +1,7 @@
 # Lettura GitHub nel laboratorio dal Product Architect
 
+Per il percorso ripetibile, senza consegna manuale di un grant a ogni sessione, vedere [accesso dedicato di laboratorio](../github-access/README.md). La procedura sottostante serve solo a discriminare un problema di autenticazione.
+
 Il container include `gh`, ma ciò non autentica il ruolo. Mantenere `native/runtime.yaml` senza inoltri per impostazione predefinita. Il seguente assetto è **facoltativo, di laboratorio e limitato nel tempo**; non offre rinnovo automatico.
 
 1. Con il consenso del titolare identificare il repository privato tramite nome completo e ID. Verificare che l'installazione della GitHub App già ammessa corrisponda al repository. Per la sola diagnosi richiedere un token di installazione ristretto a quell'ID e `metadata: read`, `contents: read`. Rileggere l'elenco completo dei repository visibili e i permessi restituiti; revocare se non corrispondono.
