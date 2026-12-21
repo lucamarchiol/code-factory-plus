@@ -1,6 +1,12 @@
 # Code Factory +
 
-**Istanza `cf` · candidata di collaudo:** Product Architect, Technical Lead e Issue Lead. [Specifica](docs/SPEC.md) e [cataloghi, configurazione e prove native Hermes + GitHub](native/README.md). Terminale Docker effimero e Kanban per i tre ruoli. Dispatch automatico escluso fino alla verifica dei prerequisiti.
+## Sviluppo · fase 3 nativa
+
+**[Progetto, decisioni e stato delle prove](docs/Code-Factory.md)** · [Criteri di accettazione](docs/SPEC.md) · [Profili, cataloghi e configurazione](native/README.md)
+
+Il Product Architect definisce il prodotto. Il Technical Lead conserva il piano, pubblica le issue su conferma e coordina la consegna. Kanban avvia l’Issue Lead, che invoca direttamente i tre specialisti Codex e ne riceve i risultati. La directory [native](native/) contiene le procedure e le configurazioni della candidata, non un servizio di orchestrazione aggiuntivo.
+
+**Stato al 21 dicembre 2026: sviluppo, non rilascio.** Restano da verificare la continuità del piano tra sessioni, l’accesso GitHub dei ruoli, il passaggio del mandato, l’avvio isolato degli specialisti dal worker e il ciclo autonomo fino all’integrazione. Il dispatch automatico rimane disabilitato. Integrare i sorgenti non attiva il servizio.
 
 ## Installazione precedente · non usare per configurare `cf`
 
