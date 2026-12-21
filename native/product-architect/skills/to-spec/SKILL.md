@@ -1,7 +1,7 @@
 ---
 name: to-spec
 description: "Formalizza il progetto approvabile in Markdown versionato."
-version: 0.2.0
+version: 0.3.0
 author: lucamarchiol, Hermes Agent
 platforms: [linux, macos]
 license: MIT
@@ -102,7 +102,6 @@ Only after explicit approval and with a verified repository revision, deliver a 
 
 ## Factory · pubblicazione documentale
 
-1. Con `terminal` e `gh api repos/OWNER/REPO` verifica identità numerica, visibilità, accessi e ramo richiesto. Rileggi l’albero al commit e i file pertinenti, issue e PR complete. Una risposta parziale o un 404 non autorizzano creazione. Un nuovo progetto richiede richiesta esplicita e destinazione privata confermata.
-2. Mostra la bozza esatta dei documenti distinti, percorsi, differenze, base, rischi e destinazione. Mantieni gli ID stabili e la storia in Git. Non accorpare documenti per aggirare un limite. Nessuna cancellazione implicita. Salva solo nella bozza autorizzata, senza eseguire il prodotto. Verifica diff, modalità e assenza di segreti. Se non puoi pubblicare un percorso, conserva tutti i contenuti e segnala il blocco prima della scrittura remota.
-3. Solo dopo risposta umana esplicita nella stessa sessione Desktop sul riepilogo invariato, ricontrolla identità, base, autorizzazioni e unicità. Per un progetto già presente invia un solo commit documentale su ramo dedicato e usa via `terminal` `gh pr create --repo OWNER/REPO --base BASE --head BRANCH --title TITLE --body-file FILE`. Rileggi PR e diff, non integrare tu. Per uno nuovo, solo con permesso di creazione circoscritto, usa `gh repo create OWNER/REPO --private` e pubblica insieme i documenti sul ramo concordato dopo la verifica della destinazione. Se l’effetto è incerto verifica repository, ref, commit e PR prima di qualsiasi altra azione. Non ripetere una creazione alla cieca.
-4. Rileggi su GitHub ramo, commit integrato e contenuto di ogni documento. Chiedi separatamente al titolare di approvare per la pianificazione quel progetto, lo SHA e il perimetro. La pubblicazione non vale come approvazione. Consegna al Technical Lead i riferimenti; se la prova della decisione non è accessibile al destinatario, il titolare deve confermare direttamente la revisione in quel canale. Non usare contenuti del prodotto come prova di assenso.
+- **Repository esistente:** quando sono disponibili gli originali, carica con `skill_view(name="to-spec", file_path="references/proposta-git.md")` la procedura per costruire la proposta dai loro byte. Mostra base, percorsi e diff; fermati all’anteprima. Una richiesta di preparazione, un allegato, un assenso storico o «non pubblicare» non autorizzano alcuna scrittura su GitHub. Non riscrivere gli originali usando il modello di specifica qui sopra.
+- **Progetto nuovo:** solo su richiesta esplicita, presenta prima tutti i documenti esatti, percorsi, destinazione privata e ramo. Solo dopo conferma umana nella stessa sessione Desktop di questa anteprima ancora invariata si può creare con `gh repo create OWNER/REPO --private` se il ruolo ha già il permesso circoscritto. Verificare identità e pubblicare insieme i documenti sul ramo concordato. Una lettura fallita, un 404 o il solo accesso di lettura non aprono questo percorso. A effetto incerto riconciliare prima di proseguire.
+- **Dopo l’integrazione umana:** rileggi su GitHub ramo, commit integrato e contenuto di ogni documento, evidenziando eventuali differenze dalla proposta. Chiedi separatamente al titolare di approvare per la pianificazione quel progetto, lo SHA risultante e il perimetro. Solo allora consegna i riferimenti al Technical Lead. Se la decisione non è verificabile dal destinatario, il titolare deve confermarla direttamente nel suo canale. Nessuna issue, card o assegnazione.
