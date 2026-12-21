@@ -80,6 +80,8 @@ I requisiti mantengono identificatori stabili quando utili. I documenti si aggio
 - **Progetto nuovo:** su richiesta esplicita e dopo conferma, il Product Architect pubblica insieme i documenti nel nuovo repository privato.
 - **Progetto esistente:** presenta una PR esclusivamente documentale, con il prima e il dopo. Il titolare ne governa l’integrazione. La revisione risultante può differire dalla bozza originaria.
 
+La [procedura nativa di anteprima](../native/product-architect/skills/to-spec/references/proposta-git.md) lega i byte degli originali separati al repository, alla base e all’albero proposto, dopo la lettura distinta di issue e PR. Il ramo proposto non viene creato per mostrare il diff. La procedura è candidata; non attesta una pubblicazione.
+
 **Confermare la pubblicazione non significa approvare il piano.** Prima della pianificazione il titolare approva come riferimento una precisa revisione integrata dei documenti. Il Technical Lead deve poterla recuperare senza chiedergli di ricostruire il lavoro o di trascrivere identificativi tecnici.
 
 ## 4. Pianificazione: dal progetto al lavoro mancante
