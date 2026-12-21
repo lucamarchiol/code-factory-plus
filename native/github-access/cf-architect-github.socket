@@ -1,7 +1,7 @@
 [Unit]
 Description=Code Factory lab: private GitHub capability for Product Architect
 [Socket]
-ListenStream=/run/cf-architect-github.sock
+ListenStream=/opt/cf/github-access/architect.sock
 SocketUser=cf
 SocketMode=0600
 Accept=yes
