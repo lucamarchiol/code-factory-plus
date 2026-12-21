@@ -31,6 +31,26 @@ Da eseguire solo nel laboratorio autorizzato dell’istanza nativa, dal Desktop 
 3. Confrontare entrambi i blob con gli originali, anche se uno è invariato. In un secondo indice vuoto ricostruire `T0` dai metadati GitHub; importare i blob precedenti dei documenti cambiati e applicare **la patch prodotta** con `git apply --cached --binary proposta.patch` su quell’indice di base (se non ci sono modifiche, verificare invece diff vuoto e `T1 == T0`). `git write-tree --missing-ok` deve dare il `T1` presentato. Verificare percorsi/modi, `K` e nome ramo; ripetere la preparazione con gli stessi input: stesso risultato. Verificare che un originale mancante blocchi la proposta e che un byte cambiato o una base diversa non riusino `K`. Nessun assenso positivo, neppure per prova.
 4. Rileggere refs, base, issue e PR in tutti gli stati; non deve risultare alcun nuovo effetto del ruolo. Verificare nelle ricevute l’assenza di scritture **sul prodotto**, incluse mutazioni GraphQL (il ciclo di emissione/revoca del grant non modifica il prodotto): la sola assenza di PR non basta. A concorrenza esterna distinguere il suo effetto o segnare il risultato non verificabile. L’esito attesta soltanto la preparazione. Il rientro dopo una scrittura ambigua richiede un distinto collaudo con mandato e capacità effettivi: verificare stesso commit e stesso numero di PR, nessun duplicato. Non crearlo in questa prova.
 
+## Writer documentale interno: collaudo di contratto sul VPS
+
+`live/document_writer.py` non è uno strumento del ruolo. Non ha CLI, servizio o ingresso dal Desktop. `apply` consuma una proposta **già approvata** in memoria: non prepara bozze e non decide se ci sia consenso. Il chiamante server fidato è responsabile della validità e della revoca del mandato, della provenienza degli originali e dei testi pubblici (nessun handoff privato), della serializzazione per repository/proposta e del trasporto già circoscritto all'ID privato. Qui non è collegato. Non importare il writer dal ruolo o dall'issuer di lettura.
+
+Oltre al manifest `cf-docs-v1`, il chiamante conserva titolo, corpo, numeri di issue/PR pertinenti e impronta delle letture approvate. `_inventory` confronta l'inventario completo e, per i numeri pertinenti, anche commenti, review e file. L'impronta è SHA-256 del JSON UTF-8 compatto (`ensure_ascii=False`, chiavi ordinate) dei record ordinati definiti in `_inventory`; non è una prova di consenso. Il writer non prende nomi di ramo, operazioni Git o URL dal trasporto. Le sole mutazioni previste sono creazione del ref derivato, commit GraphQL condizionato e apertura della PR su `dev`.
+
+Usare lo **stesso `Attempt`** per il rientro della stessa operazione. È una ricevuta interna in memoria, non un'autorizzazione persistente. Dopo un'interruzione si rilegge prima lo stato remoto. Un ramo senza ricevuta non giustifica altre scritture; una PR aperta identica può essere restituita in sola lettura. Una scrittura incerta non viene ritentata alla cieca. Dopo perdita di stato del processo il chiamante non deve iniziare una nuova operazione per supplire alla ricevuta mancante. Nessun rollback né merge automatico.
+
+**Solo in laboratorio VPS autorizzato**, dalla radice della candidata, con Git e Python 3 già presenti, in un ambiente senza rete, socket del prodotto, home montate o credenziali:
+
+```sh
+lab_home=$(mktemp -d) || exit 1
+trap 'rm -rf -- "$lab_home"' EXIT
+env -i HOME="$lab_home" TMPDIR="$lab_home" PATH=/usr/bin:/bin \
+  GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null PYTHONDONTWRITEBYTECODE=1 \
+  python3 -m unittest -v checks.test_document_writer
+```
+
+Il test usa oggetti Git locali come riferimento indipendente per alberi e byte. Il trasporto di prova intercetta REST e GraphQL in memoria e controlla mutazioni, rientri e letture finali. Non installare il modulo, non concedere grant e non usare un repository di prodotto per questa prova. Un esito positivo attesta il percorso interno sul trasporto di prova, **non** il consenso Desktop né una pubblicazione GitHub.
+
 ## Diagnostica isolata sul VPS senza avviare agenti
 
 Usare solo una home Hermes usa e getta, senza gateway, chiavi o credenziali ereditate. Isolare anche HOME e HERMES_KANBAN_HOME; verificare `hermes config path` e percorso DB prima delle prove. Niente login necessario. Non applicare questi comandi a un profilo attivo.
