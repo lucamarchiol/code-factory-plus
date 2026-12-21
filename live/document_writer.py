@@ -75,6 +75,8 @@ _RESERVED = {
     "skills",
     "rules",
     "copilot-instructions",
+    "pull_request_template",
+    "issue_template",
     "instructions",
     "prompts",
     "commands",
@@ -396,8 +398,10 @@ def _inventory(api):
         issue_prs <= prs and set(p.relevant) <= seen and len(candidates) <= 1,
         "incomplete or conflicting PR inventory",
     )
+    # An existing PR is only inspected, never modified. Inventory drift blocks writes.
     require(
-        digest(
+        candidates
+        or digest(
             json.dumps(
                 sorted(evidence),
                 sort_keys=True,
@@ -418,7 +422,15 @@ def _verify_documents(api, tree):
         require(entries[path] == ("100644", oid) and _bytes(api, oid) == raw)
 
 
-def _verify_pr(api, n, head, changes):
+def _verify_head(api, head):
+    p = api.p
+    commit = api.commit(head)
+    require([r["sha"] for r in commit["parents"]] == [p.base])
+    require(commit["tree"]["sha"] == p.t1 and commit["message"] == p.title)
+    _verify_documents(api, p.t1)
+
+
+def _verify_pr(api, n, head, changes, *, merge_oid=None):
     p = api.p
     row = api.get(f"/pulls/{n}")
     require(_positive(row["number"]) == n)
@@ -433,8 +445,9 @@ def _verify_pr(api, n, head, changes):
     url = f"https://github.com/{p.repository}/pull/{n}"
     require(
         row["html_url"] == url
-        and row["state"] == "open"
-        and row["merged"] is False
+        and row["state"] == ("closed" if merge_oid else "open")
+        and row["merged"] is (merge_oid is not None)
+        and (merge_oid is None or row["merge_commit_sha"] == merge_oid)
         and row["commits"] == 1
         and row["title"] == p.title
         and row["body"] == p.body
@@ -484,6 +497,13 @@ def _apply(p, api, a):
                 )
             if row["merged"] is True:
                 oid = _sha(row["merge_commit_sha"])
+                historical_head = _sha(row["head"]["sha"])
+                require(a.number in (None, n) and a.commit in (None, historical_head))
+                require(api.commit(p.base)["tree"]["sha"] == p.t0)
+                changes = _verify_delta(p, api)
+                require(0 < len(changes) <= 3000)
+                _verify_head(api, historical_head)
+                _verify_pr(api, n, historical_head, changes, merge_oid=oid)
                 _verify_documents(api, api.commit(oid)["tree"]["sha"])
                 raise Stopped("already merged; resulting documents verified at " + oid)
             require(row["state"] == "open", "closed PR")
@@ -493,6 +513,7 @@ def _apply(p, api, a):
         )
         if changes is None:
             changes = _verify_delta(p, api)
+            require(len(changes) <= 3000, "PR file list cannot be verified")
         if not changes:
             require(not n and not head and not a.pending and not a.created)
             api.identity()
@@ -503,10 +524,7 @@ def _apply(p, api, a):
             )
             return {"repository_id": p.repository_id, "unchanged": True}
         if head and head != p.base:
-            commit = api.commit(head)
-            require([r["sha"] for r in commit["parents"]] == [p.base])
-            require(commit["tree"]["sha"] == p.t1 and commit["message"] == p.title)
-            _verify_documents(api, p.t1)
+            _verify_head(api, head)
         if n:
             require(
                 head

@@ -396,6 +396,50 @@ class WriterTests(unittest.TestCase):
             self.run_writer()
         self.assertEqual(self.api.posts, ["branch", "commit", "pr"])
 
+    def test_merged_pr_does_not_certify_an_unreviewed_head(self):
+        self.run_writer()
+        self.api.pr.update(
+            merged=True, state="closed", merge_commit_sha=self.api.commit
+        )
+        self.api.pr["head"]["sha"] = self.api.base
+        with self.assertRaises(Stopped) as caught:
+            self.run_writer()
+        self.assertNotIn("resulting documents verified", str(caught.exception))
+
+    def test_read_existing_delivery_despite_unrelated_issue_update(self):
+        receipt = self.run_writer()
+        self.api.issues.append(
+            {
+                "number": 12,
+                "title": "Unrelated",
+                "body": None,
+                "state": "open",
+                "updated_at": "later",
+            }
+        )
+        self.assertEqual(self.run_writer(), receipt)
+        self.assertEqual(self.api.posts, ["branch", "commit", "pr"])
+
+    def test_operational_template_excluded_during_validation(self):
+        for path in (
+            "docs/PULL_REQUEST_TEMPLATE.md",
+            "PULL_REQUEST_TEMPLATE/feature.md",
+        ):
+            with self.subTest(path=path), self.assertRaises(Stopped):
+                self.run_writer(documents=((path, b"template"),))
+            self.assertEqual(self.api.gets, [])
+
+    def test_unverifiable_delta_never_creates_branch(self):
+        with (
+            patch(
+                "live.document_writer._verify_delta",
+                return_value=dict.fromkeys(range(3001)),
+            ),
+            self.assertRaises(Stopped),
+        ):
+            self.run_writer()
+        self.assertEqual(self.api.posts, [])
+
     def test_closed_retargeted_duplicate_or_incomplete_pr_never_repaired(self):
         self.run_writer()
         original = copy.deepcopy(self.api.pr)
